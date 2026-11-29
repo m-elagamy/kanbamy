@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChevronsRightLeft, GripVertical } from "lucide-react";
 import type { SimplifiedColumn } from "@/features/column/types";
-import { DndActiveDragTypeContext } from "@/providers/dnd-provider";
+import { DndActiveDragTypeContext } from "@/providers/dnd-context";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import columnStatusOptions from "../data/column-status-options";
 

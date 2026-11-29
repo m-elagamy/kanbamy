@@ -17,7 +17,7 @@ import { Check, CheckCircle2, GripVertical } from "lucide-react";
 import {
   DndActiveDragTypeContext,
   DndTaskMoveSuccessContext,
-} from "@/providers/dnd-provider";
+} from "@/providers/dnd-context";
 
 type TaskCardProps = {
   task: ClientTask;

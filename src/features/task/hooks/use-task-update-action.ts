@@ -6,7 +6,7 @@ import type { TaskSchema } from "@/features/task/schemas/task";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import useLoadingStore from "@/lib/stores/loading";
 import handleOnError from "@/lib/utils/handle-on-error";
-import { DndTaskMoveSuccessTriggerContext } from "@/providers/dnd-provider";
+import { DndTaskMoveSuccessTriggerContext } from "@/providers/dnd-context";
 
 type UseTaskUpdateActionProps = {
   task?: ClientTask;

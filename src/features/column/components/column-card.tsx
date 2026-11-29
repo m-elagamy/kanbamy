@@ -10,7 +10,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   DndActiveDragTypeContext,
   DndIsOverTaskContext,
-} from "@/providers/dnd-provider";
+} from "@/providers/dnd-context";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Plus } from "lucide-react";

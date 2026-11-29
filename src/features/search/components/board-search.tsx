@@ -10,8 +10,9 @@ import {
   getWorkspaceTasksPageAction,
 } from "@/features/task/actions/task";
 import { getUserBoardsPageAction } from "@/features/board/actions/user-boards";
-import type { ClientTask, TaskSearchPage, TaskSearchResult } from "@/lib/types";
+import type { ClientTask, TaskSearchResult } from "@/lib/types";
 import type { BoardWithStats } from "@/features/board/types";
+import type { BoardSearchState, TaskSearchState } from "../types";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
 import dynamic from "next/dynamic";
 
@@ -28,19 +29,6 @@ const TaskModal = dynamic(() => import("@/features/task/components/task-modal"),
 const TaskDetailSheet = dynamic(() => import("@/features/task/components/task-details-sheet"), {
   ssr: false,
 });
-
-export type TaskSearchState = TaskSearchPage & {
-  key: string;
-  error: string | null;
-};
-
-export type BoardSearchState = {
-  key: string;
-  items: BoardWithStats[];
-  page: number;
-  totalCount: number;
-  error: string | null;
-};
 
 export function BoardSearch({
   scope = "board",

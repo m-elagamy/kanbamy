@@ -21,7 +21,7 @@ import EmptyResultsIllustration from "@/components/ui/empty-results-illustration
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { TaskSearchResult } from "@/lib/types";
 import type { BoardWithStats } from "@/features/board/types";
-import type { BoardSearchState, TaskSearchState } from "./board-search";
+import type { BoardSearchState, TaskSearchState } from "../types";
 import {
   BoardSearchResultItem,
   BoardSearchResultsSkeleton,
