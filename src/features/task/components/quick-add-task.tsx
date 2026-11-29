@@ -95,14 +95,14 @@ export default function QuickAddTask({
 
       addTask(columnId, {
         id: result.fields.id,
-        createdAt: result.fields.createdAt.toISOString(),
+        createdAt: result.fields.createdAt,
         columnId: result.fields.columnId,
         title: result.fields.title,
         description: result.fields.description,
         priority: result.fields.priority,
         order: result.fields.order,
         tags: result.fields.tags ?? [],
-        columnEnteredAt: result.fields.columnEnteredAt.toISOString(),
+        columnEnteredAt: result.fields.columnEnteredAt,
       });
 
       setTitle("");

@@ -1,8 +1,8 @@
 "use server";
 
-/* eslint-disable @clerk/next/require-auth-protection -- Each action validates the current user through requireAuth(), getAuthenticatedUserId(), or getAuthenticatedUser(). */
+/* eslint-disable @clerk/next/require-auth-protection -- Validates workspace access through requireWorkspaceAccess(). */
 
-import { requireAuth } from "@/lib/auth";
+import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
 import type { ServerActionResult } from "@/lib/types";
 import { getUserBoardsPage } from "@/features/board/dal/board";
 import type { BoardWithStats } from "@/features/board/types";
@@ -14,7 +14,7 @@ export async function getUserBoardsPageAction(
 ): Promise<
   ServerActionResult<{ boards: BoardWithStats[]; totalCount: number }>
 > {
-  await requireAuth();
+  const owner = await requireWorkspaceAccess();
 
   const validated = boardPageSchema.safeParse({ page, query });
   if (!validated.success) {
@@ -25,6 +25,7 @@ export async function getUserBoardsPageAction(
   }
 
   const result = await getUserBoardsPage(
+    owner.ownerId,
     validated.data.page,
     validated.data.query,
   );

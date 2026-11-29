@@ -57,14 +57,14 @@ export function useTaskCreateAction({
 
         addTask(finalColumnId, {
           id: result.fields.id,
-          createdAt: result.fields.createdAt.toISOString(),
+          createdAt: result.fields.createdAt,
           columnId: result.fields.columnId,
           title,
           description,
           priority,
           order: result.fields.order ?? "",
           tags: result.fields.tags ?? tags,
-          columnEnteredAt: result.fields.columnEnteredAt.toISOString(),
+          columnEnteredAt: result.fields.columnEnteredAt,
         });
         onClose();
       } catch (error) {

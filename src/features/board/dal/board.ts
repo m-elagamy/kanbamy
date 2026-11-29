@@ -3,7 +3,7 @@ import "server-only";
 import db from "@/lib/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { Board, type Column, type Priority, Prisma } from "@prisma/client";
-import { withOwnerId, withUserId } from "@/lib/auth/wrappers";
+import { withOwnerId } from "@/lib/auth/wrappers";
 import type { ColumnStatus } from "@/features/column/schemas/column";
 import type { BoardWithStats } from "@/features/board/types";
 import { generateKeyBetween } from "fractional-indexing";
@@ -430,4 +430,4 @@ export const getUserBoardsPageForUser = async (
   return fetchUserBoardsPage(userId, page);
 };
 
-export const getUserBoardsPage = withUserId(getUserBoardsPageForUser);
+export const getUserBoardsPage = withOwnerId(getUserBoardsPageForUser);

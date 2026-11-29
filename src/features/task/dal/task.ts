@@ -60,12 +60,12 @@ export const createTask = withOwnerId(
     description?: string,
     priority?: Priority,
     tags?: string[],
-  ): Promise<Task & { boardId: string }> => {
+  ): Promise<(Task & { boardId: string }) | null> => {
     const column = await db.column.findFirst({
       where: { id: columnId, board: { userId } },
       select: { id: true, boardId: true },
     });
-    if (!column) throw new Error("Column not found.");
+    if (!column) return null;
 
     for (
       let attempt = 1;
@@ -111,7 +111,7 @@ export const updateTask = withOwnerId(
     userId: string,
     taskId: string,
     data: EditableTaskData,
-  ): Promise<Task & { boardId: string }> => {
+  ): Promise<(Task & { boardId: string }) | null> => {
     try {
       const task = await db.task.update({
         where: { id: taskId, column: { board: { userId } } },
@@ -125,7 +125,7 @@ export const updateTask = withOwnerId(
         error instanceof Prisma.PrismaClientKnownRequestError &&
         error.code === "P2025"
       ) {
-        throw new Error("Task not found.");
+        return null;
       }
       throw error;
     }

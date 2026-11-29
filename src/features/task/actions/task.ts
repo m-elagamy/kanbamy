@@ -13,10 +13,10 @@ import {
 import { z } from "zod";
 import {
   ServerActionResult,
+  type ClientTask,
   type FilteredBoardColumnTasks,
   type TaskPage,
   type TaskSearchPage,
-  type TaskSummary,
 } from "@/lib/types";
 import {
   createTask,
@@ -38,7 +38,7 @@ import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
 
 export const createTaskAction = async (
   formData: FormData,
-): Promise<ServerActionResult<TaskSummary>> => {
+): Promise<ServerActionResult<ClientTask>> => {
   const owner = await requireWorkspaceAccess();
   const rawTags = formData.getAll("tags").filter(Boolean);
   const data = {
@@ -92,9 +92,9 @@ export const createTaskAction = async (
       priority,
       order: result.data.order,
       tags: result.data.tags,
-      createdAt: result.data.createdAt,
+      createdAt: result.data.createdAt.toISOString(),
       columnId: result.data.columnId,
-      columnEnteredAt: result.data.columnEnteredAt,
+      columnEnteredAt: result.data.columnEnteredAt.toISOString(),
     },
   };
 };

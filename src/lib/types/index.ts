@@ -1,5 +1,5 @@
 import type { BoardFormSchema } from "@/features/board/schemas/board";
-import type { Board, Task } from "@prisma/client";
+import type { Board } from "@prisma/client";
 
 export type FormMode = "create" | "edit";
 
@@ -44,19 +44,6 @@ export type TagOption = {
   className: string;
   dotColor: string;
 };
-
-export type TaskSummary = Pick<
-  Task,
-  | "id"
-  | "title"
-  | "description"
-  | "priority"
-  | "order"
-  | "tags"
-  | "createdAt"
-  | "columnId"
-  | "columnEnteredAt"
->;
 
 export type ClientTask = {
   id: string;
