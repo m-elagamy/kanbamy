@@ -2,8 +2,8 @@
 
 import { Ellipsis } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import PrioritySelector from "@/components/workspace/task/priority-selector";
-import columnStatusOptions from "@/components/workspace/data/column-status-options";
+import PrioritySelector from "@/features/task/components/priority-selector";
+import columnStatusOptions from "@/features/column/data/column-status-options";
 
 export function DashboardPreviewOrbit() {
   const shouldReduceMotion = useReducedMotion();

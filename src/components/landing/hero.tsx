@@ -1,7 +1,7 @@
-import { Badge } from "../ui/badge";
+import { Badge } from "@/components/ui/badge";
 import FloatingParticlesWrapper from "./floating-particles-wrapper";
 import DashboardPreview from "./dashboard-preview";
-import { Tilt } from "../ui/tilt";
+import { Tilt } from "@/components/ui/tilt";
 import { ClientHeroCtaActions } from "./client-auth-cta";
 
 export default function Hero() {

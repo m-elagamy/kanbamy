@@ -8,7 +8,7 @@ import {
 import {
   OverviewContent,
   OverviewPageShell,
-} from "@/components/workspace/overview";
+} from "@/components/dashboard";
 
 /* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */
 

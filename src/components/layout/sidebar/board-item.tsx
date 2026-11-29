@@ -1,8 +1,8 @@
 import Link from "next/link";
-import BoardActions from "@/components/workspace/board/board-actions";
+import BoardActions from "@/features/board/components/board-actions";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import type { SimplifiedBoard } from "@/lib/types/stores/board";
-import { getBoardIdentity } from "@/lib/utils/board-identity";
+import type { SimplifiedBoard } from "@/features/board/types";
+import { getBoardIdentity } from "@/features/board/utils/board-identity";
 
 type BoardItemProps = {
   board: SimplifiedBoard;

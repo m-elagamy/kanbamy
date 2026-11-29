@@ -1,13 +1,13 @@
 import { cache, Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
-import { resolveDemoSession } from "@/lib/demo-session";
-import { getDemoBoardSummary } from "@/lib/dal/demo-board";
-import DemoBreadcrumb from "@/components/demo/demo-breadcrumb";
-import DemoEntrySidebar from "@/components/demo/demo-entry-sidebar";
-import DemoHeaderIndicator from "@/components/demo/demo-header-indicator";
-import DemoSidebar from "@/components/demo/demo-sidebar";
+import { resolveDemoSession } from "@/features/demo/lib/demo-session";
+import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
+import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
+import DemoEntrySidebar from "@/features/demo/components/demo-entry-sidebar";
+import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
+import DemoSidebar from "@/features/demo/components/demo-sidebar";
 import WorkspaceShell from "@/components/layout/workspace-shell";
-import OfflineStatus from "@/components/workspace/offline-status";
+import OfflineStatus from "@/components/shared/offline-status";
 
 export const instant = false;
 

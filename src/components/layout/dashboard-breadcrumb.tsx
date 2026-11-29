@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Home, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
-import useBoardStore from "@/stores/board";
+import useBoardStore from "@/features/board/stores/board.store";
 
 const DashboardBreadcrumb = () => {
   const pathname = usePathname();

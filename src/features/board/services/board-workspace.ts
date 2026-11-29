@@ -1,12 +1,12 @@
 import type { ClientTask } from "@/lib/types";
-import { getBoardByIdForUser } from "@/lib/dal/board";
-import { getTaskDetails } from "@/lib/dal/task";
+import { getBoardByIdForUser } from "@/features/board/dal/board";
+import { getTaskDetails } from "@/features/task/dal/task";
 import type {
   BoardSearchParams,
   BoardTaskDetail,
   BoardWithColumnsAndTasks,
   BoardWorkspaceData,
-} from "../types";
+} from "@/features/board/types";
 
 export function getRequestedTaskId(
   searchParams: BoardSearchParams,

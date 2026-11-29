@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useBoardsFolder } from "@/hooks/use-boards-folder";
+import { useBoardsFolder } from "@/features/board/hooks/use-boards-folder";
 import SidebarLabel from "./sidebar-label";
 
 export default function CollapsibleBoardsGroup({

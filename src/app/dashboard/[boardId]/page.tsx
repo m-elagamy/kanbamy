@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
-import BoardLayout from "@/components/workspace/board";
+import BoardLayout from "@/features/board/components";
 import {
   type BoardSearchParams,
-  loadBoardWorkspace,
 } from "@/features/board";
-import { getBoardByIdForUser } from "@/lib/dal/board";
+import { loadBoardWorkspace } from "@/features/board/services/board-workspace";
+import { getBoardByIdForUser } from "@/features/board/dal/board";
 import {
   requireWorkspaceAccess,
   resolveWorkspaceOwner,

@@ -1,6 +1,6 @@
 import { verifyWebhook } from "@clerk/nextjs/webhooks";
 import type { NextRequest } from "next/server";
-import { deleteUserRecord, prepareUserRecord } from "@/lib/dal/user";
+import { deleteUserRecord, prepareUserRecord } from "@/features/auth/dal/user";
 
 type WebhookEmailAddress = {
   id: string;

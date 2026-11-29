@@ -11,11 +11,11 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import getPriorityIconColor from "@/utils/forms/get-priority-icon-color";
+import getPriorityIconColor from "@/features/task/utils/get-priority-icon-color";
 import RequiredFieldSymbol from "./required-field-symbol";
 import { MotionInput } from "./motion-input";
 import FormMessage from "./form-message";
-import { AiImproveButton } from "./ai-improve-button";
+import { AiImproveButton } from "@/features/ai/components/ai-improve-button";
 import { cn } from "@/lib/utils";
 
 interface FormFieldProps {

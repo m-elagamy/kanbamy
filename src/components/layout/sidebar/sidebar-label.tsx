@@ -1,8 +1,8 @@
 import { Folder, FolderOpen, Inbox, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SidebarGroupLabel, SidebarMenuButton } from "@/components/ui/sidebar";
-import BoardModal from "@/components/workspace/board/board-modal";
-import { BoardSearch } from "@/components/workspace/board/board-search";
+import BoardModal from "@/features/board/components/board-modal";
+import { BoardSearch } from "@/features/search/components/board-search";
 
 const SidebarLabel = ({
   boardsCount,

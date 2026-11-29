@@ -2,7 +2,7 @@
 
 import { useAuth } from "@clerk/nextjs";
 import { Zap } from "lucide-react";
-import { Skeleton } from "../ui/skeleton";
+import { Skeleton } from "@/components/ui/skeleton";
 import CtaButton from "./cta-button";
 import { CtaSectionButtons } from "./cta";
 

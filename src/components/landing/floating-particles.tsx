@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from "motion/react";
-import { glowVariant, particleVariants } from "@/utils/motion-variants";
+import { glowVariant, particleVariants } from "@/lib/utils/motion-variants";
 
 const FloatingParticles = () => {
   const shouldReduceMotion = useReducedMotion();

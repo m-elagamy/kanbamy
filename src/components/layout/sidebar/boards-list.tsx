@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 import { SidebarMenu, SidebarMenuSubButton } from "@/components/ui/sidebar";
-import type { SimplifiedBoard } from "@/lib/types/stores/board";
+import type { SimplifiedBoard } from "@/features/board/types";
 import BoardItem from "./board-item";
 
 type BoardsListProps = {

@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
-import BoardLayout from "@/components/workspace/board";
-import { getDemoWorkspaceContext } from "@/lib/demo-workspace";
+import BoardLayout from "@/features/board/components";
+import { getDemoWorkspaceContext } from "@/features/demo/lib/demo-workspace";
 import {
   type BoardSearchParams,
-  loadBoardWorkspace,
 } from "@/features/board";
+import { loadBoardWorkspace } from "@/features/board/services/board-workspace";
 
 type SearchParams = Promise<BoardSearchParams>;
 

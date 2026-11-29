@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import isElementFocusable from "@/utils/focusable-element";
+import isElementFocusable from "@/lib/utils/focusable-element";
 
 type AutoFocusOnErrorOptions = {
   errorFieldSelectors?: string;

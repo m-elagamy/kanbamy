@@ -1,4 +1,4 @@
-import { debounce } from "@/utils/timing";
+import { debounce } from "@/lib/utils/timing";
 import { useState } from "react";
 
 type UseFormControlProps<T> = {

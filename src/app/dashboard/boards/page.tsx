@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import BoardsPageShell from "@/components/workspace/boards-page-shell";
-import BoardsContent from "@/components/workspace/boards-content";
-import BoardsContentSkeleton from "@/components/workspace/boards-content-skeleton";
+import BoardsPageShell from "@/features/board/components/boards-page-shell";
+import BoardsContent from "@/features/board/components/boards-content";
+import BoardsContentSkeleton from "@/features/board/components/boards-content-skeleton";
 import { requireAuth } from "@/lib/auth";
 
 /* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */

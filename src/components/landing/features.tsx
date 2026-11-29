@@ -8,8 +8,8 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react";
-import columnStatusOptions from "@/components/workspace/data/column-status-options";
-import { Badge } from "../ui/badge";
+import columnStatusOptions from "@/features/column/data/column-status-options";
+import { Badge } from "@/components/ui/badge";
 
 const priorityStyles: Record<
   string,

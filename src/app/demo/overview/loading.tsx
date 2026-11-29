@@ -1,3 +1,1 @@
-import DashboardLoading from "@/app/dashboard/(overview)/loading";
-
-export default DashboardLoading;
+export { default } from "@/components/dashboard/overview-loading";

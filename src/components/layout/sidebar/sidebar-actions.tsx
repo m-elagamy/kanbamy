@@ -1,8 +1,8 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import BoardModal from "@/components/workspace/board/board-modal";
-import { BoardSearch } from "@/components/workspace/board/board-search";
+import BoardModal from "@/features/board/components/board-modal";
+import { BoardSearch } from "@/features/search/components/board-search";
 import {
   SidebarGroup,
   SidebarMenu,

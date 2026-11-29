@@ -3,8 +3,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, ChevronDown, ChevronUp, Ellipsis, Minus, type LucideIcon } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
-import columnStatusOptions from "@/components/workspace/data/column-status-options";
-import { getBoardIdentity } from "@/lib/utils/board-identity";
+import columnStatusOptions from "@/features/column/data/column-status-options";
+import { getBoardIdentity } from "@/features/board/utils/board-identity";
 import HowItWorksBackground from "./how-it-works-background";
 
 const steps = [

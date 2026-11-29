@@ -5,7 +5,7 @@ import { isUserAuthenticated } from "@/lib/auth";
 import {
   AuthStatusMessage,
   AuthStatusShell,
-} from "./components/auth-status-screen";
+} from "@/features/auth/components/auth-status-screen";
 
 export default function AuthLayout({
   children,

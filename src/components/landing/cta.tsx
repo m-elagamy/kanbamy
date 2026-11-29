@@ -3,8 +3,8 @@
 import type { ReactNode } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import { Zap } from "lucide-react";
-import { fadeIn, gridVariants } from "@/utils/motion-variants";
-import { Spotlight } from "../ui/spotlight";
+import { fadeIn, gridVariants } from "@/lib/utils/motion-variants";
+import { Spotlight } from "@/components/ui/spotlight";
 import CtaButton from "./cta-button";
 
 export default function Cta({ children }: { children: ReactNode }) {

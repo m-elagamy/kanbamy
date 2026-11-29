@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import { after, connection } from "next/server";
-import WelcomeSetup from "./components/welcome-setup";
-import { ensureUserRecord, getOnboardingStateForUser } from "@/lib/dal/user";
+import WelcomeSetup from "@/features/board/components/welcome-setup";
+import { ensureUserRecord, getOnboardingStateForUser } from "@/features/auth/dal/user";
 import {
   getAuthenticatedUser,
   requireAuth,

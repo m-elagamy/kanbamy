@@ -13,7 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AUTH_ROUTES } from "@/lib/constants";
-import { Button, buttonVariants } from "../ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface CtaButtonProps {

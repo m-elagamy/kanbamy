@@ -1,8 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import TasksPageShell from "@/components/workspace/tasks-page-shell";
-import TasksContent from "@/components/workspace/tasks-content";
-import TasksContentSkeleton from "@/components/workspace/tasks-content-skeleton";
+import TasksPageShell from "@/features/task/components/tasks-page-shell";
+import TasksContent from "@/features/task/components/tasks-content";
+import TasksContentSkeleton from "@/features/task/components/tasks-content-skeleton";
 import { getAuthenticatedUserId, requireAuth } from "@/lib/auth";
 
 /* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */

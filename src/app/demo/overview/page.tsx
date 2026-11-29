@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import type { BoardWithStats } from "@/lib/types/stores/board";
+import type { BoardWithStats } from "@/features/board/types";
 import {
   OverviewContent,
   OverviewPageShell,
-} from "@/components/workspace/overview";
-import { getDemoWorkspaceContext } from "@/lib/demo-workspace";
+} from "@/components/dashboard";
+import { getDemoWorkspaceContext } from "@/features/demo/lib/demo-workspace";
 
 export const metadata: Metadata = {
   title: "Demo Overview",

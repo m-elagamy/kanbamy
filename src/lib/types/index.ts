@@ -1,4 +1,4 @@
-import type { BoardFormSchema } from "@/schemas/board";
+import type { BoardFormSchema } from "@/features/board/schemas/board";
 import type { Board, Task } from "@prisma/client";
 
 export type FormMode = "create" | "edit";

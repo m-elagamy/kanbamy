@@ -1,7 +1,7 @@
 import { ZodSchema } from "zod";
-import validateFormData from "@/utils/forms/validate-form-data";
-import hasChanges from "@/utils/forms/check-for-changes";
-import hasDuplicateTitle from "@/utils/forms/check-for-duplicates";
+import validateFormData from "@/lib/utils/forms/validate-form-data";
+import hasChanges from "@/lib/utils/forms/check-for-changes";
+import hasDuplicateTitle from "@/lib/utils/forms/check-for-duplicates";
 import useAutoFocusOnError from "./use-auto-focus-on-error";
 import useErrorManagement from "./use-error-management";
 import useFormValues from "./use-form-values";

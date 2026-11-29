@@ -1,5 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import BoardsContentSkeleton from "@/components/workspace/boards-content-skeleton";
+import BoardsContentSkeleton from "@/features/board/components/boards-content-skeleton";
 
 export default function BoardsPageLoading() {
   return (

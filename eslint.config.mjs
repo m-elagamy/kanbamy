@@ -29,7 +29,7 @@ const eslintConfig = defineConfig([
       "@clerk/next/require-auth-protection": [
         "error",
         {
-          protected: ["src/app/dashboard/**", "src/app/welcome/**", "src/actions/**"],
+          protected: ["src/app/dashboard/**", "src/app/welcome/**", "src/actions/**", "src/features/**/actions/**"],
           public: ["src/app/(auth)/**", "src/app/sso-callback/**"],
         },
       ],

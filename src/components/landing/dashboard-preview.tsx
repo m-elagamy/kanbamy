@@ -8,7 +8,7 @@ import {
   Search,
   type LucideIcon,
 } from "lucide-react";
-import columnStatusOptions from "@/components/workspace/data/column-status-options";
+import columnStatusOptions from "@/features/column/data/column-status-options";
 import { BorderTrail } from "@/components/ui/border-trail";
 import {
   DashboardPreviewFloatingElements,

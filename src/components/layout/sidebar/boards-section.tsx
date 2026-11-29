@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { SidebarGroupContent } from "@/components/ui/sidebar";
-import { getAllUserBoardsForUser } from "@/lib/dal/user";
+import { getAllUserBoardsForUser } from "@/features/board/dal/board";
 import { getAuthenticatedUserId } from "@/lib/auth";
 import CollapsibleBoardsGroup from "./collapsible-boards-group";
 import { BoardsList } from "./boards-list";

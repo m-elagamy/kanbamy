@@ -1,6 +1,6 @@
 "use client";
 
-import BoardErrorContent from "@/components/workspace/board/board-error-content";
+import BoardErrorContent from "@/features/board/components/board-error-content";
 
 export default function BoardError({
   error,

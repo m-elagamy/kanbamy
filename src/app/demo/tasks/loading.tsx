@@ -1,3 +1,1 @@
-import TasksPageLoading from "@/app/dashboard/tasks/loading";
-
-export default TasksPageLoading;
+export { default } from "@/features/task/components/tasks-page-loading";

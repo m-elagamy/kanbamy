@@ -1,9 +1,9 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import TasksPageShell from "@/components/workspace/tasks-page-shell";
-import TasksContent from "@/components/workspace/tasks-content";
-import TasksContentSkeleton from "@/components/workspace/tasks-content-skeleton";
-import { getDemoWorkspaceContext } from "@/lib/demo-workspace";
+import TasksPageShell from "@/features/task/components/tasks-page-shell";
+import TasksContent from "@/features/task/components/tasks-content";
+import TasksContentSkeleton from "@/features/task/components/tasks-content-skeleton";
+import { getDemoWorkspaceContext } from "@/features/demo/lib/demo-workspace";
 
 type SearchParams = Promise<{
   filter?: string;

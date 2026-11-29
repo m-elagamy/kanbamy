@@ -2,11 +2,11 @@ import { Suspense } from "react";
 import { cookies } from "next/headers";
 import { redirect, unauthorized } from "next/navigation";
 import { getUser, requireAuth } from "@/lib/auth";
-import { getOnboardingStateForUser } from "@/lib/dal/user";
+import { getOnboardingStateForUser } from "@/features/auth/dal/user";
 import DashboardSidebar from "@/components/layout/sidebar";
 import DashboardBreadcrumb from "@/components/layout/dashboard-breadcrumb";
 import WorkspaceShell from "@/components/layout/workspace-shell";
-import OfflineStatus from "@/components/workspace/offline-status";
+import OfflineStatus from "@/components/shared/offline-status";
 
 /* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced per page/DAL; this layout only reads the user profile via getUser() and calls unauthorized() if missing. */
 
