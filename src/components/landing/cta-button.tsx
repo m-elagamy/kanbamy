@@ -137,14 +137,14 @@ export default function CtaButton({
       size={size}
       asChild
     >
-      <Link href={href} prefetch={false}>
+      <Link href={href} prefetch={isSignedIn ? undefined : false}>
         <CtaLinkContent
           label={label}
           showIcon={showIcon}
           iconBeforeLabel={iconBeforeLabel}
           IconComponent={IconComponent}
           iconClassName={iconClassName}
-          trackPending={variant === "demo" && !isSignedIn}
+          trackPending={isSignedIn || variant === "demo"}
         />
       </Link>
     </Button>
