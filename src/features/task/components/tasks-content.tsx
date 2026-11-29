@@ -18,7 +18,7 @@ import {
   TASK_SORT_VALUES,
 } from "@/features/task/data/task-filters";
 import { getBoardIdentity } from "@/features/board/utils/board-identity";
-import { buildTasksUrl } from "@/lib/workspace/url";
+import { buildBoardUrl, buildTasksUrl } from "@/lib/workspace/url";
 import { getWorkspaceTasksOverviewPageForUser } from "@/features/task/dal/task";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import Pagination from "@/components/shared/pagination";
@@ -167,10 +167,7 @@ export default async function TasksContent({
                 columnStatusOptions[task.column.status as keyof typeof columnStatusOptions];
               const StatusIcon = statusOption?.icon;
 
-              const taskHref =
-                basePath === "/demo"
-                  ? `/demo?focus=${task.id}`
-                  : `${basePath}/${task.board.id}?focus=${task.id}`;
+              const taskHref = buildBoardUrl(basePath, task.board.id, task.id);
 
               return (
                 <Link

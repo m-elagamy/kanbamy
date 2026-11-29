@@ -14,6 +14,7 @@ import type { ClientTask, TaskSearchResult } from "@/lib/types";
 import type { BoardWithStats } from "@/features/board/types";
 import type { BoardSearchState, TaskSearchState } from "../types";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
+import { buildBoardUrl } from "@/lib/workspace/url";
 import dynamic from "next/dynamic";
 
 const BoardSearchDialog = dynamic(
@@ -294,9 +295,7 @@ export function BoardSearch({
       };
       if (scope === "workspace") {
         setOpen(false);
-        const boardUrl =
-          basePath === "/demo" ? "/demo" : `${basePath}/${task.board.id}`;
-        router.push(`${boardUrl}?focus=${task.id}`);
+        router.push(buildBoardUrl(basePath, task.board.id, task.id));
       } else {
         pendingTaskRef.current = clientTask;
         setOpen(false);
@@ -308,7 +307,7 @@ export function BoardSearch({
   const handleBoardSelect = useCallback(
     (board: BoardWithStats) => {
       setOpen(false);
-      router.push(basePath === "/demo" ? "/demo" : `${basePath}/${board.id}`);
+      router.push(buildBoardUrl(basePath, board.id));
     },
     [basePath, router],
   );

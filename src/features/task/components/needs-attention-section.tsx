@@ -17,6 +17,7 @@ import { getBoardIdentity } from "@/features/board/utils/board-identity";
 import { getTaskAgeDays } from "@/features/task/utils/task-helpers";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import { NeedsAttentionItemsSkeleton } from "@/components/dashboard/overview-content-skeleton";
+import { buildBoardUrl } from "@/lib/workspace/url";
 
 async function NeedsAttentionCountBadge({
   tasksPromise,
@@ -200,10 +201,7 @@ function NeedsAttentionTaskCard({
     </>
   );
 
-  const targetHref =
-    basePath === "/demo"
-      ? `/demo?focus=${task.id}`
-      : `${basePath}/${task.board.id}?focus=${task.id}`;
+  const targetHref = buildBoardUrl(basePath, task.board.id, task.id);
 
   if (canNavigateTasks) {
     return (

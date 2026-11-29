@@ -31,17 +31,18 @@ export default function OverviewContent({
     ownerIdPromise,
     getDemoBoardId ? getDemoBoardId() : Promise.resolve(undefined),
   ]).then(async ([ownerId, demoBoardId]) => {
-    const [allBoards, stats] = await Promise.all([
+    if (demoBoardId) {
+      const allBoards = await getUserBoardsWithStatsForUser(ownerId);
+      const boards = allBoards.filter((board) => board.id === demoBoardId);
+      return { boards, totalBoards: boards.length };
+    }
+
+    const [boards, stats] = await Promise.all([
       getUserBoardsWithStatsForUser(ownerId),
       getDashboardStatsForUser(ownerId),
     ]);
 
-    const boards = demoBoardId
-      ? allBoards.filter((board) => board.id === demoBoardId)
-      : allBoards;
-    const totalBoards = demoBoardId ? boards.length : stats.totalBoards;
-
-    return { boards, totalBoards };
+    return { boards, totalBoards: stats.totalBoards };
   });
 
   return (

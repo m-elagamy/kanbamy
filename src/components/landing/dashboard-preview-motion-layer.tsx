@@ -1,9 +1,29 @@
 "use client";
 
-import { Ellipsis } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  CircleCheck,
+  Ellipsis,
+  Minus,
+  RefreshCw,
+  SquareCheck,
+} from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import PrioritySelector from "@/features/task/components/priority-selector";
-import columnStatusOptions from "@/features/column/data/column-status-options";
+
+const PREVIEW_STATUS_OPTIONS = {
+  "To Do": { icon: SquareCheck, color: "#4A90E2" },
+  "In Progress": { icon: RefreshCw, color: "#F5A623" },
+  Done: { icon: CircleCheck, color: "#7ED321" },
+} as const;
+
+const PREVIEW_PRIORITY_OPTIONS = {
+  low: { label: "Low", icon: ChevronDown, colorClass: "text-sky-400/75" },
+  medium: { label: "Medium", icon: Minus, colorClass: "text-amber-500/80" },
+  high: { label: "High", icon: ChevronUp, colorClass: "text-destructive/80" },
+} as const;
+
+type PreviewPriority = keyof typeof PREVIEW_PRIORITY_OPTIONS;
 
 export function DashboardPreviewOrbit() {
   const shouldReduceMotion = useReducedMotion();
@@ -155,15 +175,17 @@ function FloatingTaskCard({
   delay,
 }: {
   title: string;
-  status: "To Do" | "In Progress" | "Done";
-  priority: string;
+  status: keyof typeof PREVIEW_STATUS_OPTIONS;
+  priority: PreviewPriority;
   side: "left-top" | "right-top" | "right-bottom";
   rotate: number;
   delay: number;
 }) {
   const shouldReduceMotion = useReducedMotion();
-  const option = columnStatusOptions[status];
+  const option = PREVIEW_STATUS_OPTIONS[status];
   const StatusIcon = option.icon;
+  const priorityOption = PREVIEW_PRIORITY_OPTIONS[priority];
+  const PriorityIcon = priorityOption.icon;
 
   const position = {
     "left-top": "-left-48 top-[15%]",
@@ -205,7 +227,18 @@ function FloatingTaskCard({
       </div>
       <div className="text-muted-foreground mt-3 flex items-center justify-between gap-2 text-[0.6875rem]">
         <span>{status}</span>
-        <PrioritySelector priority={priority} />
+        <span
+          className="text-muted-foreground inline-flex items-center gap-1 text-xs"
+          title={`${priorityOption.label} priority`}
+          aria-label={`${priorityOption.label} priority`}
+        >
+          <PriorityIcon
+            size={14}
+            className={priorityOption.colorClass}
+            aria-hidden="true"
+          />
+          <span className="truncate capitalize">{priorityOption.label}</span>
+        </span>
       </div>
     </motion.div>
   );
@@ -213,7 +246,7 @@ function FloatingTaskCard({
 
 export function DashboardPreviewFloatingElements() {
   const shouldReduceMotion = useReducedMotion();
-  const floatingStatus = columnStatusOptions["In Progress"];
+  const floatingStatus = PREVIEW_STATUS_OPTIONS["In Progress"];
   const FloatingStatusIcon = floatingStatus.icon;
 
   return (
