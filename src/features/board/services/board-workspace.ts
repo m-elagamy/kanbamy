@@ -1,6 +1,6 @@
 import type { ClientTask } from "@/lib/types";
 import { getBoardByIdForUser } from "@/features/board/dal/board";
-import { getTaskDetails } from "@/features/task/dal/task";
+import { getTaskDetails } from "@/features/task/dal/task-queries";
 import type {
   BoardSearchParams,
   BoardTaskDetail,

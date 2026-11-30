@@ -22,12 +22,14 @@ import {
   createTask,
   updateTask,
   deleteTask,
+  updateTaskPosition,
+} from "@/features/task/dal/task-mutations";
+import {
   getColumnTasksPage,
   getBoardFilteredTasks,
   getBoardTasksPage,
   getTaskForRename,
-  updateTaskPosition,
-} from "@/features/task/dal/task";
+} from "@/features/task/dal/task-queries";
 import handlePrismaError from "@/lib/server/prisma-error-handler";
 import {
   revalidateUserBoard,

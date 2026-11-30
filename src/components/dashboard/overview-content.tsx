@@ -2,7 +2,7 @@ import {
   getDashboardStatsForUser,
   getUserBoardsWithStatsForUser,
 } from "@/features/board/dal/board";
-import { getNeedsAttentionTasksForUser } from "@/features/task/dal/task";
+import { getNeedsAttentionTasksForUser } from "@/features/task/dal/workspace-task-queries";
 import NeedsAttentionSection from "@/features/task/components/needs-attention-section";
 import OverviewBoardsGrid, {
   type OverviewBoardsData,

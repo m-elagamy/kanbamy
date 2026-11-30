@@ -19,7 +19,7 @@ import {
 } from "@/features/task/data/task-filters";
 import { getBoardIdentity } from "@/features/board/utils/board-identity";
 import { buildBoardUrl, buildTasksUrl } from "@/lib/workspace/url";
-import { getWorkspaceTasksOverviewPageForUser } from "@/features/task/dal/task";
+import { getWorkspaceTasksOverviewPageForUser } from "@/features/task/dal/workspace-task-queries";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import Pagination from "@/components/shared/pagination";
 import PrioritySelector from "./priority-selector";
