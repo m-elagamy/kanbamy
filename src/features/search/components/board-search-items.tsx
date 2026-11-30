@@ -37,8 +37,6 @@ export function BoardSearchResultItem({
   board: BoardWithStats;
   onSelect: (board: BoardWithStats) => void;
 }) {
-  const openTasksCount = board._count?.openTasks ?? 0;
-
   return (
     <CommandItem
       value={`board-${board.id}`}
@@ -54,15 +52,10 @@ export function BoardSearchResultItem({
           </p>
         )}
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <span className="text-muted-foreground text-xs tabular-nums">
-          {openTasksCount} open
-        </span>
-        <CornerDownLeft
-          className="text-muted-foreground/70 hidden size-3.5 shrink-0 opacity-0 transition-opacity group-data-[selected=true]:opacity-100 sm:block"
-          aria-hidden="true"
-        />
-      </div>
+      <CornerDownLeft
+        className="text-muted-foreground/70 hidden size-3.5 shrink-0 opacity-0 transition-opacity group-data-[selected=true]:opacity-100 sm:block"
+        aria-hidden="true"
+      />
     </CommandItem>
   );
 }
