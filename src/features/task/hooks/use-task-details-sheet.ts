@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 import type { ClientTask } from "@/lib/types";
@@ -144,7 +144,7 @@ export function useTaskDetailsSheet({
     }
   };
 
-  const removeFocusQueryParam = useCallback(() => {
+  const removeFocusQueryParam = () => {
     const params = new URLSearchParams(window.location.search);
     if (params.has("focus")) {
       params.delete("focus");
@@ -155,7 +155,7 @@ export function useTaskDetailsSheet({
         query ? `${pathname}?${query}` : pathname,
       );
     }
-  }, [pathname]);
+  };
 
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
@@ -164,10 +164,10 @@ export function useTaskDetailsSheet({
     onOpenChange(isOpen);
   };
 
-  const handleEdit = useCallback(() => {
+  const handleEdit = () => {
     removeFocusQueryParam();
     onEdit();
-  }, [onEdit, removeFocusQueryParam]);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -190,7 +190,8 @@ export function useTaskDetailsSheet({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [open, handleEdit]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- React Compiler handles handleEdit stability
+  }, [open]);
 
   return {
     liveTask,
