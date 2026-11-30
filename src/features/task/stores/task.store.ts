@@ -38,6 +38,28 @@ const initialState: TaskState = {
 
 const createOperationId = () => crypto.randomUUID();
 
+function syncColumnFilterCache(state: TaskState, columnId: string) {
+  const columnCache = state.columnFilterCache[columnId];
+  if (!columnCache) return;
+
+  const page = state.columnPages[columnId];
+  const currentFilterKey = page ? getBoardFilterKey(page.filter) : null;
+
+  for (const key of Object.keys(columnCache)) {
+    if (key !== currentFilterKey) {
+      delete columnCache[key];
+    }
+  }
+
+  if (currentFilterKey && page && columnCache[currentFilterKey]) {
+    columnCache[currentFilterKey] = {
+      taskIds: [...(state.columnTaskIds[columnId] ?? [])],
+      nextCursor: page.nextCursor,
+      totalCount: page.totalCount,
+    };
+  }
+}
+
 export const useTaskStore = create<TaskStore>()(
   subscribeWithSelector(
     immer((set, get) => ({
@@ -342,21 +364,7 @@ export const useTaskStore = create<TaskStore>()(
             state.columnTaskIds[columnId].push(task.id);
           }
 
-          if (state.columnFilterCache[columnId]) {
-            const currentFilterKey = page ? getBoardFilterKey(page.filter) : null;
-            for (const key of Object.keys(state.columnFilterCache[columnId])) {
-              if (key !== currentFilterKey) {
-                delete state.columnFilterCache[columnId][key];
-              }
-            }
-            if (currentFilterKey && page && state.columnFilterCache[columnId][currentFilterKey]) {
-              state.columnFilterCache[columnId][currentFilterKey] = {
-                taskIds: [...state.columnTaskIds[columnId]],
-                nextCursor: page.nextCursor,
-                totalCount: page.totalCount,
-              };
-            }
-          }
+          syncColumnFilterCache(state, columnId);
         });
       },
 
@@ -375,21 +383,7 @@ export const useTaskStore = create<TaskStore>()(
             ).filter((id) => id !== taskId);
           }
 
-          if (state.columnFilterCache[task.columnId]) {
-            const currentFilterKey = page ? getBoardFilterKey(page.filter) : null;
-            for (const key of Object.keys(state.columnFilterCache[task.columnId])) {
-              if (key !== currentFilterKey) {
-                delete state.columnFilterCache[task.columnId][key];
-              }
-            }
-            if (currentFilterKey && page && state.columnFilterCache[task.columnId][currentFilterKey]) {
-              state.columnFilterCache[task.columnId][currentFilterKey] = {
-                taskIds: [...(state.columnTaskIds[task.columnId] ?? [])],
-                nextCursor: page.nextCursor,
-                totalCount: page.totalCount,
-              };
-            }
-          }
+          syncColumnFilterCache(state, task.columnId);
         });
       },
 
