@@ -53,6 +53,8 @@ export default function TaskDetailsSheet({
     currentColumnId,
     columns,
     currentStatus,
+    boardTitle,
+    boardDescription,
     isCompleted,
     isTerminalStatus,
     isDeleting,
@@ -67,9 +69,6 @@ export default function TaskDetailsSheet({
     handleMove,
     handleOpenChange,
     handleEdit,
-    inlineDescription,
-    isImprovingDescription,
-    handleImproveDescription,
   } = useTaskDetailsSheet({
     task,
     columnId,
@@ -203,17 +202,11 @@ export default function TaskDetailsSheet({
               <div className="border-border/60 border-t" />
 
               <TaskDetailsDescription
-                description={liveTask.description}
-                isEditing={inlineDescription.isEditing}
-                draft={inlineDescription.value}
-                isSaving={inlineDescription.isSaving}
-                hasDescription={inlineDescription.hasDescription}
-                onDraftChange={inlineDescription.setValue}
-                onStartEditing={inlineDescription.startEditing}
-                onCancelEditing={inlineDescription.cancelEditing}
-                onSave={inlineDescription.save}
-                isImproving={isImprovingDescription}
-                onAiImprove={handleImproveDescription}
+                task={liveTask}
+                columnId={currentColumnId}
+                boardTitle={boardTitle}
+                boardDescription={boardDescription}
+                isSheetOpen={open}
               />
             </div>
           </div>

@@ -1,45 +1,66 @@
 "use client";
 
+import { useEffect } from "react";
 import { AlignLeft, Check, Copy, Loader2, Pencil } from "lucide-react";
+import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
+import { useTaskInlineDescription } from "@/features/task/hooks/use-task-inline-description";
+import { useWritingImprovement } from "@/features/ai/hooks/use-writing-improvement";
 import RichDescription from "./rich-description";
 import MarkdownTextarea from "./markdown-textarea";
 
 type TaskDetailsDescriptionProps = {
-  description?: string | null;
-  isEditing: boolean;
-  draft: string;
-  isSaving: boolean;
-  hasDescription: boolean;
-  onDraftChange: (value: string) => void;
-  onStartEditing: () => void;
-  onCancelEditing: () => void;
-  onSave: () => Promise<void>;
-  isImproving: boolean;
-  onAiImprove: () => void;
+  task: ClientTask;
+  columnId?: string | null;
+  boardTitle?: string;
+  boardDescription?: string;
+  isSheetOpen: boolean;
 };
 
 export function TaskDetailsDescription({
-  description,
-  isEditing,
-  draft,
-  isSaving,
-  hasDescription,
-  onDraftChange,
-  onStartEditing,
-  onCancelEditing,
-  onSave,
-  isImproving,
-  onAiImprove,
+  task,
+  columnId,
+  boardTitle,
+  boardDescription,
+  isSheetOpen,
 }: TaskDetailsDescriptionProps) {
   const { copied, copy } = useCopyToClipboard({
     errorMessage: "Failed to copy description",
   });
 
+  const {
+    isEditing,
+    value: draft,
+    isSaving,
+    hasDescription,
+    setValue: setDraft,
+    setIsEditing,
+    startEditing,
+    cancelEditing,
+    save,
+  } = useTaskInlineDescription({ task, columnId });
+
+  const { isImprovingDescription, handleImproveDescription } =
+    useWritingImprovement({
+      scope: "task",
+      title: task.title,
+      description: draft,
+      boardName: boardTitle,
+      boardDescription,
+      onApplyTitle: () => {},
+      onApplyDescription: setDraft,
+    });
+
+  useEffect(() => {
+    if (!isSheetOpen) {
+      setIsEditing(false);
+    }
+  }, [isSheetOpen, setIsEditing]);
+
   const handleCopy = async () => {
-    if (!description) return;
-    await copy(description);
+    if (!task.description) return;
+    await copy(task.description);
   };
 
   return (
@@ -51,7 +72,7 @@ export function TaskDetailsDescription({
 
         {!isEditing && (
           <div className="flex items-center gap-1.5">
-            {description && (
+            {task.description && (
               <Button
                 type="button"
                 variant="ghost"
@@ -79,7 +100,7 @@ export function TaskDetailsDescription({
               variant="ghost"
               size="sm"
               className="border-border/70 bg-card/60 text-muted-foreground hover:border-border hover:bg-accent hover:text-foreground h-6.5 cursor-pointer gap-1.5 rounded-md border px-2 text-[11px] font-medium shadow-2xs transition-colors"
-              onClick={onStartEditing}
+              onClick={startEditing}
               title="Edit description inline"
             >
               <Pencil className="size-3" />
@@ -94,15 +115,15 @@ export function TaskDetailsDescription({
           <MarkdownTextarea
             name="description"
             value={draft}
-            onChange={onDraftChange}
-            onSubmit={onSave}
+            onChange={setDraft}
+            onSubmit={save}
             placeholder="Add description or notes..."
             maxLength={2000}
             disabled={isSaving}
             textareaClassName="min-h-[240px] sm:min-h-[300px] max-h-[50vh] resize-y"
             previewClassName="min-h-[240px] sm:min-h-[300px] max-h-[50vh]"
-            onAiImprove={onAiImprove}
-            isAiImproving={isImproving}
+            onAiImprove={handleImproveDescription}
+            isAiImproving={isImprovingDescription}
             isAiDisabled={!draft.trim() || isSaving}
             aiImproveLabel="Improve description with AI"
           />
@@ -126,7 +147,7 @@ export function TaskDetailsDescription({
                   variant="ghost"
                   size="sm"
                   disabled={isSaving}
-                  onClick={onCancelEditing}
+                  onClick={cancelEditing}
                   className="h-8 cursor-pointer px-3 text-xs"
                 >
                   Cancel
@@ -136,7 +157,7 @@ export function TaskDetailsDescription({
                 type="button"
                 size="sm"
                 disabled={isSaving || !draft.trim()}
-                onClick={() => void onSave()}
+                onClick={() => void save()}
                 className="h-8 cursor-pointer gap-1.5 px-3 text-xs font-medium"
               >
                 {isSaving ? (
@@ -151,26 +172,26 @@ export function TaskDetailsDescription({
             </div>
           </div>
         </div>
-      ) : description ? (
+      ) : task.description ? (
         <div
           role="button"
           tabIndex={0}
-          onClick={onStartEditing}
+          onClick={startEditing}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
-              onStartEditing();
+              startEditing();
             }
           }}
           title="Click to edit description inline"
           className="group min-h-16 cursor-pointer rounded-lg border border-transparent bg-muted/25 p-3 transition-colors hover:border-border/60 hover:bg-muted/35 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
         >
-          <RichDescription content={description} size="sm" />
+          <RichDescription content={task.description} size="sm" />
         </div>
       ) : (
         <button
           type="button"
-          onClick={onStartEditing}
+          onClick={startEditing}
           className="text-muted-foreground/60 hover:text-muted-foreground group flex w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-3 text-left text-sm transition-colors hover:border-border/80 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           <AlignLeft

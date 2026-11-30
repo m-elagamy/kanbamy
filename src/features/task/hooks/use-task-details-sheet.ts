@@ -6,8 +6,6 @@ import { useShallow } from "zustand/react/shallow";
 import type { ClientTask } from "@/lib/types";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useTaskFieldUpdate } from "@/features/task/hooks/use-task-field-update";
-import { useTaskInlineDescription } from "@/features/task/hooks/use-task-inline-description";
-import { useWritingImprovement } from "@/features/ai/hooks/use-writing-improvement";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import useBoardStore from "@/features/board/stores/board.store";
 import { useColumnStore } from "@/features/column/stores/column.store";
@@ -45,11 +43,6 @@ export function useTaskDetailsSheet({
   const liveTask = useTaskStore((state) => state.tasks[task.id]) ?? task;
   const currentColumnId = liveTask.columnId || columnId;
 
-  const inlineDescription = useTaskInlineDescription({
-    task: liveTask,
-    columnId: currentColumnId,
-  });
-
   const boardId = useBoardStore((state) => state.activeBoardId);
   const activeBoard = useBoardStore((state) =>
     boardId ? state.boards[boardId] : null,
@@ -85,17 +78,6 @@ export function useTaskDetailsSheet({
     task: liveTask,
     columnId: currentColumnId,
   });
-
-  const { isImprovingDescription, handleImproveDescription } =
-    useWritingImprovement({
-      scope: "task",
-      title: liveTask.title,
-      description: inlineDescription.value,
-      boardName: activeBoard?.title,
-      boardDescription: activeBoard?.description ?? undefined,
-      onApplyTitle: () => {},
-      onApplyDescription: (newDesc) => inlineDescription.setValue(newDesc),
-    });
 
   const handleCopyLink = async () => {
     const url = new URL(window.location.href);
@@ -178,7 +160,6 @@ export function useTaskDetailsSheet({
   const handleOpenChange = (isOpen: boolean) => {
     if (!isOpen) {
       removeFocusQueryParam();
-      inlineDescription.setIsEditing(false);
     }
     onOpenChange(isOpen);
   };
@@ -216,6 +197,8 @@ export function useTaskDetailsSheet({
     currentColumnId,
     columns,
     currentStatus,
+    boardTitle: activeBoard?.title,
+    boardDescription: activeBoard?.description ?? undefined,
     isCompleted,
     isTerminalStatus,
     isDeleting,
@@ -230,8 +213,5 @@ export function useTaskDetailsSheet({
     handleMove,
     handleOpenChange,
     handleEdit,
-    inlineDescription,
-    isImprovingDescription,
-    handleImproveDescription,
   };
 }
