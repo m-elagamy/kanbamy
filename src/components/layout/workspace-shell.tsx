@@ -9,6 +9,7 @@ type WorkspaceShellProps = {
   children: ReactNode;
   sidebar: ReactNode;
   breadcrumb: ReactNode;
+  breadcrumbFallback?: ReactNode;
   headerIndicator?: ReactNode;
   offlineStatus?: ReactNode;
   defaultOpen?: boolean;
@@ -18,6 +19,7 @@ export default function WorkspaceShell({
   children,
   sidebar,
   breadcrumb,
+  breadcrumbFallback,
   headerIndicator,
   offlineStatus,
   defaultOpen,
@@ -28,7 +30,7 @@ export default function WorkspaceShell({
       <SidebarInset className="border-border/60 min-h-0 min-w-0 border">
         <header className="border-border/60 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-40 flex h-12 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-b px-4 backdrop-blur md:rounded-t-xl">
           <SidebarTrigger className="shrink-0" />
-          <Suspense fallback={<div className="min-w-0 flex-1" />}>
+          <Suspense fallback={breadcrumbFallback ?? <div className="min-w-0 flex-1" />}>
             {breadcrumb}
           </Suspense>
           <div className="hidden shrink-0 sm:block">{headerIndicator}</div>
@@ -36,9 +38,7 @@ export default function WorkspaceShell({
             <Suspense fallback={null}>
               <CopyBoardLink />
             </Suspense>
-            <Suspense fallback={null}>
-              <KeyboardShortcuts />
-            </Suspense>
+            <KeyboardShortcuts />
           </div>
         </header>
         {offlineStatus}

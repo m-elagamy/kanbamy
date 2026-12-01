@@ -2,7 +2,9 @@ import { cache, Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
-import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
+import DemoBreadcrumb, {
+  DemoBreadcrumbFallback,
+} from "@/features/demo/components/demo-breadcrumb";
 import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
 import {
   DemoSidebarBody,
@@ -29,10 +31,11 @@ export default function DemoLayout({
           </DemoSidebarFrame>
         }
         breadcrumb={
-          <Suspense fallback={<DemoBreadcrumb boardTitle="Demo" />}>
+          <Suspense fallback={<DemoBreadcrumb />}>
             <DemoBreadcrumbAsync />
           </Suspense>
         }
+        breadcrumbFallback={<DemoBreadcrumbFallback />}
         headerIndicator={<DemoHeaderIndicator />}
         offlineStatus={<OfflineStatus />}
       >

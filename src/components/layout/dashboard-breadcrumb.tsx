@@ -4,7 +4,22 @@ import Link from "next/link";
 import { Home, ChevronRight } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
+import { Skeleton } from "@/components/ui/skeleton";
 import useBoardStore from "@/features/board/stores/board.store";
+
+export function DashboardBreadcrumbFallback() {
+  return (
+    <div className="text-muted-foreground flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-sm">
+      <Link
+        href="/dashboard"
+        className="hover:text-primary flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors"
+      >
+        <Home size={14} />
+        <span>Dashboard</span>
+      </Link>
+    </div>
+  );
+}
 
 const DashboardBreadcrumb = () => {
   const pathname = usePathname();
@@ -14,11 +29,14 @@ const DashboardBreadcrumb = () => {
       activeBoardId: state.activeBoardId,
     })),
   );
+  const boardId =
+    pathname !== "/dashboard/tasks" && pathname !== "/dashboard/boards"
+      ? pathname.match(/^\/dashboard\/(.+)/)?.[1]
+      : undefined;
+
   const getPageLabel = (): string | null => {
     if (pathname === "/dashboard/tasks") return "Tasks";
     if (pathname === "/dashboard/boards") return "Boards";
-
-    const boardId = pathname.match(/^\/dashboard\/(.+)/)?.[1];
     if (!boardId) return null;
 
     const decodedBoardId = decodeURIComponent(boardId);
@@ -42,14 +60,19 @@ const DashboardBreadcrumb = () => {
         <Home size={14} />
         <span>Dashboard</span>
       </Link>
-      {pageLabel && (
+      {pageLabel ? (
         <>
           <ChevronRight size={14} />
           <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium capitalize sm:max-w-64">
             {pageLabel}
           </span>
         </>
-      )}
+      ) : boardId ? (
+        <>
+          <ChevronRight size={14} />
+          <Skeleton className="h-4 w-24" />
+        </>
+      ) : null}
     </div>
   );
 };

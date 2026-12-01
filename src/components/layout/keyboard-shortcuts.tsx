@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import { Keyboard } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
@@ -24,7 +25,7 @@ const Shortcut = ({ label, keys }: { label: string; keys: string }) => (
   </div>
 );
 
-export default function KeyboardShortcuts() {
+function KeyboardShortcutsList() {
   const pathname = usePathname();
   const isWorkspaceOverview =
     pathname === "/dashboard" || pathname === "/demo/overview";
@@ -37,6 +38,21 @@ export default function KeyboardShortcuts() {
     pathname === "/demo/tasks";
   const hasTaskSearch = isWorkspaceOverview || isBoardPage;
 
+  return (
+    <>
+      {hasTaskSearch && (
+        <Shortcut
+          label={isWorkspaceOverview ? "Search workspace" : "Search tasks"}
+          keys="Ctrl/Cmd K"
+        />
+      )}
+      {isInlineSearchPage && <Shortcut label="Focus search" keys="/" />}
+      <Shortcut label="Toggle sidebar" keys="Ctrl/Cmd B" />
+    </>
+  );
+}
+
+export default function KeyboardShortcuts() {
   return (
     <DropdownMenu>
       <Tooltip>
@@ -57,14 +73,9 @@ export default function KeyboardShortcuts() {
 
       <DropdownMenuContent align="end" className="w-72 p-2">
         <DropdownMenuLabel>Keyboard shortcuts</DropdownMenuLabel>
-        {hasTaskSearch && (
-          <Shortcut
-            label={isWorkspaceOverview ? "Search workspace" : "Search tasks"}
-            keys="Ctrl/Cmd K"
-          />
-        )}
-        {isInlineSearchPage && <Shortcut label="Focus search" keys="/" />}
-        <Shortcut label="Toggle sidebar" keys="Ctrl/Cmd B" />
+        <Suspense fallback={null}>
+          <KeyboardShortcutsList />
+        </Suspense>
       </DropdownMenuContent>
     </DropdownMenu>
   );
