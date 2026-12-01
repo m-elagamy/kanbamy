@@ -1,5 +1,4 @@
 import { Suspense } from "react";
-import { cookies } from "next/headers";
 import { redirect, unauthorized } from "next/navigation";
 import { getUser, requireAuth } from "@/lib/auth";
 import { getOnboardingStateForUser } from "@/features/auth/dal/user";
@@ -8,46 +7,53 @@ import DashboardBreadcrumb from "@/components/layout/dashboard-breadcrumb";
 import WorkspaceShell from "@/components/layout/workspace-shell";
 import OfflineStatus from "@/components/shared/offline-status";
 
-/* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced per page/DAL; this layout only reads the user profile via getUser() and calls unauthorized() if missing. */
+/* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced inside Suspense boundaries (OnboardingGate, SidebarUserProfile, BoardsSection, and page DALs) so the dashboard shell can prerender with PPR. */
 
-export const instant = false;
+const SIDEBAR_STATE_SCRIPT = `
+try {
+  var match = document.cookie.match(/(?:^|;\\s*)sidebar_state=([^;]*)/);
+  var isOpen = Boolean(match && match[1] === "true");
+  document.documentElement.dataset.sidebarOpen = isOpen ? "true" : "false";
+  if (isOpen) {
+    var sidebar = document.querySelector('[data-slot="sidebar"]');
+    if (sidebar) {
+      sidebar.setAttribute("data-state", "expanded");
+      sidebar.setAttribute("data-collapsible", "");
+    }
+  }
+} catch {}
+`;
 
-export default async function DashboardLayout({
+export default function DashboardLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [cookieStore, user] = await Promise.all([cookies(), getUser()]);
+  return (
+    <>
+      <WorkspaceShell
+        sidebar={<DashboardSidebar />}
+        breadcrumb={<DashboardBreadcrumb />}
+        offlineStatus={<OfflineStatus />}
+      >
+        <Suspense fallback={null}>
+          <OnboardingGate />
+        </Suspense>
+        {children}
+      </WorkspaceShell>
+      <script dangerouslySetInnerHTML={{ __html: SIDEBAR_STATE_SCRIPT }} />
+    </>
+  );
+}
+
+async function OnboardingGate() {
+  const user = await getUser();
   if (!user) {
     await requireAuth();
     unauthorized();
   }
 
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
-  const sidebarUser = {
-    fullName: user.fullName,
-    firstName: user.firstName,
-    imageUrl: user.imageUrl,
-    email: user.email,
-  };
-
-  return (
-    <WorkspaceShell
-      defaultOpen={defaultOpen}
-      sidebar={<DashboardSidebar user={sidebarUser} />}
-      breadcrumb={<DashboardBreadcrumb />}
-      offlineStatus={<OfflineStatus />}
-    >
-      <Suspense fallback={null}>
-        <OnboardingGate userId={user.id} />
-      </Suspense>
-      {children}
-    </WorkspaceShell>
-  );
-}
-
-async function OnboardingGate({ userId }: { userId: string }) {
-  const onboardingState = await getOnboardingStateForUser(userId);
+  const onboardingState = await getOnboardingStateForUser(user.id);
 
   if (
     onboardingState.boardsCount === 0 &&

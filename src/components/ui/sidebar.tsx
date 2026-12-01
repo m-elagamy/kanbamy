@@ -53,8 +53,23 @@ function useSidebar() {
   return context;
 }
 
+const SIDEBAR_STATE_EVENT = "kanbamy:sidebar-state";
+
+function subscribeSidebarOpen(callback: () => void) {
+  window.addEventListener(SIDEBAR_STATE_EVENT, callback);
+  return () => window.removeEventListener(SIDEBAR_STATE_EVENT, callback);
+}
+
+function getSidebarOpenSnapshot() {
+  return document.documentElement.dataset.sidebarOpen === "true";
+}
+
+function getSidebarOpenServerSnapshot() {
+  return false;
+}
+
 function SidebarProvider({
-  defaultOpen = false,
+  defaultOpen,
   open: openProp,
   onOpenChange: setOpenProp,
   className,
@@ -70,23 +85,27 @@ function SidebarProvider({
   const [openMobile, setOpenMobile] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
 
-  // This is the internal state of the sidebar.
-  // We use openProp and setOpenProp for control from outside the component.
-  const [_open, _setOpen] = React.useState(defaultOpen);
-  const open = openProp ?? _open;
+  const [_open, _setOpen] = React.useState(defaultOpen ?? false);
+  const cookieOpen = React.useSyncExternalStore(
+    subscribeSidebarOpen,
+    getSidebarOpenSnapshot,
+    getSidebarOpenServerSnapshot,
+  );
+  const open = openProp ?? (defaultOpen === undefined ? cookieOpen : _open);
   const setOpen = React.useCallback(
     (value: boolean | ((value: boolean) => boolean)) => {
       const openState = typeof value === "function" ? value(open) : value;
       if (setOpenProp) {
         setOpenProp(openState);
-      } else {
+      } else if (defaultOpen !== undefined) {
         _setOpen(openState);
       }
 
-      // This sets the cookie to keep the sidebar state.
+      document.documentElement.dataset.sidebarOpen = String(openState);
       document.cookie = `${SIDEBAR_COOKIE_NAME}=${openState}; path=/; max-age=${SIDEBAR_COOKIE_MAX_AGE}`;
+      window.dispatchEvent(new Event(SIDEBAR_STATE_EVENT));
     },
-    [setOpenProp, open],
+    [setOpenProp, open, defaultOpen],
   );
 
   // Helper to toggle the sidebar.
@@ -220,6 +239,7 @@ function Sidebar({
       data-variant={variant}
       data-side={side}
       data-slot="sidebar"
+      suppressHydrationWarning
     >
       {/* This is what handles the sidebar gap on desktop */}
       <div
@@ -632,10 +652,12 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean;
 }) {
-  // Random width between 50 to 90%.
-  const [width] = React.useState(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
-  });
+  const id = React.useId();
+  let hash = 0;
+  for (let i = 0; i < id.length; i += 1) {
+    hash = (hash * 31 + id.charCodeAt(i)) % 40;
+  }
+  const width = `${hash + 50}%`;
 
   return (
     <div

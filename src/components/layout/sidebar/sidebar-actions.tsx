@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/sidebar";
 
 const SidebarActions = () => {
-  const { open, isMobile } = useSidebar();
+  const { isMobile } = useSidebar();
 
   if (isMobile) return null;
 
   return (
-    <SidebarGroup className={open ? "hidden" : "block"}>
+    <SidebarGroup className="block group-data-[state=expanded]:hidden">
       <SidebarMenu>
         <SidebarMenuItem>
           <BoardSearch

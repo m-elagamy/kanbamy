@@ -3,14 +3,13 @@ import { unauthorized } from "next/navigation";
 import {
   getAuthenticatedUserId,
   getUser,
-  requireAuth,
 } from "@/lib/auth";
 import {
   OverviewContent,
   OverviewPageShell,
 } from "@/components/dashboard";
 
-/* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */
+/* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced inside Suspense boundaries via getUser() and getAuthenticatedUserId() so the dashboard shell can prerender with PPR. */
 
 async function getDashboardUserName() {
   const user = await getUser();
@@ -18,9 +17,7 @@ async function getDashboardUserName() {
   return user.firstName;
 }
 
-export default async function DashboardPage() {
-  await requireAuth();
-
+export default function DashboardPage() {
   return (
     <OverviewPageShell getUserName={getDashboardUserName} basePath="/dashboard">
       <OverviewContent

@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import KeyboardShortcuts from "@/components/layout/keyboard-shortcuts";
 import CopyBoardLink from "@/components/layout/copy-board-link";
@@ -20,7 +20,7 @@ export default function WorkspaceShell({
   breadcrumb,
   headerIndicator,
   offlineStatus,
-  defaultOpen = false,
+  defaultOpen,
 }: WorkspaceShellProps) {
   return (
     <SidebarProvider defaultOpen={defaultOpen} className="bg-muted overflow-clip">
@@ -28,11 +28,17 @@ export default function WorkspaceShell({
       <SidebarInset className="border-border/60 min-h-0 min-w-0 border">
         <header className="border-border/60 bg-background/95 supports-backdrop-filter:bg-background/60 sticky top-0 z-40 flex h-12 min-w-0 shrink-0 items-center gap-3 overflow-hidden border-b px-4 backdrop-blur md:rounded-t-xl">
           <SidebarTrigger className="shrink-0" />
-          {breadcrumb}
+          <Suspense fallback={<div className="min-w-0 flex-1" />}>
+            {breadcrumb}
+          </Suspense>
           <div className="hidden shrink-0 sm:block">{headerIndicator}</div>
           <div className="ml-auto flex shrink-0 items-center gap-1">
-            <CopyBoardLink />
-            <KeyboardShortcuts />
+            <Suspense fallback={null}>
+              <CopyBoardLink />
+            </Suspense>
+            <Suspense fallback={null}>
+              <KeyboardShortcuts />
+            </Suspense>
           </div>
         </header>
         {offlineStatus}

@@ -12,9 +12,11 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-export default function WorkspaceNavigation() {
-  const pathname = usePathname();
-
+function WorkspaceNavigationContent({
+  pathname,
+}: {
+  pathname: string | null;
+}) {
   return (
     <SidebarGroup>
       <SidebarGroupLabel className="uppercase">Workspace</SidebarGroupLabel>
@@ -48,4 +50,13 @@ export default function WorkspaceNavigation() {
       </SidebarGroupContent>
     </SidebarGroup>
   );
+}
+
+export function WorkspaceNavigationFallback() {
+  return <WorkspaceNavigationContent pathname={null} />;
+}
+
+export default function WorkspaceNavigation() {
+  const pathname = usePathname();
+  return <WorkspaceNavigationContent pathname={pathname} />;
 }

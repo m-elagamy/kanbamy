@@ -1,6 +1,23 @@
-import { clerkMiddleware as proxy } from "@clerk/nextjs/server";
+import { clerkMiddleware } from "@clerk/nextjs/server";
 
-export default proxy();
+const isDevAuthBypassEnabled =
+  process.env.NODE_ENV === "development" &&
+  process.env.DEV_AUTH_BYPASS === "true";
+
+function isProtectedPath(pathname: string) {
+  return (
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/") ||
+    pathname === "/welcome" ||
+    pathname.startsWith("/welcome/")
+  );
+}
+
+export default clerkMiddleware(async (auth, req) => {
+  if (!isDevAuthBypassEnabled && isProtectedPath(req.nextUrl.pathname)) {
+    await auth.protect();
+  }
+});
 
 export const config = {
   matcher: [

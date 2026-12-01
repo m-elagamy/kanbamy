@@ -6,32 +6,60 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getUser } from "@/lib/auth";
 import SidebarTitle from "./sidebar-title";
 import { UserProfile } from "./user-profile";
 import BoardsSection from "./boards-section";
 import BoardsSkeleton from "./boards-skeleton";
-import WorkspaceNavigation from "./workspace-navigation";
+import WorkspaceNavigation, {
+  WorkspaceNavigationFallback,
+} from "./workspace-navigation";
 import SidebarActions from "./sidebar-actions";
 
-type DashboardSidebarUser = {
-  fullName: string | null;
-  firstName: string | null;
-  imageUrl: string;
-  email: string;
-};
+async function SidebarUserProfile() {
+  const user = await getUser();
+  if (!user) return null;
 
-export default function DashboardSidebar({
-  user,
-}: {
-  user: DashboardSidebarUser | null;
-}) {
+  return (
+    <UserProfile
+      user={{
+        fullName: user.fullName,
+        firstName: user.firstName,
+        imageUrl: user.imageUrl,
+        email: user.email,
+      }}
+    />
+  );
+}
+
+function UserProfileSkeleton() {
+  return (
+    <SidebarMenu>
+      <SidebarMenuItem>
+        <div className="border-sidebar-border flex h-12 items-center gap-2 rounded-md border px-2">
+          <Skeleton className="h-8 w-8 shrink-0 rounded-lg" />
+          <div className="grid min-w-0 flex-1 gap-1.5 group-data-[collapsible=icon]:hidden">
+            <Skeleton className="h-3.5 w-24" />
+            <Skeleton className="h-3 w-32" />
+          </div>
+        </div>
+      </SidebarMenuItem>
+    </SidebarMenu>
+  );
+}
+
+export default function DashboardSidebar() {
   return (
     <Sidebar collapsible="icon" variant="inset">
       <SidebarTitle />
       <SidebarContent>
-        <WorkspaceNavigation />
+        <Suspense fallback={<WorkspaceNavigationFallback />}>
+          <WorkspaceNavigation />
+        </Suspense>
         <SidebarGroup>
           <Suspense
             fallback={
@@ -48,10 +76,14 @@ export default function DashboardSidebar({
             <BoardsSection />
           </Suspense>
         </SidebarGroup>
-        <SidebarActions />
+        <Suspense fallback={null}>
+          <SidebarActions />
+        </Suspense>
       </SidebarContent>
       <SidebarFooter>
-        <UserProfile user={user} />
+        <Suspense fallback={<UserProfileSkeleton />}>
+          <SidebarUserProfile />
+        </Suspense>
       </SidebarFooter>
     </Sidebar>
   );
