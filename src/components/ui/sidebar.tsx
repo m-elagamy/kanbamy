@@ -61,7 +61,9 @@ function subscribeSidebarOpen(callback: () => void) {
 }
 
 function getSidebarOpenSnapshot() {
-  return document.documentElement.dataset.sidebarOpen === "true";
+  const attr = document.documentElement.dataset.sidebarOpen;
+  if (attr !== undefined) return attr === "true";
+  return /(?:^|;\s*)sidebar_state=true(?:;|$)/.test(document.cookie);
 }
 
 function getSidebarOpenServerSnapshot() {
