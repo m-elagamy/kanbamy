@@ -3,51 +3,51 @@ import { cookies } from "next/headers";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
 import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
-import DemoEntrySidebar from "@/features/demo/components/demo-entry-sidebar";
+import { DemoEntrySidebarContent } from "@/features/demo/components/demo-entry-sidebar";
 import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
-import DemoSidebar from "@/features/demo/components/demo-sidebar";
+import { DemoSidebarBody } from "@/features/demo/components/demo-sidebar";
+import DemoSidebarFrame from "@/features/demo/components/demo-sidebar-frame";
+import SidebarStateScript from "@/components/layout/sidebar-state-script";
 import WorkspaceShell from "@/components/layout/workspace-shell";
 import OfflineStatus from "@/components/shared/offline-status";
 
-export const instant = false;
-
-export default async function DemoLayout({
+export default function DemoLayout({
   children,
 }: Readonly<{
   children: ReactNode;
 }>) {
-  const cookieStore = await cookies();
-  const defaultOpen = cookieStore.get("sidebar_state")?.value === "true";
-  const defaultBoardsOpen = cookieStore.get("sidebar_boards_open")?.value !== "false";
-
   return (
-    <WorkspaceShell
-      defaultOpen={defaultOpen}
-      sidebar={
-        <Suspense fallback={<DemoEntrySidebar />}>
-          <DemoSidebarAsync defaultBoardsOpen={defaultBoardsOpen} />
-        </Suspense>
-      }
-      breadcrumb={
-        <Suspense fallback={<DemoBreadcrumb boardTitle="Demo" />}>
-          <DemoBreadcrumbAsync />
-        </Suspense>
-      }
-      headerIndicator={<DemoHeaderIndicator />}
-      offlineStatus={<OfflineStatus />}
-    >
-      {children}
-    </WorkspaceShell>
+    <>
+      <WorkspaceShell
+        sidebar={
+          <DemoSidebarFrame>
+            <Suspense fallback={<DemoEntrySidebarContent />}>
+              <DemoSidebarAsync />
+            </Suspense>
+          </DemoSidebarFrame>
+        }
+        breadcrumb={
+          <Suspense fallback={<DemoBreadcrumb boardTitle="Demo" />}>
+            <DemoBreadcrumbAsync />
+          </Suspense>
+        }
+        headerIndicator={<DemoHeaderIndicator />}
+        offlineStatus={<OfflineStatus />}
+      >
+        {children}
+      </WorkspaceShell>
+      <SidebarStateScript />
+    </>
   );
 }
 
-async function DemoSidebarAsync({
-  defaultBoardsOpen,
-}: {
-  defaultBoardsOpen: boolean;
-}) {
-  const demoBoard = await getDemoSidebarBoard();
-  return <DemoSidebar board={demoBoard} defaultBoardsOpen={defaultBoardsOpen} />;
+async function DemoSidebarAsync() {
+  const [demoBoard, cookieStore] = await Promise.all([
+    getDemoSidebarBoard(),
+    cookies(),
+  ]);
+  const defaultBoardsOpen = cookieStore.get("sidebar_boards_open")?.value !== "false";
+  return <DemoSidebarBody board={demoBoard} defaultBoardsOpen={defaultBoardsOpen} />;
 }
 
 async function DemoBreadcrumbAsync() {

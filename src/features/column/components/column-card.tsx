@@ -114,7 +114,7 @@ const ColumnCard = ({
     : false;
   const taskPage = activePage ?? {
     nextCursor: null,
-    totalCount: 0,
+    totalCount: initialTasks.length,
     isLoading: false,
     error: null,
     filter: filters,

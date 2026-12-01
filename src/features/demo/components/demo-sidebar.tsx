@@ -63,7 +63,7 @@ export function DemoSidebarContent({
   );
 }
 
-export default function DemoSidebar({
+export function DemoSidebarBody({
   board,
   defaultBoardsOpen = true,
 }: {
@@ -73,16 +73,28 @@ export default function DemoSidebar({
   const pathname = usePathname();
   const isEnter = pathname === "/demo/enter";
 
+  if (isEnter || !board) {
+    return <DemoEntrySidebarContent />;
+  }
+
+  return (
+    <DemoSidebarContent
+      board={board}
+      defaultBoardsOpen={defaultBoardsOpen}
+    />
+  );
+}
+
+export default function DemoSidebar({
+  board,
+  defaultBoardsOpen = true,
+}: {
+  board?: SimplifiedBoard | null;
+  defaultBoardsOpen?: boolean;
+}) {
   return (
     <DemoSidebarFrame>
-      {isEnter || !board ? (
-        <DemoEntrySidebarContent />
-      ) : (
-        <DemoSidebarContent
-          board={board}
-          defaultBoardsOpen={defaultBoardsOpen}
-        />
-      )}
+      <DemoSidebarBody board={board} defaultBoardsOpen={defaultBoardsOpen} />
     </DemoSidebarFrame>
   );
 }

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import BoardLayout from "@/features/board/components";
+import BoardLoading from "@/features/board/components/board-loading";
 import { getDemoWorkspaceContext } from "@/features/demo/lib/demo-workspace";
 import {
   type BoardSearchParams,
@@ -8,7 +10,7 @@ import { loadBoardWorkspace } from "@/features/board/services/board-workspace";
 
 type SearchParams = Promise<BoardSearchParams>;
 
-export default async function DemoPage({
+async function DemoBoardContent({
   searchParams,
 }: {
   searchParams: SearchParams;
@@ -35,5 +37,17 @@ export default async function DemoPage({
       animateEntry={workspaceData.animateEntry}
       clearEntryQuery={workspaceData.animateEntry}
     />
+  );
+}
+
+export default function DemoPage({
+  searchParams,
+}: {
+  searchParams: SearchParams;
+}) {
+  return (
+    <Suspense fallback={<BoardLoading />}>
+      <DemoBoardContent searchParams={searchParams} />
+    </Suspense>
   );
 }
