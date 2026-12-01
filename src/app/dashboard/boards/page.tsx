@@ -3,19 +3,16 @@ import type { Metadata } from "next";
 import BoardsPageShell from "@/features/board/components/boards-page-shell";
 import BoardsContent from "@/features/board/components/boards-content";
 import BoardsContentSkeleton from "@/features/board/components/boards-content-skeleton";
-import { requireAuth } from "@/lib/auth";
 
-/* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */
+/* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced inside Suspense via BoardsContent (getAuthenticatedUserId()) and in src/proxy.ts so the boards shell can prerender with PPR. */
 
 type SearchParams = Promise<{ page?: string; q?: string }>;
 
-export default async function BoardsPage({
+export default function BoardsPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
-  await requireAuth();
-
   return (
     <BoardsPageShell backHref="/dashboard" backLabel="Back to dashboard">
       <Suspense fallback={<BoardsContentSkeleton />}>

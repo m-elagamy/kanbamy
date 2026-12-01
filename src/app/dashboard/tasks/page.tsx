@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import TasksPageShell from "@/features/task/components/tasks-page-shell";
 import TasksContent from "@/features/task/components/tasks-content";
 import TasksContentSkeleton from "@/features/task/components/tasks-content-skeleton";
-import { getAuthenticatedUserId, requireAuth } from "@/lib/auth";
+import { getAuthenticatedUserId } from "@/lib/auth";
 
-/* eslint-disable @clerk/next/require-auth-protection -- This resource calls requireAuth(), which preserves DEV_AUTH_BYPASS before delegating to auth.protect(). */
+/* eslint-disable @clerk/next/require-auth-protection -- Auth is enforced inside Suspense via getAuthenticatedUserId() and in src/proxy.ts so the tasks shell can prerender with PPR. */
 
 type SearchParams = Promise<{
   filter?: string;
@@ -14,13 +14,11 @@ type SearchParams = Promise<{
   q?: string;
 }>;
 
-export default async function TasksPage({
+export default function TasksPage({
   searchParams,
 }: {
   searchParams: SearchParams;
 }) {
-  await requireAuth();
-
   return (
     <TasksPageShell
       basePath="/dashboard"
