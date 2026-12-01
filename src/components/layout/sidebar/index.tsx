@@ -40,7 +40,7 @@ function UserProfileSkeleton() {
   return (
     <SidebarMenu>
       <SidebarMenuItem>
-        <div className="border-sidebar-border flex h-12 items-center gap-2 rounded-md border px-2">
+        <div className="border-sidebar-border flex h-12 items-center gap-2 rounded-md border px-2 group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0">
           <Skeleton className="h-8 w-8 shrink-0 rounded-lg" />
           <div className="grid min-w-0 flex-1 gap-1.5 group-data-[collapsible=icon]:hidden">
             <Skeleton className="h-3.5 w-24" />

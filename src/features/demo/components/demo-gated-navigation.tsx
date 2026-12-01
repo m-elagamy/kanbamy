@@ -25,9 +25,11 @@ const gatedFeatures = [
   },
 ] as const;
 
-export default function DemoGatedNavigation() {
-  const pathname = usePathname();
-
+function DemoGatedNavigationContent({
+  pathname,
+}: {
+  pathname: string | null;
+}) {
   return (
     <SidebarGroup>
       <SidebarGroupLabel className="uppercase">Workspace</SidebarGroupLabel>
@@ -65,4 +67,13 @@ export default function DemoGatedNavigation() {
       </SidebarGroupContent>
     </SidebarGroup>
   );
+}
+
+export function DemoGatedNavigationFallback() {
+  return <DemoGatedNavigationContent pathname={null} />;
+}
+
+export default function DemoGatedNavigation() {
+  const pathname = usePathname();
+  return <DemoGatedNavigationContent pathname={pathname} />;
 }

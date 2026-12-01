@@ -6,12 +6,17 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
+  SidebarGroupLabel,
   SidebarMenu,
 } from "@/components/ui/sidebar";
+import { Skeleton } from "@/components/ui/skeleton";
+import BoardsSkeleton from "@/components/layout/sidebar/boards-skeleton";
 import type { BoardWithStats, SimplifiedBoard } from "@/features/board/types";
 import { useBoardsFolder } from "@/features/board/hooks/use-boards-folder";
 import DemoBoardItem from "./demo-board-item";
-import DemoGatedNavigation from "./demo-gated-navigation";
+import DemoGatedNavigation, {
+  DemoGatedNavigationFallback,
+} from "./demo-gated-navigation";
 import DemoIdentity from "./demo-identity";
 import DemoBoardsLabel from "./demo-boards-label";
 import DemoSidebarFrame from "./demo-sidebar-frame";
@@ -54,6 +59,27 @@ export function DemoSidebarContent({
               </SidebarGroupContent>
             </div>
           </div>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter>
+        <DemoIdentity />
+      </SidebarFooter>
+    </>
+  );
+}
+
+export function DemoSidebarFallback() {
+  return (
+    <>
+      <SidebarContent>
+        <DemoGatedNavigationFallback />
+        <SidebarGroup>
+          <SidebarGroupLabel className="flex-row justify-between pr-0 uppercase">
+            <Skeleton className="h-3 w-14" />
+          </SidebarGroupLabel>
+          <SidebarGroupContent>
+            <BoardsSkeleton skeletonsLength={1} />
+          </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
       <SidebarFooter>

@@ -3,9 +3,11 @@ import { cookies } from "next/headers";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
 import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
-import { DemoEntrySidebarContent } from "@/features/demo/components/demo-entry-sidebar";
 import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
-import { DemoSidebarBody } from "@/features/demo/components/demo-sidebar";
+import {
+  DemoSidebarBody,
+  DemoSidebarFallback,
+} from "@/features/demo/components/demo-sidebar";
 import DemoSidebarFrame from "@/features/demo/components/demo-sidebar-frame";
 import SidebarStateScript from "@/components/layout/sidebar-state-script";
 import WorkspaceShell from "@/components/layout/workspace-shell";
@@ -21,7 +23,7 @@ export default function DemoLayout({
       <WorkspaceShell
         sidebar={
           <DemoSidebarFrame>
-            <Suspense fallback={<DemoEntrySidebarContent />}>
+            <Suspense fallback={<DemoSidebarFallback />}>
               <DemoSidebarAsync />
             </Suspense>
           </DemoSidebarFrame>
