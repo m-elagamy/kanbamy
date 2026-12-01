@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Inbox } from "lucide-react";
 import { SidebarMenu, SidebarMenuSubButton } from "@/components/ui/sidebar";
 import type { SimplifiedBoard } from "@/features/board/types";
 import BoardItem from "./board-item";
@@ -30,6 +30,20 @@ export function BoardsList({ boards, totalCount }: BoardsListProps) {
     const lastVisibleBoard = boards[SIDEBAR_VISIBLE_BOARDS - 1];
     if (lastVisibleBoard) visibleBoardIds.delete(lastVisibleBoard.id);
     visibleBoardIds.add(activeBoard.id);
+  }
+
+  if (boards.length === 0) {
+    return (
+      <div className="flex flex-col items-center justify-center px-3 py-8 text-center group-data-[collapsible=icon]:hidden">
+        <Inbox
+          className="text-muted-foreground/60 mb-2 size-5"
+          aria-hidden="true"
+        />
+        <p className="text-sidebar-foreground/80 text-xs font-medium">
+          No boards yet
+        </p>
+      </div>
+    );
   }
 
   const visibleBoards = boards.filter((board) => visibleBoardIds.has(board.id));

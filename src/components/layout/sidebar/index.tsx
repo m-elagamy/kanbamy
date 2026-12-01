@@ -5,7 +5,6 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
@@ -19,6 +18,7 @@ import WorkspaceNavigation, {
   WorkspaceNavigationFallback,
 } from "./workspace-navigation";
 import SidebarActions from "./sidebar-actions";
+import SidebarLabel from "./sidebar-label";
 
 async function SidebarUserProfile() {
   const user = await getUser();
@@ -64,9 +64,7 @@ export default function DashboardSidebar() {
           <Suspense
             fallback={
               <>
-                <SidebarGroupLabel className="flex-row justify-between pr-0 uppercase">
-                  <Skeleton className="h-3 w-14" />
-                </SidebarGroupLabel>
+                <SidebarLabel />
                 <SidebarGroupContent>
                   <BoardsSkeleton skeletonsLength={6} />
                 </SidebarGroupContent>

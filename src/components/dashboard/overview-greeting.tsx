@@ -4,5 +4,9 @@ export default async function OverviewGreeting({
   getUserName?: () => Promise<string | null>;
 }) {
   const userName = getUserName ? await getUserName() : null;
-  return userName ? `Welcome back, ${userName}` : "Welcome back";
+  if (!userName) return null;
+
+  return (
+    <span className="animate-in fade-in duration-150">, {userName}</span>
+  );
 }

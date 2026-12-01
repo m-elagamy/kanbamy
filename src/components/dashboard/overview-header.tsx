@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { LockKeyhole, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import DemoLockedBoardAction from "@/features/demo/components/demo-locked-board-action";
 import BoardModal from "@/features/board/components/board-modal";
 import OverviewClock from "./overview-clock-loader";
@@ -24,9 +25,19 @@ export default function OverviewHeader({
           Your workspace
         </p>
         <h1 className="text-gradient text-[clamp(1.875rem,3vw,2.25rem)] font-semibold">
-          <Suspense fallback="Welcome back">
-            <OverviewGreeting getUserName={getUserName} />
-          </Suspense>
+          Welcome back
+          {getUserName ? (
+            <Suspense
+              fallback={
+                <Skeleton
+                  aria-hidden="true"
+                  className="ml-2 inline-block h-[0.75em] w-28 rounded-md align-baseline"
+                />
+              }
+            >
+              <OverviewGreeting getUserName={getUserName} />
+            </Suspense>
+          ) : null}
         </h1>
         <p className="text-muted-foreground mt-1.5 text-sm">
           Search your workspace or choose a board to keep things moving.
