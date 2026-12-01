@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { Folder, FolderOpen, Plus, Search } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { SidebarGroupLabel, SidebarMenuButton } from "@/components/ui/sidebar";
@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import BoardModal from "@/features/board/components/board-modal";
 import { BoardSearch } from "@/features/search/components/board-search";
 
-function BoardSearchFallback() {
+export function BoardSearchFallback() {
   return (
     <span
       aria-hidden="true"
@@ -21,10 +21,12 @@ const SidebarLabel = ({
   boardsCount,
   isOpen = true,
   onToggle,
+  actions,
 }: {
   boardsCount?: number;
   isOpen?: boolean;
   onToggle?: () => void;
+  actions?: ReactNode;
 }) => {
   const FolderIcon = isOpen ? FolderOpen : Folder;
 
@@ -62,29 +64,33 @@ const SidebarLabel = ({
           )}
         </button>
         <span className="flex items-center gap-1">
-          <Suspense fallback={<BoardSearchFallback />}>
-            <BoardSearch
-              scope="workspace"
-              workspaceTabs="boards"
-              compact
-              enableShortcut={false}
-            />
-          </Suspense>
-          <BoardModal
-            mode="create"
-            variant="ghost"
-            size="icon"
-            trigger={
-              <button
-                type="button"
-                aria-label="Create board"
-                title="Create board"
-                className="text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring inline-flex !size-6 cursor-pointer items-center justify-center !gap-0 rounded-md !p-0 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <Plus className="size-4" />
-              </button>
-            }
-          />
+          {actions ?? (
+            <>
+              <Suspense fallback={<BoardSearchFallback />}>
+                <BoardSearch
+                  scope="workspace"
+                  workspaceTabs="boards"
+                  compact
+                  enableShortcut={false}
+                />
+              </Suspense>
+              <BoardModal
+                mode="create"
+                variant="ghost"
+                size="icon"
+                trigger={
+                  <button
+                    type="button"
+                    aria-label="Create board"
+                    title="Create board"
+                    className="text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent focus-visible:ring-sidebar-ring inline-flex !size-6 cursor-pointer items-center justify-center !gap-0 rounded-md !p-0 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                  >
+                    <Plus className="size-4" />
+                  </button>
+                }
+              />
+            </>
+          )}
         </span>
       </SidebarGroupLabel>
     </>

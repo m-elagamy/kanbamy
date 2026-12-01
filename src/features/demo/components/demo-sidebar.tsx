@@ -6,11 +6,13 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarMenu,
 } from "@/components/ui/sidebar";
-import { Skeleton } from "@/components/ui/skeleton";
 import BoardsSkeleton from "@/components/layout/sidebar/boards-skeleton";
+import SidebarLabel, {
+  BoardSearchFallback,
+} from "@/components/layout/sidebar/sidebar-label";
+import { Plus } from "lucide-react";
 import type { BoardWithStats, SimplifiedBoard } from "@/features/board/types";
 import { useBoardsFolder } from "@/features/board/hooks/use-boards-folder";
 import DemoBoardItem from "./demo-board-item";
@@ -74,9 +76,19 @@ export function DemoSidebarFallback() {
       <SidebarContent>
         <DemoGatedNavigationFallback />
         <SidebarGroup>
-          <SidebarGroupLabel className="flex-row justify-between pr-0 uppercase">
-            <Skeleton className="h-3 w-14" />
-          </SidebarGroupLabel>
+          <SidebarLabel
+            actions={
+              <>
+                <BoardSearchFallback />
+                <span
+                  aria-hidden="true"
+                  className="text-sidebar-foreground/50 inline-flex !size-6 items-center justify-center rounded-md"
+                >
+                  <Plus className="size-4" />
+                </span>
+              </>
+            }
+          />
           <SidebarGroupContent>
             <BoardsSkeleton skeletonsLength={1} />
           </SidebarGroupContent>
