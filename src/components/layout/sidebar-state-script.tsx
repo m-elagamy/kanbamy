@@ -10,6 +10,20 @@ try {
       sidebar.setAttribute("data-collapsible", "");
     }
   }
+  var path = window.location.pathname;
+  if (
+    path === "/dashboard" ||
+    path === "/dashboard/tasks" ||
+    path === "/demo/overview" ||
+    path === "/demo/tasks"
+  ) {
+    var activeLink = document.querySelector(
+      'a[data-sidebar="menu-button"][href="' + path + '"]',
+    );
+    if (activeLink) {
+      activeLink.setAttribute("data-active", "true");
+    }
+  }
 } catch {}
 `;
 
