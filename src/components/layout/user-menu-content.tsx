@@ -44,7 +44,7 @@ export default function UserMenuContent({
 
   return (
     <DropdownMenuContent {...props}>
-      <DropdownMenuLabel className="p-0 font-normal">
+      <DropdownMenuLabel className="text-popover-foreground p-0 font-normal">
         <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
           <Avatar className="h-8 w-8 rounded-lg">
             <AvatarImage src={user?.imageUrl} alt={name} />
@@ -87,7 +87,7 @@ export default function UserMenuContent({
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuLabel className="text-muted-foreground px-2 py-1 text-xs font-medium">
+        <DropdownMenuLabel className="py-1">
           Preferences
         </DropdownMenuLabel>
         <div className="flex items-center justify-between px-2 py-1.5 text-sm">

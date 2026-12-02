@@ -8,7 +8,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
@@ -126,7 +125,6 @@ export default function BoardActions({
         side={isSidebarTrigger && !isMobile ? "right" : "bottom"}
         align={isSidebarTrigger ? "start" : "end"}
       >
-        <DropdownMenuLabel>Board Actions:</DropdownMenuLabel>
         {!isSidebarTrigger && (
           <DropdownMenuItem
             className="h-8 gap-2 px-2 py-1.5 cursor-pointer"
