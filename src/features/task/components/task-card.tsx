@@ -150,6 +150,7 @@ const TaskCard = ({
       <div
         className={cn(
           "group/task relative touch-manipulation rounded-lg border px-3 py-2 shadow-xs outline-none cursor-pointer",
+          columnId && !isDragging && "task-card-content-visibility",
           "border-border/80 bg-card",
           getPriorityBorderClass(task.priority),
           "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out",
