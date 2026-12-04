@@ -20,8 +20,7 @@ import {
   revalidateUserBoards,
 } from "@/lib/cache/revalidate";
 import { withActionGuard } from "@/lib/server/action-guard";
-
-import { z } from "zod";
+import { entityIdSchema } from "@/lib/validation";
 
 export const createColumnAction = withActionGuard(
   "write",
@@ -30,7 +29,7 @@ export const createColumnAction = withActionGuard(
     boardId: string,
     columnStatus: ColumnStatus,
   ): Promise<ServerActionResult<Column>> => {
-  const validatedBoardId = z.string().min(1).safeParse(boardId);
+  const validatedBoardId = entityIdSchema.safeParse(boardId);
   const validatedData = columnStatusSchema.safeParse({ status: columnStatus });
 
   if (!validatedBoardId.success || !validatedData.success) {
@@ -71,7 +70,7 @@ export const updateColumnAction = withActionGuard(
     columnId: string,
     data: Partial<Pick<Column, "status">>,
   ): Promise<ServerActionResult<Column>> => {
-  const validatedColumnId = z.string().min(1).safeParse(columnId);
+  const validatedColumnId = entityIdSchema.safeParse(columnId);
   const validatedData = columnStatusSchema.partial().safeParse(data);
 
   if (!validatedColumnId.success || !validatedData.success) {
@@ -109,7 +108,7 @@ export const updateColumnAction = withActionGuard(
 export const deleteColumnAction = withActionGuard(
   "write",
   async (owner, columnId: string): Promise<ServerActionResult<Column>> => {
-  const validatedColumnId = z.string().min(1).safeParse(columnId);
+  const validatedColumnId = entityIdSchema.safeParse(columnId);
   if (!validatedColumnId.success) {
     return { success: false, message: "Invalid column ID." };
   }

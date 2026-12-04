@@ -24,6 +24,7 @@ import {
   revalidateUserOnboarding,
 } from "@/lib/cache/revalidate";
 import { withActionGuard } from "@/lib/server/action-guard";
+import { entityIdSchema } from "@/lib/validation";
 
 export const createBoardAction = withActionGuard(
   "write",
@@ -103,7 +104,7 @@ export const updateBoardAction = withActionGuard(
   };
   const validatedData = boardSchema.omit({ template: true }).safeParse(data);
   const rawBoardId = formData.get("boardId");
-  const validatedBoardId = z.string().min(1).safeParse(rawBoardId);
+  const validatedBoardId = entityIdSchema.safeParse(rawBoardId);
 
   if (!validatedData.success || !validatedBoardId.success) {
     return {
@@ -172,7 +173,7 @@ export const deleteBoardAction = withActionGuard(
       message: "Create an account to manage boards.",
     };
   }
-  const validatedId = z.string().min(1).safeParse(boardId);
+  const validatedId = entityIdSchema.safeParse(boardId);
   if (!validatedId.success) {
     return { success: false, message: "Invalid Board ID" };
   }

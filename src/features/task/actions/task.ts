@@ -10,7 +10,6 @@ import {
   taskPositionSchema,
   type TaskSchema,
 } from "@/features/task/schemas/task";
-import { z } from "zod";
 import {
   ServerActionResult,
   type ClientTask,
@@ -37,6 +36,7 @@ import {
 } from "@/lib/cache/revalidate";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
 import { withActionGuard } from "@/lib/server/action-guard";
+import { entityIdSchema } from "@/lib/validation";
 
 export const createTaskAction = withActionGuard(
   "write",
@@ -118,7 +118,7 @@ export const updateTaskAction = withActionGuard(
   };
   const validatedData = taskSchema.safeParse(data);
   const rawTaskId = formData.get("taskId");
-  const validatedTaskId = z.string().min(1).safeParse(rawTaskId);
+  const validatedTaskId = entityIdSchema.safeParse(rawTaskId);
 
   if (!validatedData.success || !validatedTaskId.success) {
     return {
@@ -210,7 +210,7 @@ export const updateTaskAction = withActionGuard(
 export const deleteTaskAction = withActionGuard(
   "write",
   async (owner, taskId: string): Promise<ServerActionResult<TaskSchema>> => {
-  const validatedTaskId = z.string().min(1).safeParse(taskId);
+  const validatedTaskId = entityIdSchema.safeParse(taskId);
   if (!validatedTaskId.success) {
     return { success: false, message: "Invalid Task ID." };
   }
