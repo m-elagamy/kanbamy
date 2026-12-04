@@ -7,6 +7,8 @@ import { type BoardTag, type TaskTag } from "@/lib/constants";
 import { type ServerActionResult } from "@/lib/types";
 import {
   improveWritingSchema,
+  suggestBoardTagsSchema,
+  suggestTaskTagsSchema,
   type ImproveWritingSchema,
 } from "@/features/ai/schemas/writing";
 import {
@@ -86,21 +88,17 @@ export const suggestBoardTagsAction = withActionGuard(
       template?: string;
     },
   ): Promise<ServerActionResult<BoardTag[]>> => {
-
-  const trimmedTitle = input.title?.trim() ?? "";
-  if (!trimmedTitle || trimmedTitle.length < 2) {
+  const parsed = suggestBoardTagsSchema.safeParse(input);
+  if (!parsed.success) {
     return {
       success: false,
-      message: "Please enter a board name first.",
+      message:
+        parsed.error.issues[0]?.message || "Please enter a board name first.",
     };
   }
 
   try {
-    const tags = await suggestBoardTags({
-      title: trimmedTitle.slice(0, 50),
-      description: input.description?.trim().slice(0, 500),
-      template: input.template?.trim().slice(0, 50),
-    });
+    const tags = await suggestBoardTags(parsed.data);
 
     return {
       success: true,
@@ -124,20 +122,17 @@ export const suggestTaskTagsAction = withActionGuard(
     title: string,
     description?: string,
   ): Promise<ServerActionResult<TaskTag[]>> => {
-
-  const trimmedTitle = title.trim();
-  if (!trimmedTitle || trimmedTitle.length < 2) {
+  const parsed = suggestTaskTagsSchema.safeParse({ title, description });
+  if (!parsed.success) {
     return {
       success: false,
-      message: "Please enter a task title first.",
+      message:
+        parsed.error.issues[0]?.message || "Please enter a task title first.",
     };
   }
 
   try {
-    const tags = await suggestTaskTags({
-      title: trimmedTitle,
-      description: description?.trim(),
-    });
+    const tags = await suggestTaskTags(parsed.data);
 
     return {
       success: true,
