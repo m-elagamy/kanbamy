@@ -2,6 +2,7 @@ import { clerkMiddleware } from "@clerk/nextjs/server";
 
 const isDevAuthBypassEnabled =
   process.env.NODE_ENV === "development" &&
+  process.env.VERCEL_ENV !== "production" &&
   process.env.DEV_AUTH_BYPASS === "true";
 
 function isProtectedPath(pathname: string) {
