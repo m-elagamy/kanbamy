@@ -2,7 +2,7 @@
 
 /* eslint-disable @clerk/next/require-auth-protection -- Each action validates workspace access through requireWorkspaceAccess(). */
 
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
 import { type BoardTag, type TaskTag } from "@/lib/constants";
 import { type ServerActionResult } from "@/lib/types";
 import {
@@ -19,10 +19,12 @@ import {
 } from "@/features/ai/lib/board-writing";
 import { suggestBoardTags, suggestTaskTags } from "@/features/ai/lib/suggest-tags";
 
-export const improveWritingAction = async (
-  input: ImproveWritingSchema,
-): Promise<ServerActionResult<{ enhancedText: string }>> => {
-  await requireWorkspaceAccess();
+export const improveWritingAction = withActionGuard(
+  "ai",
+  async (
+    _owner,
+    input: ImproveWritingSchema,
+  ): Promise<ServerActionResult<{ enhancedText: string }>> => {
 
   const parsed = improveWritingSchema.safeParse(input);
   if (!parsed.success) {
@@ -71,14 +73,19 @@ export const improveWritingAction = async (
       message: `Unable to improve ${data.operation} at this moment. Please try again later.`,
     };
   }
-};
+  },
+);
 
-export const suggestBoardTagsAction = async (input: {
-  title: string;
-  description?: string;
-  template?: string;
-}): Promise<ServerActionResult<BoardTag[]>> => {
-  await requireWorkspaceAccess();
+export const suggestBoardTagsAction = withActionGuard(
+  "ai",
+  async (
+    _owner,
+    input: {
+      title: string;
+      description?: string;
+      template?: string;
+    },
+  ): Promise<ServerActionResult<BoardTag[]>> => {
 
   const trimmedTitle = input.title?.trim() ?? "";
   if (!trimmedTitle || trimmedTitle.length < 2) {
@@ -107,13 +114,16 @@ export const suggestBoardTagsAction = async (input: {
       message: "Unable to suggest tags at this moment. Please try again later.",
     };
   }
-};
+  },
+);
 
-export const suggestTaskTagsAction = async (
-  title: string,
-  description?: string,
-): Promise<ServerActionResult<TaskTag[]>> => {
-  await requireWorkspaceAccess();
+export const suggestTaskTagsAction = withActionGuard(
+  "ai",
+  async (
+    _owner,
+    title: string,
+    description?: string,
+  ): Promise<ServerActionResult<TaskTag[]>> => {
 
   const trimmedTitle = title.trim();
   if (!trimmedTitle || trimmedTitle.length < 2) {
@@ -141,4 +151,5 @@ export const suggestTaskTagsAction = async (
       message: "Unable to suggest tags at this moment. Please try again later.",
     };
   }
-};
+  },
+);

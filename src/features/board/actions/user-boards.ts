@@ -2,19 +2,21 @@
 
 /* eslint-disable @clerk/next/require-auth-protection -- Validates workspace access through requireWorkspaceAccess(). */
 
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
 import type { ServerActionResult } from "@/lib/types";
 import { getUserBoardsPage } from "@/features/board/dal/board";
 import type { BoardWithStats } from "@/features/board/types";
 import { boardPageSchema } from "@/features/board/schemas/board";
 
-export async function getUserBoardsPageAction(
-  page: number,
-  query = "",
-): Promise<
-  ServerActionResult<{ boards: BoardWithStats[]; totalCount: number }>
-> {
-  const owner = await requireWorkspaceAccess();
+export const getUserBoardsPageAction = withActionGuard(
+  "read",
+  async (
+    owner,
+    page: number,
+    query = "",
+  ): Promise<
+    ServerActionResult<{ boards: BoardWithStats[]; totalCount: number }>
+  > => {
 
   const validated = boardPageSchema.safeParse({ page, query });
   if (!validated.success) {
@@ -42,4 +44,5 @@ export async function getUserBoardsPageAction(
     message: "Boards fetched successfully.",
     fields: result.data,
   };
-}
+  },
+);

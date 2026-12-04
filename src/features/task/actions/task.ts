@@ -36,12 +36,11 @@ import {
   revalidateUserBoards,
 } from "@/lib/cache/revalidate";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
 
-export const createTaskAction = async (
-  formData: FormData,
-): Promise<ServerActionResult<ClientTask>> => {
-  const owner = await requireWorkspaceAccess();
+export const createTaskAction = withActionGuard(
+  "write",
+  async (owner, formData: FormData): Promise<ServerActionResult<ClientTask>> => {
   const rawTags = formData.getAll("tags").filter(Boolean);
   const data = {
     ...Object.fromEntries(formData.entries()),
@@ -99,16 +98,19 @@ export const createTaskAction = async (
       columnEnteredAt: result.data.columnEnteredAt.toISOString(),
     },
   };
-};
+  },
+);
 
-export async function updateTaskAction(
-  formData: FormData,
-): Promise<
-  ServerActionResult<
-    TaskSchema & { order?: string; columnEnteredAt?: string }
-  >
-> {
-  const owner = await requireWorkspaceAccess();
+export const updateTaskAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    formData: FormData,
+  ): Promise<
+    ServerActionResult<
+      TaskSchema & { order?: string; columnEnteredAt?: string }
+    >
+  > => {
   const rawTags = formData.getAll("tags").filter(Boolean);
   const data = {
     ...Object.fromEntries(formData.entries()),
@@ -202,12 +204,12 @@ export async function updateTaskAction(
       }),
     },
   };
-}
+  },
+);
 
-export async function deleteTaskAction(
-  taskId: string,
-): Promise<ServerActionResult<TaskSchema>> {
-  const owner = await requireWorkspaceAccess();
+export const deleteTaskAction = withActionGuard(
+  "write",
+  async (owner, taskId: string): Promise<ServerActionResult<TaskSchema>> => {
   const validatedTaskId = z.string().min(1).safeParse(taskId);
   if (!validatedTaskId.success) {
     return { success: false, message: "Invalid Task ID." };
@@ -229,7 +231,8 @@ export async function deleteTaskAction(
     success: true,
     message: "Task was deleted successfully.",
   };
-}
+  },
+);
 
 async function loadTasksPage(
   ownerId: string,
@@ -263,34 +266,41 @@ async function loadTasksPage(
   return { success: true, message: "", fields: result.data };
 }
 
-export async function getBoardTasksPageAction(
-  boardId: string,
-  query: string,
-  cursor: string | null = null,
-  limit = TASKS_PAGE_SIZE,
-): Promise<ServerActionResult<TaskSearchPage>> {
-  const owner = await requireWorkspaceAccess();
-  return loadTasksPage(owner.ownerId, boardId, query, cursor, limit);
-}
+export const getBoardTasksPageAction = withActionGuard(
+  "read",
+  async (
+    owner,
+    boardId: string,
+    query: string,
+    cursor: string | null = null,
+    limit: number = TASKS_PAGE_SIZE,
+  ): Promise<ServerActionResult<TaskSearchPage>> => {
+    return loadTasksPage(owner.ownerId, boardId, query, cursor, limit);
+  },
+);
 
-export async function getWorkspaceTasksPageAction(
-  query: string,
-  cursor: string | null = null,
-  limit = TASKS_PAGE_SIZE,
-): Promise<ServerActionResult<TaskSearchPage>> {
-  const owner = await requireWorkspaceAccess();
-  return loadTasksPage(owner.ownerId, null, query, cursor, limit);
-}
+export const getWorkspaceTasksPageAction = withActionGuard(
+  "read",
+  async (
+    owner,
+    query: string,
+    cursor: string | null = null,
+    limit: number = TASKS_PAGE_SIZE,
+  ): Promise<ServerActionResult<TaskSearchPage>> => {
+    return loadTasksPage(owner.ownerId, null, query, cursor, limit);
+  },
+);
 
-
-export async function getColumnTasksPageAction(
-  columnId: string,
-  cursor: string | null = null,
-  limit = TASKS_PAGE_SIZE,
-  priorities: ("low" | "medium" | "high")[] = [],
-  tags: string[] = [],
-): Promise<ServerActionResult<TaskPage>> {
-  const owner = await requireWorkspaceAccess();
+export const getColumnTasksPageAction = withActionGuard(
+  "read",
+  async (
+    owner,
+    columnId: string,
+    cursor: string | null = null,
+    limit: number = TASKS_PAGE_SIZE,
+    priorities: ("low" | "medium" | "high")[] = [],
+    tags: string[] = [],
+  ): Promise<ServerActionResult<TaskPage>> => {
   const validated = taskPageSchema.safeParse({
     columnId,
     cursor,
@@ -324,15 +334,18 @@ export async function getColumnTasksPageAction(
   }
 
   return { success: true, message: "", fields: result.data };
-}
+  },
+);
 
-export async function getFilteredBoardTasksAction(
-  boardId: string,
-  priorities: ("low" | "medium" | "high")[] = [],
-  tags: string[] = [],
-  columnId?: string,
-): Promise<ServerActionResult<FilteredBoardColumnTasks[]>> {
-  const owner = await requireWorkspaceAccess();
+export const getFilteredBoardTasksAction = withActionGuard(
+  "read",
+  async (
+    owner,
+    boardId: string,
+    priorities: ("low" | "medium" | "high")[] = [],
+    tags: string[] = [],
+    columnId?: string,
+  ): Promise<ServerActionResult<FilteredBoardColumnTasks[]>> => {
   const validated = boardTasksFilterSchema.safeParse({
     boardId,
     columnId,
@@ -363,21 +376,24 @@ export async function getFilteredBoardTasksAction(
   }
 
   return { success: true, message: "", fields: result.data };
-}
+  },
+);
 
-export async function updateTaskPositionAction(
-  taskId: string,
-  newColumnId: string,
-  previousTaskId: string | null,
-  nextTaskId: string | null,
-): Promise<
-  ServerActionResult<{
-    columnId: string;
-    order: string;
-    columnEnteredAt: string;
-  }>
-> {
-  const owner = await requireWorkspaceAccess();
+export const updateTaskPositionAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    taskId: string,
+    newColumnId: string,
+    previousTaskId: string | null,
+    nextTaskId: string | null,
+  ): Promise<
+    ServerActionResult<{
+      columnId: string;
+      order: string;
+      columnEnteredAt: string;
+    }>
+  > => {
   const validatedData = taskPositionSchema.safeParse({
     taskId,
     newColumnId,
@@ -419,5 +435,6 @@ export async function updateTaskPositionAction(
   } catch (error) {
     return { success: false, message: handlePrismaError(error) };
   }
-};
+  },
+);
 

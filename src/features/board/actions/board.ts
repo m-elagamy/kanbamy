@@ -23,13 +23,15 @@ import {
   revalidateUserBoards,
   revalidateUserOnboarding,
 } from "@/lib/cache/revalidate";
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
 
-export const createBoardAction = async (
-  boardData: BoardFormSchema,
-  requestId: string,
-): Promise<ServerActionResult<Board & { columns: Column[] }>> => {
-  const owner = await requireWorkspaceAccess();
+export const createBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardData: BoardFormSchema,
+    requestId: string,
+  ): Promise<ServerActionResult<Board & { columns: Column[] }>> => {
   if (owner.isDemo) {
     return {
       success: false,
@@ -84,14 +86,17 @@ export const createBoardAction = async (
       }),
     };
   }
-};
+  },
+);
 
-export const updateBoardAction = async (
-  formData: FormData,
-): Promise<
-  ServerActionResult<Pick<Board, "title" | "description" | "tags">>
-> => {
-  const owner = await requireWorkspaceAccess();
+export const updateBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    formData: FormData,
+  ): Promise<
+    ServerActionResult<Pick<Board, "title" | "description" | "tags">>
+  > => {
   const data = {
     ...Object.fromEntries(formData.entries()),
     tags: formData.getAll("tags"),
@@ -152,12 +157,15 @@ export const updateBoardAction = async (
     message: "Board updated successfully",
     fields: result.data,
   };
-};
+  },
+);
 
-export async function deleteBoardAction(
-  boardId: string,
-): Promise<ServerActionResult<{ boardId: string }>> {
-  const owner = await requireWorkspaceAccess();
+export const deleteBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardId: string,
+  ): Promise<ServerActionResult<{ boardId: string }>> => {
   if (owner.isDemo) {
     return {
       success: false,
@@ -183,5 +191,6 @@ export async function deleteBoardAction(
     success: true,
     message: "Board deleted successfully",
   };
-}
+  },
+);
 
