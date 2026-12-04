@@ -6,20 +6,41 @@ import { auth } from "@clerk/nextjs/server";
 import { createDemoSession, resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { ensureDemoBoard } from "@/features/demo/dal/demo-board";
 import { isDevAuthBypass } from "@/lib/auth";
+import { checkDemoCreateRateLimit } from "@/lib/server/rate-limit";
 
-export type StartDemoResult = {
-  destination: "/dashboard" | "/demo?new=1";
-};
+export type StartDemoResult =
+  | {
+      ok: true;
+      destination: "/dashboard" | "/demo?new=1";
+    }
+  | {
+      ok: false;
+      reason: "rate_limited";
+      message: string;
+    };
 
 export async function startDemoAction(): Promise<StartDemoResult> {
   const { userId } = await auth();
 
   if (userId || isDevAuthBypass()) {
-    return { destination: "/dashboard" };
+    return { ok: true, destination: "/dashboard" };
   }
 
-  const session = (await resolveDemoSession()) ?? (await createDemoSession());
+  let session = await resolveDemoSession();
+  if (!session) {
+    const allowed = await checkDemoCreateRateLimit();
+    if (!allowed) {
+      return {
+        ok: false,
+        reason: "rate_limited",
+        message: "Try again later, or create a free account.",
+      };
+    }
+
+    session = await createDemoSession();
+  }
+
   await ensureDemoBoard(session.ownerId);
 
-  return { destination: "/demo?new=1" };
+  return { ok: true, destination: "/demo?new=1" };
 }

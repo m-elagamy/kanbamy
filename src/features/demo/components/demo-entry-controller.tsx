@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   type ReactNode,
@@ -8,7 +9,17 @@ import {
   useRef,
   useState,
 } from "react";
+import { Clock, Home, UserPlus } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { startDemoAction } from "@/features/demo/actions/demo";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { delay } from "@/lib/utils/timing";
 
@@ -41,7 +52,7 @@ export default function DemoEntryController({
   }, []);
 
   useEffect(() => {
-    if (!result) return;
+    if (!result || !result.ok) return;
 
     let cancelled = false;
     let timeoutId: number | undefined;
@@ -67,6 +78,40 @@ export default function DemoEntryController({
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     };
   }, [result, router]);
+
+  if (result && !result.ok) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-background p-4">
+        <Card className="w-full max-w-md border-border/80 shadow-lg">
+          <CardHeader className="space-y-3 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-amber-500/15 text-amber-500 ring-1 ring-amber-500/30">
+              <Clock className="size-6" aria-hidden="true" />
+            </div>
+            <CardTitle className="text-xl font-semibold text-foreground">
+              Demo session limit reached
+            </CardTitle>
+            <CardDescription className="text-sm leading-relaxed">
+              {result.message}
+            </CardDescription>
+          </CardHeader>
+          <CardFooter className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <Button variant="outline" asChild>
+              <Link href="/">
+                <Home />
+                Back to home
+              </Link>
+            </Button>
+            <Button asChild>
+              <Link href={AUTH_ROUTES.SIGN_UP}>
+                <UserPlus />
+                Create free account
+              </Link>
+            </Button>
+          </CardFooter>
+        </Card>
+      </div>
+    );
+  }
 
   return (
     <div
