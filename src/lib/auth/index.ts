@@ -6,7 +6,12 @@ import { unauthorized } from "next/navigation";
 
 const isDevAuthBypassEnabled =
   process.env.NODE_ENV === "development" &&
+  process.env.VERCEL_ENV !== "production" &&
   process.env.DEV_AUTH_BYPASS === "true";
+
+if (isDevAuthBypassEnabled) {
+  console.warn("[auth] DEV_AUTH_BYPASS is enabled in development mode.");
+}
 
 export const DEV_AUTH_USER_ID = "dev_user_001";
 

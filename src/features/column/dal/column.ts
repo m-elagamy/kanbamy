@@ -50,7 +50,7 @@ export const updateColumn = withOwnerId(
     if (!column) return null;
 
     return db.column.update({
-      where: { id: columnId },
+      where: { id: columnId, board: { userId } },
       data,
     });
   },
@@ -65,7 +65,7 @@ export const deleteColumn = withOwnerId(
     if (!column) return null;
 
     return db.column.delete({
-      where: { id: columnId },
+      where: { id: columnId, board: { userId } },
     });
   },
 );

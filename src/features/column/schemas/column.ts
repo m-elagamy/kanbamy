@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { entityIdSchema } from "@/lib/validation";
 
 const columnStatusSchema = z.object({
   status: z.enum([
@@ -22,8 +23,8 @@ const columnStatusSchema = z.object({
 export type ColumnStatus = z.infer<typeof columnStatusSchema.shape.status>;
 
 export const columnPositionSchema = z.object({
-  boardId: z.string().min(1),
-  newColumnOrder: z.array(z.string().min(1)).min(1),
+  boardId: entityIdSchema,
+  newColumnOrder: z.array(entityIdSchema).min(1).max(50),
 });
 
 export type ColumnPositionSchema = z.infer<typeof columnPositionSchema>;

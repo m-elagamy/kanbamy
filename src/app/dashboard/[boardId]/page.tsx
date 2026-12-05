@@ -17,6 +17,14 @@ import {
 type Params = Promise<{ boardId: string }>;
 type SearchParams = Promise<BoardSearchParams>;
 
+function safeDecodeBoardId(rawBoardId: string): string | null {
+  try {
+    return decodeURIComponent(rawBoardId);
+  } catch {
+    return null;
+  }
+}
+
 export default async function BoardPage({
   params,
   searchParams,
@@ -30,7 +38,8 @@ export default async function BoardPage({
     requireWorkspaceAccess(),
     connection(),
   ]);
-  const boardId = decodeURIComponent(routeParams.boardId);
+  const boardId = safeDecodeBoardId(routeParams.boardId);
+  if (!boardId) notFound();
 
   const workspaceData = await loadBoardWorkspace({
     ownerId: owner.ownerId,
@@ -57,16 +66,14 @@ export async function generateMetadata({
 }: {
   params: Params;
 }): Promise<Metadata> {
-  const [{ boardId }, owner] = await Promise.all([
+  const [{ boardId: rawBoardId }, owner] = await Promise.all([
     params,
     resolveWorkspaceOwner(),
   ]);
-  if (!owner) return { title: "Board" };
+  const boardId = safeDecodeBoardId(rawBoardId);
+  if (!owner || !boardId) return { title: "Board" };
 
-  const board = await getBoardByIdForUser(
-    owner.ownerId,
-    decodeURIComponent(boardId),
-  );
+  const board = await getBoardByIdForUser(owner.ownerId, boardId);
 
   return {
     title: board?.title ?? "Board",

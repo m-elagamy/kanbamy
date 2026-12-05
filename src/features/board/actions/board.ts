@@ -23,13 +23,16 @@ import {
   revalidateUserBoards,
   revalidateUserOnboarding,
 } from "@/lib/cache/revalidate";
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
+import { entityIdSchema } from "@/lib/validation";
 
-export const createBoardAction = async (
-  boardData: BoardFormSchema,
-  requestId: string,
-): Promise<ServerActionResult<Board & { columns: Column[] }>> => {
-  const owner = await requireWorkspaceAccess();
+export const createBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardData: BoardFormSchema,
+    requestId: string,
+  ): Promise<ServerActionResult<Board & { columns: Column[] }>> => {
   if (owner.isDemo) {
     return {
       success: false,
@@ -84,21 +87,24 @@ export const createBoardAction = async (
       }),
     };
   }
-};
+  },
+);
 
-export const updateBoardAction = async (
-  formData: FormData,
-): Promise<
-  ServerActionResult<Pick<Board, "title" | "description" | "tags">>
-> => {
-  const owner = await requireWorkspaceAccess();
+export const updateBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    formData: FormData,
+  ): Promise<
+    ServerActionResult<Pick<Board, "title" | "description" | "tags">>
+  > => {
   const data = {
     ...Object.fromEntries(formData.entries()),
     tags: formData.getAll("tags"),
   };
   const validatedData = boardSchema.omit({ template: true }).safeParse(data);
   const rawBoardId = formData.get("boardId");
-  const validatedBoardId = z.string().min(1).safeParse(rawBoardId);
+  const validatedBoardId = entityIdSchema.safeParse(rawBoardId);
 
   if (!validatedData.success || !validatedBoardId.success) {
     return {
@@ -152,19 +158,22 @@ export const updateBoardAction = async (
     message: "Board updated successfully",
     fields: result.data,
   };
-};
+  },
+);
 
-export async function deleteBoardAction(
-  boardId: string,
-): Promise<ServerActionResult<{ boardId: string }>> {
-  const owner = await requireWorkspaceAccess();
+export const deleteBoardAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardId: string,
+  ): Promise<ServerActionResult<{ boardId: string }>> => {
   if (owner.isDemo) {
     return {
       success: false,
       message: "Create an account to manage boards.",
     };
   }
-  const validatedId = z.string().min(1).safeParse(boardId);
+  const validatedId = entityIdSchema.safeParse(boardId);
   if (!validatedId.success) {
     return { success: false, message: "Invalid Board ID" };
   }
@@ -183,5 +192,6 @@ export async function deleteBoardAction(
     success: true,
     message: "Board deleted successfully",
   };
-}
+  },
+);
 

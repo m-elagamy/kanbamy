@@ -8,6 +8,7 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
@@ -73,6 +74,7 @@ export default function KeyboardShortcuts() {
 
       <DropdownMenuContent align="end" className="w-72 p-2">
         <DropdownMenuLabel>Keyboard shortcuts</DropdownMenuLabel>
+        <DropdownMenuSeparator />
         <Suspense fallback={null}>
           <KeyboardShortcutsList />
         </Suspense>

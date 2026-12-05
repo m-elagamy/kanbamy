@@ -12,7 +12,6 @@ import {
   DropdownMenuTrigger,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
   DropdownMenuSubContent,
@@ -147,7 +146,6 @@ export default function TaskActions({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          <DropdownMenuLabel>Task Actions:</DropdownMenuLabel>
           {onViewDetails && (
             <DropdownMenuItem
               className="h-8 gap-2 px-2 py-1.5"

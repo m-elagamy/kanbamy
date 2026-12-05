@@ -6,7 +6,6 @@ import DashboardSidebar from "@/components/layout/sidebar";
 import DashboardBreadcrumb, {
   DashboardBreadcrumbFallback,
 } from "@/components/layout/dashboard-breadcrumb";
-import SidebarStateScript from "@/components/layout/sidebar-state-script";
 import WorkspaceShell from "@/components/layout/workspace-shell";
 import OfflineStatus from "@/components/shared/offline-status";
 
@@ -18,20 +17,17 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <>
-      <WorkspaceShell
-        sidebar={<DashboardSidebar />}
-        breadcrumb={<DashboardBreadcrumb />}
-        breadcrumbFallback={<DashboardBreadcrumbFallback />}
-        offlineStatus={<OfflineStatus />}
-      >
-        <Suspense fallback={null}>
-          <OnboardingGate />
-        </Suspense>
-        {children}
-      </WorkspaceShell>
-      <SidebarStateScript />
-    </>
+    <WorkspaceShell
+      sidebar={<DashboardSidebar />}
+      breadcrumb={<DashboardBreadcrumb />}
+      breadcrumbFallback={<DashboardBreadcrumbFallback />}
+      offlineStatus={<OfflineStatus />}
+    >
+      <Suspense fallback={null}>
+        <OnboardingGate />
+      </Suspense>
+      {children}
+    </WorkspaceShell>
   );
 }
 

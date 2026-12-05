@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import SidebarStateScript from "@/components/layout/sidebar-state-script";
 
 // Google Font
 const geist = Geist({
@@ -38,6 +39,7 @@ export default function RootLayout({
         <Providers>{children}</Providers>
         <Analytics />
         <SpeedInsights />
+        <SidebarStateScript />
       </body>
     </html>
   );

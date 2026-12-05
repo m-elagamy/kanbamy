@@ -19,16 +19,17 @@ import {
   revalidateUserBoard,
   revalidateUserBoards,
 } from "@/lib/cache/revalidate";
-import { requireWorkspaceAccess } from "@/lib/auth/workspace-access";
+import { withActionGuard } from "@/lib/server/action-guard";
+import { entityIdSchema } from "@/lib/validation";
 
-import { z } from "zod";
-
-export async function createColumnAction(
-  boardId: string,
-  columnStatus: ColumnStatus,
-): Promise<ServerActionResult<Column>> {
-  const owner = await requireWorkspaceAccess();
-  const validatedBoardId = z.string().min(1).safeParse(boardId);
+export const createColumnAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardId: string,
+    columnStatus: ColumnStatus,
+  ): Promise<ServerActionResult<Column>> => {
+  const validatedBoardId = entityIdSchema.safeParse(boardId);
   const validatedData = columnStatusSchema.safeParse({ status: columnStatus });
 
   if (!validatedBoardId.success || !validatedData.success) {
@@ -59,14 +60,17 @@ export async function createColumnAction(
   } catch (error) {
     return { success: false, message: handlePrismaError(error) };
   }
-}
+  },
+);
 
-export async function updateColumnAction(
-  columnId: string,
-  data: Partial<Pick<Column, "status">>,
-): Promise<ServerActionResult<Column>> {
-  const owner = await requireWorkspaceAccess();
-  const validatedColumnId = z.string().min(1).safeParse(columnId);
+export const updateColumnAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    columnId: string,
+    data: Partial<Pick<Column, "status">>,
+  ): Promise<ServerActionResult<Column>> => {
+  const validatedColumnId = entityIdSchema.safeParse(columnId);
   const validatedData = columnStatusSchema.partial().safeParse(data);
 
   if (!validatedColumnId.success || !validatedData.success) {
@@ -98,13 +102,13 @@ export async function updateColumnAction(
   } catch (error) {
     return { success: false, message: handlePrismaError(error) };
   }
-}
+  },
+);
 
-export async function deleteColumnAction(
-  columnId: string,
-): Promise<ServerActionResult<Column>> {
-  const owner = await requireWorkspaceAccess();
-  const validatedColumnId = z.string().min(1).safeParse(columnId);
+export const deleteColumnAction = withActionGuard(
+  "write",
+  async (owner, columnId: string): Promise<ServerActionResult<Column>> => {
+  const validatedColumnId = entityIdSchema.safeParse(columnId);
   if (!validatedColumnId.success) {
     return { success: false, message: "Invalid column ID." };
   }
@@ -129,13 +133,16 @@ export async function deleteColumnAction(
   } catch (error) {
     return { success: false, message: handlePrismaError(error) };
   }
-}
+  },
+);
 
-export async function updateColumnPositionAction(
-  boardId: string,
-  newColumnOrder: string[],
-): Promise<ServerActionResult<null>> {
-  const owner = await requireWorkspaceAccess();
+export const updateColumnPositionAction = withActionGuard(
+  "write",
+  async (
+    owner,
+    boardId: string,
+    newColumnOrder: string[],
+  ): Promise<ServerActionResult<null>> => {
   const validatedData = columnPositionSchema.safeParse({
     boardId,
     newColumnOrder,
@@ -162,4 +169,5 @@ export async function updateColumnPositionAction(
   } catch (error) {
     return { success: false, message: handlePrismaError(error) };
   }
-}
+  },
+);

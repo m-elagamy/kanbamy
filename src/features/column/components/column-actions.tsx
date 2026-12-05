@@ -14,7 +14,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubTrigger,
@@ -149,7 +148,6 @@ const ColumnActions = ({
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align={isMobile ? "start" : "center"}>
-          <DropdownMenuLabel>Column Actions:</DropdownMenuLabel>
           <DropdownMenuSub
             open={isSubDropdownOpen}
             onOpenChange={setIsSubDropdownOpen}

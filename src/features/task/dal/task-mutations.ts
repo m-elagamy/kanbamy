@@ -145,8 +145,8 @@ export const updateTaskPosition = withOwnerId(
 
     return db.$transaction(async (tx) => {
       const [sourceTask, targetColumn] = await Promise.all([
-        tx.task.findUnique({
-          where: { id: taskId },
+        tx.task.findFirst({
+          where: { id: taskId, column: { board: { userId } } },
           select: {
             columnId: true,
             order: true,

@@ -547,6 +547,11 @@
   animation: task-move-success 1200ms ease-out both;
 }
 
+.task-card-content-visibility {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

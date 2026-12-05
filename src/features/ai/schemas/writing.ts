@@ -46,3 +46,30 @@ export const improveWritingSchema = z
 
 export type ImproveWritingSchema = z.infer<typeof improveWritingSchema>;
 
+export const suggestTaskTagsSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Please enter a task title first.")
+    .max(500, "Task title is too long."),
+  description: z
+    .string()
+    .trim()
+    .max(5000, "Task description is too long.")
+    .optional(),
+});
+
+export const suggestBoardTagsSchema = z.object({
+  title: z
+    .string()
+    .trim()
+    .min(2, "Please enter a board name first.")
+    .max(50, "Board name is too long."),
+  description: z
+    .string()
+    .trim()
+    .max(500, "Board description is too long.")
+    .optional(),
+  template: z.string().trim().max(50).optional(),
+});
+

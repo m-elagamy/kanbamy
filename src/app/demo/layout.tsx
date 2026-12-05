@@ -11,7 +11,6 @@ import {
   DemoSidebarFallback,
 } from "@/features/demo/components/demo-sidebar";
 import DemoSidebarFrame from "@/features/demo/components/demo-sidebar-frame";
-import SidebarStateScript from "@/components/layout/sidebar-state-script";
 import WorkspaceShell from "@/components/layout/workspace-shell";
 import OfflineStatus from "@/components/shared/offline-status";
 
@@ -21,28 +20,25 @@ export default function DemoLayout({
   children: ReactNode;
 }>) {
   return (
-    <>
-      <WorkspaceShell
-        sidebar={
-          <DemoSidebarFrame>
-            <Suspense fallback={<DemoSidebarFallback />}>
-              <DemoSidebarAsync />
-            </Suspense>
-          </DemoSidebarFrame>
-        }
-        breadcrumb={
-          <Suspense fallback={<DemoBreadcrumb />}>
-            <DemoBreadcrumbAsync />
+    <WorkspaceShell
+      sidebar={
+        <DemoSidebarFrame>
+          <Suspense fallback={<DemoSidebarFallback />}>
+            <DemoSidebarAsync />
           </Suspense>
-        }
-        breadcrumbFallback={<DemoBreadcrumbFallback />}
-        headerIndicator={<DemoHeaderIndicator />}
-        offlineStatus={<OfflineStatus />}
-      >
-        {children}
-      </WorkspaceShell>
-      <SidebarStateScript />
-    </>
+        </DemoSidebarFrame>
+      }
+      breadcrumb={
+        <Suspense fallback={<DemoBreadcrumb />}>
+          <DemoBreadcrumbAsync />
+        </Suspense>
+      }
+      breadcrumbFallback={<DemoBreadcrumbFallback />}
+      headerIndicator={<DemoHeaderIndicator />}
+      offlineStatus={<OfflineStatus />}
+    >
+      {children}
+    </WorkspaceShell>
   );
 }
 

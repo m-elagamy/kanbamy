@@ -53,7 +53,7 @@ export default function DemoIdentity() {
               align="start"
               sideOffset={4}
             >
-              <DropdownMenuLabel className="p-0 font-normal">
+              <DropdownMenuLabel className="text-popover-foreground p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                   <Avatar className="h-8 w-8 rounded-lg">
                     <AvatarFallback className="rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400">
@@ -88,7 +88,7 @@ export default function DemoIdentity() {
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
-                <DropdownMenuLabel className="px-2 py-1 text-xs font-medium text-muted-foreground">
+                <DropdownMenuLabel className="py-1">
                   Preferences
                 </DropdownMenuLabel>
                 <div className="flex items-center justify-between px-2 py-1.5 text-sm">
