@@ -81,8 +81,16 @@ const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
     if (!fromColumnId || !toColumnId) return;
 
     if (fromColumnId === toColumnId) {
-      if (isEnd && isOverTask) {
-        reorderTaskWithinColumn(fromColumnId, activeId, overId);
+      if (isEnd) {
+        if (isOverTask) {
+          reorderTaskWithinColumn(fromColumnId, activeId, overId);
+        } else {
+          const columnIds = columnTaskIds[fromColumnId] ?? [];
+          const lastTaskId = columnIds[columnIds.length - 1];
+          if (lastTaskId && lastTaskId !== activeId) {
+            reorderTaskWithinColumn(fromColumnId, activeId, lastTaskId);
+          }
+        }
       }
     } else {
       moveTaskBetweenColumns(

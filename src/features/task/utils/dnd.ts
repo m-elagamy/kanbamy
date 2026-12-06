@@ -39,8 +39,30 @@ export const taskCollisionDetection: CollisionDetection = (args) => {
     return centerColumn ? [centerColumn] : rectIntersection(args);
   }
 
-  if (activeType !== "task" || !args.pointerCoordinates) {
+  if (activeType !== "task") {
     return rectIntersection(args);
+  }
+
+  if (!args.pointerCoordinates) {
+    const taskAndEmptyColumnContainers = args.droppableContainers.filter(
+      (container) => {
+        const type = (
+          container.data.current as { type?: DroppableType } | undefined
+        )?.type;
+        if (type === "task") return true;
+        if (type === "column") {
+          const ids = useTaskStore.getState().columnTaskIds[String(container.id)];
+          return !ids || ids.length === 0;
+        }
+        return false;
+      },
+    );
+
+    const collisions = closestCenter({
+      ...args,
+      droppableContainers: taskAndEmptyColumnContainers,
+    });
+    return collisions.length > 0 ? [collisions[0]] : rectIntersection(args);
   }
 
   const pointerCollisions = pointerWithin(args);
@@ -54,7 +76,40 @@ export const taskCollisionDetection: CollisionDetection = (args) => {
     (collision) => getDroppableType(collision) === "column",
   );
 
-  return columnCollision ? [columnCollision] : [];
+  if (!columnCollision) return [];
+
+  const columnId = String(columnCollision.id);
+  const columnTaskIds = useTaskStore.getState().columnTaskIds[columnId] ?? [];
+  if (columnTaskIds.length === 0) {
+    return [columnCollision];
+  }
+
+  const columnTaskIdSet = new Set(columnTaskIds);
+  const columnTaskContainers = args.droppableContainers.filter(
+    (container) =>
+      getDroppableType({ id: container.id, data: { droppableContainer: container } } as Collision) ===
+        "task" && columnTaskIdSet.has(String(container.id)),
+  );
+
+  if (columnTaskContainers.length === 0) {
+    return [columnCollision];
+  }
+
+  const lastTaskId = columnTaskIds[columnTaskIds.length - 1];
+  const lastTaskRect = lastTaskId ? args.droppableRects.get(lastTaskId) : null;
+  if (
+    lastTaskRect &&
+    args.pointerCoordinates.y > lastTaskRect.top + lastTaskRect.height
+  ) {
+    return [columnCollision];
+  }
+
+  const nearestTask = closestCenter({
+    ...args,
+    droppableContainers: columnTaskContainers,
+  });
+
+  return nearestTask.length > 0 ? [nearestTask[0]] : [columnCollision];
 };
 
 const getTaskTitle = (taskId: string): string =>

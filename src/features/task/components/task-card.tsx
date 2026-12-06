@@ -26,6 +26,7 @@ type TaskCardProps = {
   isFocused?: boolean;
   showColumnAge?: boolean;
   isCompleted?: boolean;
+  isDragDisabled?: boolean;
 };
 
 const getPriorityBorderClass = (priority: string) => {
@@ -45,6 +46,7 @@ const TaskCard = ({
   isFocused = false,
   showColumnAge = true,
   isCompleted = false,
+  isDragDisabled = false,
 }: TaskCardProps) => {
   const pathname = usePathname();
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -66,7 +68,7 @@ const TaskCard = ({
   const setSelectedTaskId = useTaskStore((state) => state.setSelectedTaskId);
   const setEditingTaskId = useTaskStore((state) => state.setEditingTaskId);
   const isUpdating = useLoadingStore((state) =>
-    state.isLoading("task", "updating"),
+    state.isLoading("task", "updating", task.id),
   );
   const recentlyMovedTaskId = useContext(DndTaskMoveSuccessContext);
   const showMoveSuccess = columnId && recentlyMovedTaskId === task.id;
@@ -87,7 +89,7 @@ const TaskCard = ({
     isOver,
   } = useSortable({
     id: task.id,
-    disabled: isUpdating,
+    disabled: isUpdating || isDragDisabled,
     data: { type: "task" },
   });
   const isTaskDragActive = useContext(DndActiveDragTypeContext) === "task";
@@ -137,10 +139,7 @@ const TaskCard = ({
     if (event.key === "Enter") {
       event.preventDefault();
       openTask();
-      return;
     }
-
-    listeners?.onKeyDown?.(event);
   };
 
   const isCardActive = isSelected || showFocus;
@@ -183,7 +182,7 @@ const TaskCard = ({
               <button
                 type="button"
                 data-no-overlay
-                className="text-muted-foreground/30 group-hover/task:text-muted-foreground/70 hover:text-foreground focus-visible:ring-ring mt-0.5 flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded transition-colors duration-200 outline-none focus-visible:ring-2 active:cursor-grabbing"
+                className="text-muted-foreground/30 group-hover/task:text-muted-foreground/70 hover:text-foreground focus-visible:ring-ring relative mt-0.5 flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded transition-colors duration-200 outline-none after:absolute after:-inset-2 focus-visible:ring-2 active:cursor-grabbing md:after:hidden"
                 aria-label="Drag task"
                 onClick={(event) => event.stopPropagation()}
                 {...attributes}

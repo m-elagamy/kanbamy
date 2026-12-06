@@ -280,7 +280,7 @@ const ColumnCard = ({
         onToggleCollapse={onToggleCollapse}
       />
 
-      {isTaskColumnDropTarget && (
+      {isTaskColumnDropTarget && visibleTasks.length === 0 && (
         <div className="pointer-events-none absolute inset-x-3 top-16 z-20 flex justify-center">
           <span className="border-primary/30 bg-background/90 text-primary inline-flex items-center rounded-md border border-dashed px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur-sm">
             Drop task here
@@ -330,6 +330,7 @@ const ColumnCard = ({
                   showColumnAge={
                     !TERMINAL_COLUMN_STATUSES.includes(column.status)
                   }
+                  isDragDisabled={!isCurrentPage || taskPage.isLoading}
                 />
               ))}
               {nextCursor && !taskPage.error && (
