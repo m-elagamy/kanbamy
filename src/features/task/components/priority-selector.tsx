@@ -79,17 +79,30 @@ export default function PrioritySelector({
         <ChevronDown className="size-3 opacity-50" aria-hidden="true" />
       )}
       {onRemove && (
-        <button
-          type="button"
+        <span
+          role="button"
+          tabIndex={0}
           onClick={(e) => {
+            e.preventDefault();
             e.stopPropagation();
             onRemove();
           }}
-          className="text-muted-foreground hover:text-foreground -mr-0.5 ml-0.5 inline-flex size-3.5 items-center justify-center rounded-xs transition-colors"
+          onPointerDown={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              e.stopPropagation();
+              onRemove();
+            }
+          }}
+          className="text-muted-foreground hover:text-foreground -mr-0.5 ml-0.5 inline-flex size-3.5 cursor-pointer items-center justify-center rounded-xs transition-colors"
           aria-label={`Remove ${label} priority filter`}
         >
           <X className="size-2.5" />
-        </button>
+        </span>
       )}
     </>
   );
