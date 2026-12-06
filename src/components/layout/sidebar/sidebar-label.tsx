@@ -37,7 +37,9 @@ const SidebarLabel = ({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Collapse boards" : "Expand boards"}
-        tooltip={boardsCount !== undefined ? `Boards (${boardsCount})` : "Boards"}
+        tooltip={
+          boardsCount !== undefined ? `Boards (${boardsCount})` : "Boards"
+        }
         className="hidden cursor-pointer group-data-[collapsible=icon]:flex"
       >
         <FolderIcon className="size-4 shrink-0" aria-hidden="true" />
@@ -49,7 +51,7 @@ const SidebarLabel = ({
           aria-expanded={isOpen}
           className="hover:text-sidebar-foreground focus-visible:ring-sidebar-ring flex cursor-pointer items-center gap-1.5 rounded-sm text-xs font-medium uppercase transition-colors group-data-[collapsible=icon]:pointer-events-none group-data-[collapsible=icon]:invisible focus-visible:ring-2 focus-visible:outline-none"
         >
-          <FolderIcon className="size-3.5 shrink-0" aria-hidden="true" />
+          <FolderIcon className="size-4 shrink-0" aria-hidden="true" />
           <span>Boards</span>
           {boardsCount !== undefined ? (
             <Badge
