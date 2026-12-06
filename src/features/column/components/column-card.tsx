@@ -248,7 +248,14 @@ const ColumnCard = ({
 
   const openQuickAdd = () => {
     setIsQuickAddOpen(true);
-    setTimeout(scrollToBottom, 60);
+    if (nextCursor) {
+      scrollContainerRef.current?.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    } else {
+      setTimeout(scrollToBottom, 60);
+    }
   };
 
   return (
@@ -292,6 +299,18 @@ const ColumnCard = ({
         ref={scrollContainerRef}
         className="board-lane-body scrollbar-thumb-border flex-1 scrollbar-thin scrollbar-track-transparent space-y-2.5 overflow-y-auto p-3"
       >
+        <AnimatePresence mode="wait" initial={false}>
+          {Boolean(nextCursor) && isQuickAddOpen && (
+            <QuickAddTask
+              key="quick-add-top"
+              columnId={column.id}
+              onClose={() => setIsQuickAddOpen(false)}
+              priorityFilter={
+                filters.priorities.length === 1 ? filters.priorities[0] : "all"
+              }
+            />
+          )}
+        </AnimatePresence>
         {isInitialLoading ? (
           <div className="space-y-3" aria-label="Loading tasks">
             {[0, 1, 2].map((item) => (
@@ -360,7 +379,7 @@ const ColumnCard = ({
           </SortableContext>
         )}
         <AnimatePresence mode="wait" initial={false}>
-          {isQuickAddOpen ? (
+          {!nextCursor && isQuickAddOpen ? (
             <QuickAddTask
               key="quick-add"
               columnId={column.id}

@@ -112,28 +112,26 @@ export function useTaskDetailsSheet({
     if (isUpdating || isDeleting || !currentColumnId) return;
     setIsLoading("task", "updating", true, liveTask.id);
     const store = useTaskStore.getState();
+    const firstDestinationTaskId = store.columnTaskIds[destinationId]?.[0] ?? null;
 
     try {
       const result = await updateTaskPositionAction(
         liveTask.id,
         destinationId,
         null,
-        null,
+        firstDestinationTaskId,
       );
       if (!result.success) {
         handleOnError(result.message, "Failed to move task");
         return;
       }
       if (useBoardStore.getState().activeBoardId === boardId) {
-        const destinationHasMore = Boolean(
-          store.columnPages[destinationId]?.nextCursor,
-        );
         store.moveTaskBetweenColumns(
           liveTask.id,
           currentColumnId,
           destinationId,
-          undefined,
-          !destinationHasMore,
+          firstDestinationTaskId ?? undefined,
+          true,
         );
         if (result.fields) store.updateTask(liveTask.id, result.fields);
       }
