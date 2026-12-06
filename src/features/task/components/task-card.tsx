@@ -231,7 +231,7 @@ const TaskCard = ({
             {columnId && (
               <div
                 data-no-overlay
-                className="relative z-30 shrink-0 md:opacity-0 md:transition-opacity md:group-focus-within/task:opacity-100 md:group-hover/task:opacity-100"
+                className="relative z-30 shrink-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-100 [@media(hover:hover)]:group-hover/task:opacity-100"
                 onClick={(event) => event.stopPropagation()}
                 onPointerDown={(event) => event.stopPropagation()}
                 onKeyDown={(event) => event.stopPropagation()}

@@ -12,7 +12,7 @@ export default function TasksContentSkeleton() {
             />
           ))}
         </div>
-        <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
           <Skeleton className="h-9 flex-1 rounded-lg" />
           <Skeleton className="h-9 w-12 shrink-0 rounded-lg" />
         </div>

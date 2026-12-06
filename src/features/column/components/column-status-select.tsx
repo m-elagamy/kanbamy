@@ -10,6 +10,9 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import useLoadingStore from "@/lib/stores/loading";
+import useBoardStore from "@/features/board/stores/board.store";
+import { useColumnStore } from "@/features/column/stores/column.store";
+import getAvailableStatusOptions from "@/features/column/utils/column-helpers";
 import type { ColumnStatus } from "@/features/column/schemas/column";
 import columnStatusOptions from "../data/column-status-options";
 
@@ -23,13 +26,20 @@ export default function ColumnStatusSelect({
   handleUpdateColumn,
 }: ColumnStatusSelectProps) {
   const [selectedStatus, setSelectedStatus] = useState<string | null>(null);
+  const activeBoardId = useBoardStore((state) => state.activeBoardId);
+  const columns = useColumnStore((state) =>
+    activeBoardId ? state.columnsByBoard[activeBoardId] : undefined,
+  );
   const isLoading = useLoadingStore((state) =>
     state.isLoading("column", "updating"),
   );
 
-  const filteredStatuses = Object.keys(columnStatusOptions).filter((status) => {
-    return status !== columnStatus;
-  });
+  const filteredStatuses = getAvailableStatusOptions(
+    Object.values(columns ?? {}),
+    columnStatusOptions,
+  )
+    .map(([status]) => status)
+    .filter((status) => status !== columnStatus);
 
   const handleStatusSelect = (value: string) => {
     if (!isLoading && Object.keys(columnStatusOptions).includes(value)) {

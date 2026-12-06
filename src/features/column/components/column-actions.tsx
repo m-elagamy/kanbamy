@@ -49,6 +49,7 @@ const ColumnStatusSelect = dynamic(() => import("./column-status-select"), {
 type ColumnActionsProps = {
   columnId: string;
   columnStatus: string;
+  tasksCount?: number;
   onQuickAdd: () => void;
   onToggleCollapse?: () => void;
 };
@@ -56,6 +57,7 @@ type ColumnActionsProps = {
 const ColumnActions = ({
   columnId,
   columnStatus,
+  tasksCount = 0,
   onQuickAdd,
   onToggleCollapse,
 }: ColumnActionsProps) => {
@@ -191,7 +193,11 @@ const ColumnActions = ({
           open={showAlertConfirmation}
           setOpen={setShowAlertConfirmation}
           title="Delete column"
-          description={`This will permanently delete the "${columnStatus}" column and all its tasks. This action cannot be undone.`}
+          description={
+            tasksCount > 0
+              ? `This will permanently delete the "${columnStatus}" column and its ${tasksCount} ${tasksCount === 1 ? "task" : "tasks"}. This action cannot be undone.`
+              : `This will permanently delete the "${columnStatus}" column. This action cannot be undone.`
+          }
           confirmLabel="Delete column"
           isPending={isLoading}
           onClick={handleOnClick}

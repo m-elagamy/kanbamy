@@ -10,6 +10,7 @@ import { getUserBoardsPageAction } from "@/features/board/actions/user-boards";
 import type { ClientTask, TaskSearchResult } from "@/lib/types";
 import type { BoardWithStats } from "@/features/board/types";
 import type { BoardSearchState, TaskSearchState } from "../types";
+import { useTaskStore } from "@/features/task/stores/task.store";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
 import { buildBoardUrl } from "@/lib/workspace/url";
 
@@ -41,10 +42,6 @@ export function useBoardSearch({
   const [boardSearch, setBoardSearch] = useState<BoardSearchState | null>(null);
   const [retry, setRetry] = useState(0);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [selectedTask, setSelectedTask] = useState<ClientTask | null>(null);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
-  const [hasDetailMounted, setHasDetailMounted] = useState(false);
-  const [isEditOpen, setIsEditOpen] = useState(false);
   const pendingTaskRef = useRef<ClientTask | null>(null);
   const loadMoreRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -405,9 +402,12 @@ export function useBoardSearch({
     const pendingTask = pendingTaskRef.current;
     if (pendingTask) {
       pendingTaskRef.current = null;
-      setSelectedTask(pendingTask);
-      setHasDetailMounted(true);
-      setIsDetailOpen(true);
+      useTaskStore.setState((state) => {
+        if (!state.tasks[pendingTask.id]) {
+          state.tasks[pendingTask.id] = pendingTask;
+        }
+        state.selectedTaskId = pendingTask.id;
+      });
       const params = new URLSearchParams(window.location.search);
       params.set("focus", pendingTask.id);
       window.history.replaceState(
@@ -454,13 +454,5 @@ export function useBoardSearch({
       onOpenChange: setOpen,
       onCloseAutoFocus: handleCloseAutoFocus,
     },
-    selectedTask,
-    setSelectedTask,
-    isDetailOpen,
-    setIsDetailOpen,
-    hasDetailMounted,
-    setHasDetailMounted,
-    isEditOpen,
-    setIsEditOpen,
   };
 }

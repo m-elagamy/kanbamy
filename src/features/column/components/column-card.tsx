@@ -411,7 +411,7 @@ const ColumnCard = ({
             type="button"
             variant="ghost"
             size="sm"
-            className="text-muted-foreground hover:text-primary h-8 w-full justify-start opacity-100 transition-opacity md:opacity-0 md:group-focus-within/column:opacity-100 md:group-hover/column:opacity-100"
+            className="text-muted-foreground hover:text-primary h-8 w-full justify-start opacity-100 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/column:opacity-100 [@media(hover:hover)]:group-hover/column:opacity-100"
             onClick={openQuickAdd}
           >
             <Plus aria-hidden="true" />

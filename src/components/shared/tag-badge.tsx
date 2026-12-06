@@ -71,7 +71,7 @@ export default function TagBadge({
               onRemove();
             }
           }}
-          className="flex size-3 cursor-pointer items-center justify-center rounded-xs text-current/60 transition-colors hover:bg-current/15 hover:text-current"
+          className="relative flex size-4 cursor-pointer items-center justify-center rounded-xs text-current/60 transition-colors after:absolute after:-inset-1.5 hover:bg-current/15 hover:text-current md:after:hidden"
           aria-label={`Remove ${option.label} tag`}
         >
           <X className="size-3! shrink-0" aria-hidden="true" />

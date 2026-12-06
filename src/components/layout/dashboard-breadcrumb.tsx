@@ -63,7 +63,7 @@ const DashboardBreadcrumb = () => {
       {pageLabel ? (
         <>
           <ChevronRight size={14} />
-          <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium capitalize sm:max-w-64">
+          <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
             {pageLabel}
           </span>
         </>

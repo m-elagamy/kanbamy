@@ -88,7 +88,7 @@ export default function TasksSortControl({
   };
 
   return (
-    <div className="relative self-start md:self-auto">
+    <div className="relative shrink-0">
       <Select value={sort} onValueChange={handleSortChange}>
         <SelectTrigger
           className={`h-9 shrink-0 rounded-lg px-2.5 text-xs font-medium shadow-xs transition-colors ${

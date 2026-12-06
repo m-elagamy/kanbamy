@@ -2,6 +2,7 @@ import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
 import { ChevronLeft, Plus } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
+import { BoardSearch } from "@/features/search/components/board-search";
 import BoardModal from "./board-modal";
 import BoardsSearch from "./boards-search";
 
@@ -31,7 +32,9 @@ export default function BoardsPageShell({
             <p className="text-muted-foreground text-xs font-semibold tracking-[0.25em] uppercase">
               Your workspace
             </p>
-            <h1 className="text-gradient text-[clamp(1.5rem,2.5vw,1.875rem)] font-semibold">All boards</h1>
+            <h1 className="text-gradient text-[clamp(1.5rem,2.5vw,1.875rem)] font-semibold">
+              All boards
+            </h1>
             <p className="text-muted-foreground mt-1 text-sm">
               Choose a board to view and manage its tasks.
             </p>
@@ -64,9 +67,8 @@ export default function BoardsPageShell({
         </Suspense>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col pb-6">
-        {children}
-      </div>
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <BoardSearch scope="workspace" enableShortcut shortcutOnly />
     </main>
   );
 }
