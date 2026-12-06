@@ -37,13 +37,13 @@ function KeyboardShortcutsList() {
     pathname === "/dashboard/boards" ||
     pathname === "/dashboard/tasks" ||
     pathname === "/demo/tasks";
-  const hasTaskSearch = isWorkspaceOverview || isBoardPage;
+  const hasTaskSearch = isWorkspaceOverview || isBoardPage || isInlineSearchPage;
 
   return (
     <>
       {hasTaskSearch && (
         <Shortcut
-          label={isWorkspaceOverview ? "Search workspace" : "Search tasks"}
+          label={isBoardPage ? "Search tasks" : "Search workspace"}
           keys="Ctrl/Cmd K"
         />
       )}

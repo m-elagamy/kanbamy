@@ -72,8 +72,8 @@ const BoardHeader = ({
             </span>
             <div className="min-w-0 pt-0.5">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="max-w-full truncate text-[clamp(1.25rem,2vw,1.5rem)] leading-tight font-semibold capitalize">
-                  {currentBoard.title?.replace(/-/g, " ")}
+                <h1 className="max-w-full truncate text-[clamp(1.25rem,2vw,1.5rem)] leading-tight font-semibold">
+                  {currentBoard.title}
                 </h1>
                 {validTags.length > 0 && (
                   <div

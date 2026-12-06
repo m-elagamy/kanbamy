@@ -100,27 +100,25 @@ export default function TaskActions({
     if (isMoving || isLoading) return;
     setIsLoading("task", "updating", true, task.id);
     const store = useTaskStore.getState();
+    const firstDestinationTaskId = store.columnTaskIds[destinationId]?.[0] ?? null;
     try {
       const result = await updateTaskPositionAction(
         task.id,
         destinationId,
         null,
-        null,
+        firstDestinationTaskId,
       );
       if (!result.success) {
         handleOnError(result.message, "Failed to move task");
         return;
       }
       if (useBoardStore.getState().activeBoardId === boardId) {
-        const destinationHasMore = Boolean(
-          store.columnPages[destinationId]?.nextCursor,
-        );
         store.moveTaskBetweenColumns(
           task.id,
           columnId,
           destinationId,
-          undefined,
-          !destinationHasMore,
+          firstDestinationTaskId ?? undefined,
+          true,
         );
         if (result.fields) store.updateTask(task.id, result.fields);
       }

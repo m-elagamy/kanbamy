@@ -15,10 +15,11 @@ export default function ColumnDragOverlay({
   column,
   boardId,
 }: ColumnDragOverlayProps) {
-  const columnTaskIds = useTaskStore(
-    (state) => state.columnTaskIds[column.id] ?? EMPTY_TASK_IDS,
+  const tasksCount = useTaskStore(
+    (state) =>
+      state.columnPages[column.id]?.totalCount ??
+      (state.columnTaskIds[column.id] ?? EMPTY_TASK_IDS).length,
   );
-  const tasksCount = columnTaskIds.length;
 
   const isCollapsed = useCollapsedColumnsStore((state) =>
     boardId
@@ -33,7 +34,7 @@ export default function ColumnDragOverlay({
 
   if (isCollapsed) {
     return (
-      <div className="border-border/80 bg-background/95 ring-primary/15 z-50 flex h-60 w-12 shrink-0 flex-col items-center justify-between rounded-lg border py-3 shadow-xl ring-1 backdrop-blur-md select-none">
+      <div className="border-border/80 bg-background/95 ring-primary/15 z-50 flex h-60 w-12 shrink-0 cursor-grabbing flex-col items-center justify-between rounded-lg border py-3 shadow-xl ring-1 backdrop-blur-md select-none">
         {Icon && (
           <span className="flex size-5 items-center justify-center">
             <Icon size={16} color={color} aria-hidden="true" />
@@ -56,7 +57,7 @@ export default function ColumnDragOverlay({
   }
 
   return (
-    <div className="border-border/80 bg-card/95 ring-primary/20 hover:border-primary/40 z-50 flex w-56 items-center justify-between gap-2.5 rounded-lg border px-3.5 py-2.5 shadow-xl ring-1 backdrop-blur-md transition-shadow select-none">
+    <div className="border-border/80 bg-card/95 ring-primary/20 hover:border-primary/40 z-50 flex w-56 cursor-grabbing items-center justify-between gap-2.5 rounded-lg border px-3.5 py-2.5 shadow-xl ring-1 backdrop-blur-md transition-shadow select-none">
       <div className="flex min-w-0 items-center gap-2">
         {Icon && (
           <span className="relative flex size-4 shrink-0 items-center justify-center">

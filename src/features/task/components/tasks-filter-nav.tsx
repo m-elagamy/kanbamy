@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { motion } from "motion/react";
@@ -27,19 +27,40 @@ export default function TasksFilterNav({
   query,
 }: TasksFilterNavProps) {
   const navRef = useRef<HTMLElement>(null);
-  
- useEffect(() => {
-  const nav = navRef.current;
+  const [hasMoreFilters, setHasMoreFilters] = useState(false);
 
-  if (!nav) return;
+  useEffect(() => {
+    const nav = navRef.current;
 
-  const activeElement = nav.querySelector<HTMLElement>('[aria-current="page"]');
+    if (!nav) return;
 
-  activeElement?.scrollIntoView({
-    behavior: "smooth",
-    inline: "center",
-  });
-}, [filter]);
+    const activeElement = nav.querySelector<HTMLElement>('[aria-current="page"]');
+
+    activeElement?.scrollIntoView({
+      behavior: "smooth",
+      inline: "center",
+    });
+  }, [filter]);
+
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav) return;
+
+    const updateOverflow = () => {
+      const remaining = nav.scrollWidth - nav.clientWidth - nav.scrollLeft;
+      setHasMoreFilters(remaining > 8);
+    };
+
+    updateOverflow();
+    nav.addEventListener("scroll", updateOverflow, { passive: true });
+    const resizeObserver = new ResizeObserver(updateOverflow);
+    resizeObserver.observe(nav);
+
+    return () => {
+      nav.removeEventListener("scroll", updateOverflow);
+      resizeObserver.disconnect();
+    };
+  }, []);
 
   return (
     <div className="mb-4 flex shrink-0 flex-col gap-3.5">
@@ -85,29 +106,33 @@ export default function TasksFilterNav({
             );
           })}
         </nav>
-        <span
-          id="tasks-filter-hint"
-          className="pointer-events-none sr-only transition-opacity max-md:not-sr-only max-md:absolute max-md:right-0 max-md:top-0 max-md:flex max-md:h-8 max-md:w-12 max-md:items-center max-md:justify-end max-md:bg-linear-to-l max-md:from-background max-md:via-background/90 max-md:to-transparent max-md:pr-1"
-        >
-          <span className="sr-only">Swipe horizontally to see more filters</span>
-        </span>
-        <button
-          type="button"
-          aria-label="Show more task filters"
-          title="Show more filters"
-          onClick={() =>
-            navRef.current?.scrollBy({
-              left: navRef.current.clientWidth * 0.75,
-              behavior: "smooth",
-            })
-          }
-          className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute right-0 top-0 hidden h-8 w-8 items-center justify-center rounded-full bg-background/90 shadow-sm focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-0 max-md:flex"
-        >
-          <ChevronRight className="size-4" aria-hidden="true" />
-        </button>
+        {hasMoreFilters && (
+          <>
+            <span
+              id="tasks-filter-hint"
+              className="pointer-events-none sr-only transition-opacity max-md:not-sr-only max-md:absolute max-md:right-0 max-md:top-0 max-md:flex max-md:h-8 max-md:w-12 max-md:items-center max-md:justify-end max-md:bg-linear-to-l max-md:from-background max-md:via-background/90 max-md:to-transparent max-md:pr-1"
+            >
+              <span className="sr-only">Swipe horizontally to see more filters</span>
+            </span>
+            <button
+              type="button"
+              aria-label="Show more task filters"
+              title="Show more filters"
+              onClick={() =>
+                navRef.current?.scrollBy({
+                  left: navRef.current.clientWidth * 0.75,
+                  behavior: "smooth",
+                })
+              }
+              className="text-muted-foreground hover:text-foreground focus-visible:ring-ring absolute right-0 top-0 hidden h-8 w-8 items-center justify-center rounded-full bg-background/90 shadow-sm focus-visible:ring-2 focus-visible:outline-none max-md:flex"
+            >
+              <ChevronRight className="size-4" aria-hidden="true" />
+            </button>
+          </>
+        )}
       </div>
 
-      <div className="flex shrink-0 flex-col gap-2.5 sm:flex-row sm:items-center">
+      <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
         <div className="min-w-0 flex-1">
           <TasksSearch />
         </div>

@@ -15,6 +15,7 @@ import { useColumnStore } from "@/features/column/stores/column.store";
 import ColumnCard from "./column-card";
 import CollapsedColumn from "./collapsed-column";
 import { useCollapsedColumnsStore } from "@/features/column/stores/collapsed-columns.store";
+import useLoadingStore from "@/lib/stores/loading";
 import ColumnModal from "./column-modal";
 import ColumnsEmptyState from "./columns-empty-state";
 import type { ClientTask } from "@/lib/types";
@@ -61,6 +62,9 @@ const ColumnsWrapper = ({
   );
   const toggleColumnCollapse = useCollapsedColumnsStore(
     (state) => state.toggleColumnCollapse,
+  );
+  const isReorderingColumns = useLoadingStore((state) =>
+    state.isLoading("column", "updating"),
   );
 
   const availableColumns =
@@ -155,6 +159,7 @@ const ColumnsWrapper = ({
                       0
                     }
                     onExpand={() => toggleColumnCollapse(boardId, column.id)}
+                    disabledDrag={isReorderingColumns}
                   />
                 ) : (
                   <ColumnCard

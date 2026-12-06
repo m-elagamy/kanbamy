@@ -94,6 +94,7 @@ export default function ColumnHeader({
         <ColumnActions
           columnId={columnId}
           columnStatus={columnStatus}
+          tasksCount={tasksCount}
           onQuickAdd={onQuickAdd}
           onToggleCollapse={onToggleCollapse}
         />

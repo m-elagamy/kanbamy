@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ChevronLeft } from "lucide-react";
+import { BoardSearch } from "@/features/search/components/board-search";
 
 interface TasksPageShellProps {
   children?: ReactNode;
@@ -11,6 +12,7 @@ interface TasksPageShellProps {
 
 export default function TasksPageShell({
   children,
+  basePath = "/dashboard",
   backHref = "/dashboard",
   backLabel = "Back to dashboard",
 }: TasksPageShellProps) {
@@ -28,16 +30,22 @@ export default function TasksPageShell({
           <p className="text-muted-foreground text-xs font-semibold tracking-[0.25em] uppercase">
             Your workspace
           </p>
-          <h1 className="text-gradient text-[clamp(1.5rem,2.5vw,1.875rem)] font-semibold">Tasks</h1>
+          <h1 className="text-gradient text-[clamp(1.5rem,2.5vw,1.875rem)] font-semibold">
+            Tasks
+          </h1>
           <p className="text-muted-foreground mt-1 text-sm">
             Review work across all of your boards.
           </p>
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col pb-6">
-        {children}
-      </div>
+      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <BoardSearch
+        scope="workspace"
+        basePath={basePath}
+        enableShortcut
+        shortcutOnly
+      />
     </main>
   );
 }

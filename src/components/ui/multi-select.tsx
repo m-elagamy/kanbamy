@@ -14,7 +14,6 @@ import {
 } from "react";
 import { CheckIcon, ChevronsUpDownIcon, XIcon } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import {
   Command,
   CommandEmpty,
@@ -104,28 +103,37 @@ export function MultiSelect({
 export function MultiSelectTrigger({
   className,
   children,
+  onKeyDown,
   ...props
 }: {
   className?: string;
   children?: ReactNode;
-} & ComponentPropsWithoutRef<typeof Button>) {
-  const { open } = useMultiSelectContext();
+} & Omit<ComponentPropsWithoutRef<"div">, "children">) {
+  const { open, setOpen } = useMultiSelectContext();
 
   return (
     <PopoverTrigger asChild>
-      <Button
+      <div
         {...props}
-        variant={props.variant ?? "outline"}
         role={props.role ?? "combobox"}
+        tabIndex={props.tabIndex ?? 0}
         aria-expanded={props["aria-expanded"] ?? open}
+        onKeyDown={(e) => {
+          onKeyDown?.(e);
+          if (e.defaultPrevented) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setOpen(!open);
+          }
+        }}
         className={cn(
-          "border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='text-'])]:text-muted-foreground flex h-auto min-h-9 w-full max-w-full min-w-0 items-center justify-between gap-2 overflow-hidden rounded-md border bg-transparent px-3 py-1.5 text-sm whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none focus-visible:ring-[3px] disabled:cursor-not-allowed disabled:opacity-50 md:h-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:ring-destructive/40 [&_svg:not([class*='text-'])]:text-muted-foreground flex h-auto min-h-9 w-full max-w-full min-w-0 cursor-pointer items-center justify-between gap-2 overflow-hidden rounded-md border bg-transparent px-3 py-1.5 text-sm font-medium whitespace-nowrap shadow-xs transition-[color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-[3px] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 md:h-10 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           className,
         )}
       >
         {children}
         <ChevronsUpDownIcon className="size-4 shrink-0 opacity-50" />
-      </Button>
+      </div>
     </PopoverTrigger>
   );
 }
@@ -238,10 +246,10 @@ export function MultiSelectValue({
                 onRemove();
               }
             }}
-            className="text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 -mr-0.5 ml-0.5 flex size-2.5 cursor-pointer items-center justify-center rounded-xs transition-colors"
+            className="text-muted-foreground/60 hover:text-destructive hover:bg-destructive/10 relative -mr-0.5 ml-0.5 flex size-4 cursor-pointer items-center justify-center rounded-xs transition-colors after:absolute after:-inset-1.5 md:after:hidden"
             aria-label={`Remove ${value}`}
           >
-            <XIcon className="size-[7px] shrink-0" strokeWidth={2.5} />
+            <XIcon className="size-2.5 shrink-0" strokeWidth={2.5} />
           </span>
         )}
       </span>

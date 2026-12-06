@@ -4,7 +4,7 @@ import isEqual from "fast-deep-equal";
 const normalizeValue = (val: unknown): unknown => {
   if (typeof val === "string") return val.replace(/\r\n/g, "\n").trim();
   if (val == null) return "";
-  if (Array.isArray(val)) return val.map(normalizeValue);
+  if (Array.isArray(val)) return val.map(normalizeValue).sort();
   return val;
 };
 

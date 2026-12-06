@@ -16,6 +16,7 @@ import {
 } from "@/features/task/types";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import { getFilteredBoardTasksAction } from "@/features/task/actions/task";
+import handleOnError from "@/lib/utils/handle-on-error";
 import { cn } from "@/lib/utils";
 import BoardHeader from "./board-header";
 import ColumnsWrapper from "@/features/column/components";
@@ -229,13 +230,15 @@ export default function BoardLayout({
         if (activeFilterKeyRef.current !== targetKey) return;
 
         if (!result.success || !result.fields) {
+          handleOnError(result.message, "Couldn't load all matching tasks");
           setBoardPagesLoading(columnIds, false);
           return;
         }
 
         replaceBoardTaskPages(result.fields, targetFilters, columnIds);
-      } catch {
+      } catch (error) {
         if (activeFilterKeyRef.current === targetKey) {
+          handleOnError(error, "Couldn't load all matching tasks");
           setBoardPagesLoading(columnIds, false);
         }
       } finally {
@@ -269,7 +272,7 @@ export default function BoardLayout({
 
     return initialBoard.columns.some((col) => {
       const page = state.columnPages[col.id];
-      return !page || !areBoardFiltersEqual(page.filter, filters) || page.isLoading;
+      return Boolean(page?.isLoading);
     });
   });
 

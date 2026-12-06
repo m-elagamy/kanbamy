@@ -248,7 +248,14 @@ const ColumnCard = ({
 
   const openQuickAdd = () => {
     setIsQuickAddOpen(true);
-    setTimeout(scrollToBottom, 60);
+    if (nextCursor) {
+      scrollContainerRef.current?.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    } else {
+      setTimeout(scrollToBottom, 60);
+    }
   };
 
   return (
@@ -280,7 +287,7 @@ const ColumnCard = ({
         onToggleCollapse={onToggleCollapse}
       />
 
-      {isTaskColumnDropTarget && (
+      {isTaskColumnDropTarget && visibleTasks.length === 0 && (
         <div className="pointer-events-none absolute inset-x-3 top-16 z-20 flex justify-center">
           <span className="border-primary/30 bg-background/90 text-primary inline-flex items-center rounded-md border border-dashed px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur-sm">
             Drop task here
@@ -292,6 +299,18 @@ const ColumnCard = ({
         ref={scrollContainerRef}
         className="board-lane-body scrollbar-thumb-border flex-1 scrollbar-thin scrollbar-track-transparent space-y-2.5 overflow-y-auto p-3"
       >
+        <AnimatePresence mode="wait" initial={false}>
+          {Boolean(nextCursor) && isQuickAddOpen && (
+            <QuickAddTask
+              key="quick-add-top"
+              columnId={column.id}
+              onClose={() => setIsQuickAddOpen(false)}
+              priorityFilter={
+                filters.priorities.length === 1 ? filters.priorities[0] : "all"
+              }
+            />
+          )}
+        </AnimatePresence>
         {isInitialLoading ? (
           <div className="space-y-3" aria-label="Loading tasks">
             {[0, 1, 2].map((item) => (
@@ -330,6 +349,7 @@ const ColumnCard = ({
                   showColumnAge={
                     !TERMINAL_COLUMN_STATUSES.includes(column.status)
                   }
+                  isDragDisabled={!isCurrentPage || taskPage.isLoading}
                 />
               ))}
               {nextCursor && !taskPage.error && (
@@ -359,7 +379,7 @@ const ColumnCard = ({
           </SortableContext>
         )}
         <AnimatePresence mode="wait" initial={false}>
-          {isQuickAddOpen ? (
+          {!nextCursor && isQuickAddOpen ? (
             <QuickAddTask
               key="quick-add"
               columnId={column.id}
@@ -391,7 +411,7 @@ const ColumnCard = ({
             type="button"
             variant="ghost"
             size="sm"
-            className="text-muted-foreground hover:text-primary h-8 w-full justify-start opacity-100 transition-opacity md:opacity-0 md:group-focus-within/column:opacity-100 md:group-hover/column:opacity-100"
+            className="text-muted-foreground hover:text-primary h-8 w-full justify-start opacity-100 transition-opacity [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/column:opacity-100 [@media(hover:hover)]:group-hover/column:opacity-100"
             onClick={openQuickAdd}
           >
             <Plus aria-hidden="true" />

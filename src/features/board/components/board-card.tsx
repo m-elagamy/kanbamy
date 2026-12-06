@@ -167,7 +167,7 @@ export default function BoardCard({
         </div>
       </Link>
 
-      <div className="bg-card/95 absolute top-3 right-3 z-10 rounded-md opacity-100 transition-opacity duration-150 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
+      <div className="bg-card/95 absolute top-3 right-3 z-10 rounded-md opacity-100 transition-opacity duration-150 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within:opacity-100 [@media(hover:hover)]:group-hover:opacity-100">
         <BoardActions board={board} />
       </div>
     </div>

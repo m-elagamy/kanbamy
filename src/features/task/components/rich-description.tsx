@@ -31,7 +31,10 @@ function CodeBlock({
         </span>
         <button
           type="button"
-          onClick={() => copy(code)}
+          onClick={(e) => {
+            e.stopPropagation();
+            void copy(code);
+          }}
           className="flex items-center gap-1.5 rounded px-2 py-0.5 text-[11px] font-medium text-zinc-300 transition-colors hover:bg-zinc-800 hover:text-white"
           title="Copy code"
         >
@@ -202,6 +205,7 @@ export default function RichDescription({
               href={href}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
               className="text-primary underline underline-offset-3 hover:opacity-85"
               {...props}
             >

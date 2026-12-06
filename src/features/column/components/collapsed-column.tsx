@@ -85,7 +85,7 @@ export default function CollapsedColumn({
       <div className="flex flex-col items-center gap-2">
         <button
           type="button"
-          className="text-muted-foreground/40 hover:text-muted-foreground flex size-6 touch-none items-center justify-center rounded outline-none active:cursor-grabbing"
+          className="text-muted-foreground/40 hover:text-muted-foreground relative flex size-6 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 active:cursor-grabbing md:after:hidden"
           aria-label="Drag to reorder column"
           {...attributes}
           {...listeners}

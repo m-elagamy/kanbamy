@@ -174,17 +174,20 @@ export function TaskDetailsDescription({
         </div>
       ) : task.description ? (
         <div
-          role="button"
-          tabIndex={0}
-          onClick={startEditing}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault();
-              startEditing();
+          onClick={(e) => {
+            if (
+              e.target instanceof HTMLElement &&
+              e.target.closest("a, button, input")
+            ) {
+              return;
             }
+            if (window.getSelection()?.toString()) {
+              return;
+            }
+            startEditing();
           }}
           title="Click to edit description inline"
-          className="group min-h-16 cursor-pointer rounded-lg border border-transparent bg-muted/25 p-3 transition-colors hover:border-border/60 hover:bg-muted/35 focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-none"
+          className="group min-h-16 cursor-pointer rounded-lg border border-transparent bg-muted/25 p-3 transition-colors hover:border-border/60 hover:bg-muted/35"
         >
           <RichDescription content={task.description} size="sm" />
         </div>

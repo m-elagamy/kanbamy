@@ -13,21 +13,12 @@ const BoardSearchDialog = dynamic(
   { ssr: false },
 );
 
-const TaskModal = dynamic(
-  () => import("@/features/task/components/task-modal"),
-  { ssr: false },
-);
-
-const TaskDetailSheet = dynamic(
-  () => import("@/features/task/components/task-details-sheet"),
-  { ssr: false },
-);
-
 export function BoardSearch({
   scope = "board",
   boardId: providedBoardId,
   compact = false,
   mobileCompact = false,
+  shortcutOnly = false,
   workspaceTabs = "all",
   enableShortcut = false,
   initialBoards,
@@ -38,6 +29,7 @@ export function BoardSearch({
   boardId?: string | null;
   compact?: boolean;
   mobileCompact?: boolean;
+  shortcutOnly?: boolean;
   workspaceTabs?: "all" | "boards";
   enableShortcut?: boolean;
   initialBoards?: BoardWithStats[];
@@ -47,17 +39,8 @@ export function BoardSearch({
   const {
     open,
     setOpen,
-    boardId,
     triggerRef,
     dialogProps,
-    selectedTask,
-    setSelectedTask,
-    isDetailOpen,
-    setIsDetailOpen,
-    hasDetailMounted,
-    setHasDetailMounted,
-    isEditOpen,
-    setIsEditOpen,
   } = useBoardSearch({
     scope,
     providedBoardId,
@@ -68,7 +51,7 @@ export function BoardSearch({
     basePath,
   });
 
-  const trigger = compact ? (
+  const trigger = shortcutOnly ? null : compact ? (
     <SidebarMenuButton
       ref={triggerRef}
       className="text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-foreground !size-6 justify-center !gap-0 !p-0 group-data-[collapsible=icon]:!size-8 group-data-[collapsible=icon]:!p-2"
@@ -103,47 +86,6 @@ export function BoardSearch({
       {trigger}
 
       {open && <BoardSearchDialog {...dialogProps} />}
-
-      {scope === "board" && selectedTask && (
-        <>
-          {hasDetailMounted && (
-            <TaskDetailSheet
-              task={selectedTask}
-              columnId={selectedTask.columnId}
-              open={isDetailOpen}
-              onOpenChange={(isOpen) => {
-                setIsDetailOpen(isOpen);
-                if (!isOpen) {
-                  setTimeout(() => {
-                    setHasDetailMounted(false);
-                    if (!isEditOpen) setSelectedTask(null);
-                  }, 350);
-                }
-              }}
-              onEdit={() => {
-                setIsDetailOpen(false);
-                setIsEditOpen(true);
-                setTimeout(() => {
-                  setHasDetailMounted(false);
-                }, 350);
-              }}
-            />
-          )}
-          {isEditOpen && (
-            <TaskModal
-              mode="edit"
-              task={selectedTask}
-              columnId={selectedTask.columnId}
-              boardId={boardId ?? undefined}
-              open={isEditOpen}
-              onOpenChange={(isOpen) => {
-                setIsEditOpen(isOpen);
-                if (!isOpen) setSelectedTask(null);
-              }}
-            />
-          )}
-        </>
-      )}
     </>
   );
 }
