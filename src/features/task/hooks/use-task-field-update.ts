@@ -84,9 +84,8 @@ export function useTaskFieldUpdate({
     try {
       const result = await updateTaskAction(formData);
       if (!result.success) {
-        handleOnError(result.message, errorMessage);
         if (showToast) {
-          toast.error(result.message || errorMessage);
+          handleOnError(result.message, errorMessage);
         }
         return { success: false, message: result.message };
       }
@@ -99,9 +98,8 @@ export function useTaskFieldUpdate({
 
       return { success: true };
     } catch (error) {
-      handleOnError(error, errorMessage);
       if (showToast) {
-        toast.error(errorMessage);
+        handleOnError(error, errorMessage);
       }
       return { success: false, message: errorMessage };
     } finally {
