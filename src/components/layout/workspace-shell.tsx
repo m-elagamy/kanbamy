@@ -33,7 +33,9 @@ export default function WorkspaceShell({
           <Suspense fallback={breadcrumbFallback ?? <div className="min-w-0 flex-1" />}>
             {breadcrumb}
           </Suspense>
-          <div className="hidden shrink-0 sm:block">{headerIndicator}</div>
+          {headerIndicator ? (
+            <div className="shrink-0">{headerIndicator}</div>
+          ) : null}
           <div className="ml-auto flex shrink-0 items-center gap-1">
             <Suspense fallback={null}>
               <CopyBoardLink />
