@@ -7,7 +7,7 @@ const nextConfig: NextConfig = {
   experimental: {
     authInterrupts: true,
     staleTimes: {
-      dynamic: 300,
+      dynamic: 60,
     },
     useOffline: true,
   },
