@@ -552,6 +552,23 @@
   contain-intrinsic-size: auto 96px;
 }
 
+/* Pre-hydration auth hint toggles driven by AuthHintScript via Clerk's __client_uat cookie */
+[data-auth-slot="guest"] {
+  display: contents;
+}
+
+[data-auth-slot="signed-in"] {
+  display: none;
+}
+
+html[data-auth-hint="signed-in"] [data-auth-slot="guest"] {
+  display: none;
+}
+
+html[data-auth-hint="signed-in"] [data-auth-slot="signed-in"] {
+  display: contents;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

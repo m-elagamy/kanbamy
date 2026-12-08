@@ -6,6 +6,7 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import SidebarStateScript from "@/components/layout/sidebar-state-script";
+import AuthHintScript from "@/components/layout/auth-hint-script";
 
 // Google Font
 const geist = Geist({
@@ -32,6 +33,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <AuthHintScript />
+      </head>
       <body
         suppressHydrationWarning
         className={`${geist.variable} flex min-h-dvh flex-col font-sans antialiased`}
