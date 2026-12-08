@@ -552,6 +552,20 @@
   contain-intrinsic-size: auto 96px;
 }
 
+@keyframes cta-grid-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.cta-grid-pulse {
+  animation: cta-grid-pulse 8s ease-in-out infinite;
+}
+
 /* Pre-hydration auth hint toggles driven by AuthHintScript via Clerk's __client_uat cookie */
 [data-auth-slot="guest"] {
   display: contents;
