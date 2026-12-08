@@ -1,5 +1,7 @@
 # Kanbamy
 
+![Kanbamy](src/app/opengraph-image.png)
+
 Personal Kanban for turning open work into a clear, manageable flow.
 
 [Open Kanbamy](https://kanbamy.com/)
