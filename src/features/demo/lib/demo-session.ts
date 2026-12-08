@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { cookies } from "next/headers";
 import db from "@/lib/db";
@@ -49,35 +50,35 @@ export async function createDemoSession(): Promise<DemoSession> {
   return { ownerId, expiresAt };
 }
 
-export async function resolveDemoSession(): Promise<DemoSession | null> {
-  try {
-    const [token] = await Promise.all([
-      (await cookies()).get(DEMO_COOKIE_NAME)?.value,
-      connection(),
-    ]);
+export const resolveDemoSession = cache(
+  async (): Promise<DemoSession | null> => {
+    try {
+      const [cookieStore] = await Promise.all([cookies(), connection()]);
+      const token = cookieStore.get(DEMO_COOKIE_NAME)?.value;
 
-    if (!token || token.length < 43 || token.length > 128) return null;
+      if (!token || token.length < 43 || token.length > 128) return null;
 
-    const session = await db.user.findFirst({
-      where: {
-        isDemo: true,
-        demoTokenHash: hashDemoToken(token),
-        demoExpiresAt: { gt: new Date() },
-      },
-      select: {
-        id: true,
-        demoExpiresAt: true,
-      },
-    });
+      const session = await db.user.findFirst({
+        where: {
+          isDemo: true,
+          demoTokenHash: hashDemoToken(token),
+          demoExpiresAt: { gt: new Date() },
+        },
+        select: {
+          id: true,
+          demoExpiresAt: true,
+        },
+      });
 
-    if (!session?.demoExpiresAt) return null;
+      if (!session?.demoExpiresAt) return null;
 
-    return {
-      ownerId: session.id,
-      expiresAt: session.demoExpiresAt,
-    };
-  } catch {
-    return null;
-  }
-}
+      return {
+        ownerId: session.id,
+        expiresAt: session.demoExpiresAt,
+      };
+    } catch {
+      return null;
+    }
+  },
+);
 

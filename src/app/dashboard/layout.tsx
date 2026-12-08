@@ -1,6 +1,6 @@
 import { Suspense } from "react";
-import { redirect, unauthorized } from "next/navigation";
-import { getUser, requireAuth } from "@/lib/auth";
+import { redirect } from "next/navigation";
+import { getAuthenticatedUserId } from "@/lib/auth";
 import { getOnboardingStateForUser } from "@/features/auth/dal/user";
 import DashboardSidebar from "@/components/layout/sidebar";
 import DashboardBreadcrumb, {
@@ -32,13 +32,9 @@ export default function DashboardLayout({
 }
 
 async function OnboardingGate() {
-  const user = await getUser();
-  if (!user) {
-    await requireAuth();
-    unauthorized();
-  }
+  const userId = await getAuthenticatedUserId();
 
-  const onboardingState = await getOnboardingStateForUser(user.id);
+  const onboardingState = await getOnboardingStateForUser(userId);
 
   if (
     onboardingState.boardsCount === 0 &&
