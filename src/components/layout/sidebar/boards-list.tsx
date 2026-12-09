@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Inbox } from "lucide-react";
@@ -16,6 +17,11 @@ const SIDEBAR_VISIBLE_BOARDS = 6;
 
 export function BoardsList({ boards, totalCount }: BoardsListProps) {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const count = Math.min(boards.length, SIDEBAR_VISIBLE_BOARDS);
+    document.cookie = `sidebar_boards_count=${count}; path=/; max-age=2592000; SameSite=Lax`;
+  }, [boards.length]);
 
   const isActiveBoard = (boardId: string) => {
     return decodeURIComponent(pathname) === `/dashboard/${boardId}`;

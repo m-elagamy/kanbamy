@@ -26,6 +26,7 @@ import PrioritySelector from "./priority-selector";
 import { getTaskAgeDays } from "@/features/task/utils/task-helpers";
 import TagBadge from "@/components/shared/tag-badge";
 import TasksFilterNav from "./tasks-filter-nav";
+import TasksSkeletonHintSync from "./tasks-skeleton-hint-sync";
 
 type SearchParams = Promise<{
   filter?: string;
@@ -95,6 +96,7 @@ export default async function TasksContent({
 
   return (
     <>
+      <TasksSkeletonHintSync count={items.length} />
       <TasksFilterNav
         filters={TASK_FILTERS}
         counts={counts}

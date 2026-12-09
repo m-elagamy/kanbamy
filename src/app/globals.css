@@ -566,7 +566,11 @@
   animation: cta-grid-pulse 8s ease-in-out infinite;
 }
 
-/* Pre-hydration auth hint toggles driven by AuthHintScript via Clerk's __client_uat cookie */
+/* ==========================================================================
+   Pre-hydration Blocking Inline Script Hints (AuthHintScript & WorkspaceRouteScript)
+   ========================================================================== */
+
+/* Auth hint toggles driven by AuthHintScript via Clerk's __client_uat cookie */
 [data-auth-slot="guest"] {
   display: contents;
 }
@@ -581,6 +585,51 @@ html[data-auth-hint="signed-in"] [data-auth-slot="guest"] {
 
 html[data-auth-hint="signed-in"] [data-auth-slot="signed-in"] {
   display: contents;
+}
+
+/* Pre-hydration workspace route toggles driven by WorkspaceRouteScript */
+[data-workspace-slot] {
+  display: none;
+}
+
+html[data-workspace-route="board"] [data-workspace-slot="board"],
+html[data-workspace-route="tasks"] [data-workspace-slot="tasks"],
+html[data-workspace-route="boards"] [data-workspace-slot="boards"] {
+  display: contents;
+}
+
+/* Hide extra sidebar board skeletons based on WorkspaceRouteScript's sidebar_boards_count hint */
+html[data-sidebar-boards-count="0"] [data-board-skeleton-index],
+html[data-sidebar-boards-count="1"] [data-board-skeleton-index]:nth-child(n + 2),
+html[data-sidebar-boards-count="2"] [data-board-skeleton-index]:nth-child(n + 3),
+html[data-sidebar-boards-count="3"] [data-board-skeleton-index]:nth-child(n + 4),
+html[data-sidebar-boards-count="4"] [data-board-skeleton-index]:nth-child(n + 5),
+html[data-sidebar-boards-count="5"] [data-board-skeleton-index]:nth-child(n + 6) {
+  display: none;
+}
+
+/* Match tasks list skeleton rows to cached count from WorkspaceRouteScript */
+html:not([data-tasks-skeleton-count]) [data-task-skeleton-index]:nth-child(n + 8),
+html[data-tasks-skeleton-count="1"] [data-task-skeleton-index]:nth-child(n + 2),
+html[data-tasks-skeleton-count="2"] [data-task-skeleton-index]:nth-child(n + 3),
+html[data-tasks-skeleton-count="3"] [data-task-skeleton-index]:nth-child(n + 4),
+html[data-tasks-skeleton-count="4"] [data-task-skeleton-index]:nth-child(n + 5),
+html[data-tasks-skeleton-count="5"] [data-task-skeleton-index]:nth-child(n + 6),
+html[data-tasks-skeleton-count="6"] [data-task-skeleton-index]:nth-child(n + 7),
+html[data-tasks-skeleton-count="7"] [data-task-skeleton-index]:nth-child(n + 8),
+html[data-tasks-skeleton-count="8"] [data-task-skeleton-index]:nth-child(n + 9),
+html[data-tasks-skeleton-count="9"] [data-task-skeleton-index]:nth-child(n + 10),
+html[data-tasks-skeleton-count="10"] [data-task-skeleton-index]:nth-child(n + 11),
+html[data-tasks-skeleton-count="11"] [data-task-skeleton-index]:nth-child(n + 12),
+html[data-tasks-skeleton-count="12"] [data-task-skeleton-index]:nth-child(n + 13),
+html[data-tasks-skeleton-count="13"] [data-task-skeleton-index]:nth-child(n + 14),
+html[data-tasks-skeleton-count="14"] [data-task-skeleton-index]:nth-child(n + 15),
+html[data-tasks-skeleton-count="15"] [data-task-skeleton-index]:nth-child(n + 16),
+html[data-tasks-skeleton-count="16"] [data-task-skeleton-index]:nth-child(n + 17),
+html[data-tasks-skeleton-count="17"] [data-task-skeleton-index]:nth-child(n + 18),
+html[data-tasks-skeleton-count="18"] [data-task-skeleton-index]:nth-child(n + 19),
+html[data-tasks-skeleton-count="19"] [data-task-skeleton-index]:nth-child(n + 20) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

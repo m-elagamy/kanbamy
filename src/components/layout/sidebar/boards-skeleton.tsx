@@ -12,7 +12,11 @@ export default function BoardsSkeleton({
   return (
     <SidebarMenu>
       {Array.from({ length: skeletonsLength }).map((_, index) => (
-        <SidebarMenuItem key={index} className="flex">
+        <SidebarMenuItem
+          key={index}
+          data-board-skeleton-index={index}
+          className="flex"
+        >
           <SidebarMenuSkeleton
             className="h-8 flex-1 pr-8 group-data-[collapsible=icon]:pr-2"
             showIcon

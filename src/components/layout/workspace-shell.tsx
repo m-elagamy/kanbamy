@@ -1,8 +1,11 @@
 import { Suspense, type ReactNode } from "react";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import KeyboardShortcuts from "@/components/layout/keyboard-shortcuts";
-import CopyBoardLink from "@/components/layout/copy-board-link";
+import CopyBoardLink, {
+  CopyBoardLinkFallback,
+} from "@/components/layout/copy-board-link";
 import SidebarStateScript from "@/components/layout/sidebar-state-script";
+import WorkspaceRouteScript from "@/components/layout/workspace-route-script";
 
 type WorkspaceShellProps = {
   children: ReactNode;
@@ -25,6 +28,7 @@ export default function WorkspaceShell({
 }: WorkspaceShellProps) {
   return (
     <>
+      <WorkspaceRouteScript />
       <SidebarProvider defaultOpen={defaultOpen} className="bg-muted overflow-clip">
         {sidebar}
         <SidebarInset className="border-border/60 min-h-0 min-w-0 border">
@@ -37,7 +41,7 @@ export default function WorkspaceShell({
               <div className="shrink-0">{headerIndicator}</div>
             ) : null}
             <div className="ml-auto flex shrink-0 items-center gap-1">
-              <Suspense fallback={null}>
+              <Suspense fallback={<CopyBoardLinkFallback />}>
                 <CopyBoardLink />
               </Suspense>
               <KeyboardShortcuts />

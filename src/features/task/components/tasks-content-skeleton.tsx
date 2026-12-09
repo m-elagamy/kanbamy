@@ -1,4 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
+import { TASKS_PAGE_SIZE } from "@/lib/constants";
 
 export default function TasksContentSkeleton() {
   return (
@@ -18,9 +19,10 @@ export default function TasksContentSkeleton() {
         </div>
       </div>
       <div className="border-border/80 bg-card/70 divide-border/70 shrink-0 divide-y overflow-hidden rounded-xl border shadow-xs">
-        {Array.from({ length: 7 }).map((_, index) => (
+        {Array.from({ length: TASKS_PAGE_SIZE }).map((_, index) => (
           <div
             key={index}
+            data-task-skeleton-index={index}
             className="flex items-center justify-between gap-4 px-4 py-2.5 sm:px-4.5"
           >
             <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">

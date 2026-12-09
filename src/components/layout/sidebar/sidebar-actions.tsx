@@ -1,6 +1,6 @@
 "use client";
 
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import BoardModal from "@/features/board/components/board-modal";
 import { BoardSearch } from "@/features/search/components/board-search";
 import {
@@ -10,6 +10,34 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+
+export function SidebarActionsFallback() {
+  return (
+    <SidebarGroup
+      aria-hidden="true"
+      className="hidden md:block md:group-data-[state=expanded]:hidden"
+    >
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            tabIndex={-1}
+            className="pointer-events-none justify-center text-sidebar-foreground/70"
+          >
+            <Search />
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+        <SidebarMenuItem>
+          <SidebarMenuButton
+            tabIndex={-1}
+            className="pointer-events-none justify-center text-sidebar-foreground/70"
+          >
+            <Plus />
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarGroup>
+  );
+}
 
 const SidebarActions = () => {
   const { isMobile } = useSidebar();

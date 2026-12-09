@@ -17,6 +17,22 @@ export function DashboardBreadcrumbFallback() {
         <Home size={14} />
         <span>Dashboard</span>
       </Link>
+      <span data-workspace-slot="board">
+        <ChevronRight size={14} />
+        <Skeleton className="h-4 w-24" />
+      </span>
+      <span data-workspace-slot="tasks">
+        <ChevronRight size={14} />
+        <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
+          Tasks
+        </span>
+      </span>
+      <span data-workspace-slot="boards">
+        <ChevronRight size={14} />
+        <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
+          Boards
+        </span>
+      </span>
     </div>
   );
 }

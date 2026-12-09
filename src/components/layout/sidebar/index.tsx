@@ -17,7 +17,9 @@ import BoardsSkeleton from "./boards-skeleton";
 import WorkspaceNavigation, {
   WorkspaceNavigationFallback,
 } from "./workspace-navigation";
-import SidebarActions from "./sidebar-actions";
+import SidebarActions, {
+  SidebarActionsFallback,
+} from "./sidebar-actions";
 import SidebarLabel from "./sidebar-label";
 
 async function SidebarUserProfile() {
@@ -74,7 +76,7 @@ export default function DashboardSidebar() {
             <BoardsSection />
           </Suspense>
         </SidebarGroup>
-        <Suspense fallback={null}>
+        <Suspense fallback={<SidebarActionsFallback />}>
           <SidebarActions />
         </Suspense>
       </SidebarContent>
