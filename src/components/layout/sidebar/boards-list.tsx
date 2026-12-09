@@ -21,6 +21,7 @@ export function BoardsList({ boards, totalCount }: BoardsListProps) {
   useEffect(() => {
     const count = Math.min(boards.length, SIDEBAR_VISIBLE_BOARDS);
     document.cookie = `sidebar_boards_count=${count}; path=/; max-age=2592000; SameSite=Lax`;
+    document.documentElement.dataset.sidebarBoardsCount = String(count);
   }, [boards.length]);
 
   const isActiveBoard = (boardId: string) => {

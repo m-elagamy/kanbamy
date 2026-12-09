@@ -18,6 +18,7 @@ import { getTaskAgeDays } from "@/features/task/utils/task-helpers";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import { NeedsAttentionItemsSkeleton } from "@/components/dashboard/overview-content-skeleton";
 import { buildBoardUrl } from "@/lib/workspace/url";
+import AttentionSkeletonHintSync from "./attention-skeleton-hint-sync";
 
 async function NeedsAttentionCountBadge({
   tasksPromise,
@@ -241,20 +242,28 @@ async function NeedsAttentionItems({
   }
 
   if (tasks.items.length === 0) {
-    return <NeedsAttentionEmptyState />;
+    return (
+      <>
+        <AttentionSkeletonHintSync count={0} basePath={basePath} />
+        <NeedsAttentionEmptyState />
+      </>
+    );
   }
 
   return (
-    <div className="border-border/80 bg-card divide-border/60 overflow-hidden rounded-xl border divide-y shadow-xs">
-      {tasks.items.map((task) => (
-        <NeedsAttentionTaskCard
-          key={task.id}
-          task={task}
-          basePath={basePath}
-          canNavigateTasks={canNavigateTasks}
-        />
-      ))}
-    </div>
+    <>
+      <AttentionSkeletonHintSync count={tasks.items.length} basePath={basePath} />
+      <div className="border-border/80 bg-card divide-border/60 overflow-hidden rounded-xl border divide-y shadow-xs">
+        {tasks.items.map((task) => (
+          <NeedsAttentionTaskCard
+            key={task.id}
+            task={task}
+            basePath={basePath}
+            canNavigateTasks={canNavigateTasks}
+          />
+        ))}
+      </div>
+    </>
   );
 }
 

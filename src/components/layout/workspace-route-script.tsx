@@ -1,7 +1,5 @@
 const WORKSPACE_ROUTE_SCRIPT = `
 try {
-  var perf = typeof performance !== "undefined" && performance.mark ? performance : null;
-  if (perf) perf.mark("kanbamy:workspace-route:start");
   var p = window.location.pathname;
   var route = "";
   if (p === "/dashboard/tasks") {
@@ -20,6 +18,20 @@ try {
       document.documentElement.dataset.sidebarBoardsCount = countMatch[1];
     }
   }
+  if (p === "/dashboard" || p === "/demo/overview") {
+    try {
+      var aBase = p === "/demo/overview" ? "/demo" : "/dashboard";
+      var aCount = localStorage.getItem("kanbamy_attention_count:" + aBase);
+      if (
+        aCount === "0" ||
+        aCount === "1" ||
+        aCount === "2" ||
+        aCount === "3"
+      ) {
+        document.documentElement.dataset.attentionSkeletonCount = aCount;
+      }
+    } catch {}
+  }
   if (p === "/dashboard/tasks" || p === "/demo/tasks") {
     try {
       var tCount = localStorage.getItem("kanbamy_tasks_count:" + p + window.location.search);
@@ -30,10 +42,6 @@ try {
         }
       }
     } catch {}
-  }
-  if (perf) {
-    perf.mark("kanbamy:workspace-route:end");
-    perf.measure("kanbamy:workspace-route", "kanbamy:workspace-route:start", "kanbamy:workspace-route:end");
   }
 } catch {}
 `;

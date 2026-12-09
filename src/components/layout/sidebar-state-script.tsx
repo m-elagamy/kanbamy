@@ -2,8 +2,6 @@ const SIDEBAR_STATE_SCRIPT = `
 try {
   var path = window.location.pathname;
   if (path.indexOf("/dashboard") === 0 || path.indexOf("/demo") === 0) {
-    var perf = typeof performance !== "undefined" && performance.mark ? performance : null;
-    if (perf) perf.mark("kanbamy:sidebar-state:start");
     var match = document.cookie.match(/(?:^|;\\s*)sidebar_state=([^;]*)/);
     var isOpen = Boolean(match && match[1] === "true");
     document.documentElement.dataset.sidebarOpen = isOpen ? "true" : "false";
@@ -26,10 +24,6 @@ try {
       if (activeLink) {
         activeLink.setAttribute("data-active", "true");
       }
-    }
-    if (perf) {
-      perf.mark("kanbamy:sidebar-state:end");
-      perf.measure("kanbamy:sidebar-state", "kanbamy:sidebar-state:start", "kanbamy:sidebar-state:end");
     }
   }
 } catch {}

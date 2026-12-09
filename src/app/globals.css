@@ -598,13 +598,19 @@ html[data-workspace-route="boards"] [data-workspace-slot="boards"] {
   display: contents;
 }
 
-/* Hide extra sidebar board skeletons based on WorkspaceRouteScript's sidebar_boards_count hint */
+/* Hide extra sidebar & overview board skeletons based on WorkspaceRouteScript's sidebar_boards_count hint */
 html[data-sidebar-boards-count="0"] [data-board-skeleton-index],
 html[data-sidebar-boards-count="1"] [data-board-skeleton-index]:nth-child(n + 2),
 html[data-sidebar-boards-count="2"] [data-board-skeleton-index]:nth-child(n + 3),
 html[data-sidebar-boards-count="3"] [data-board-skeleton-index]:nth-child(n + 4),
 html[data-sidebar-boards-count="4"] [data-board-skeleton-index]:nth-child(n + 5),
-html[data-sidebar-boards-count="5"] [data-board-skeleton-index]:nth-child(n + 6) {
+html[data-sidebar-boards-count="5"] [data-board-skeleton-index]:nth-child(n + 6),
+html[data-sidebar-boards-count="0"] [data-overview-board-skeleton-index],
+html[data-sidebar-boards-count="1"] [data-overview-board-skeleton-index]:nth-child(n + 2),
+html[data-sidebar-boards-count="2"] [data-overview-board-skeleton-index]:nth-child(n + 3),
+html[data-sidebar-boards-count="3"] [data-overview-board-skeleton-index]:nth-child(n + 4),
+html[data-sidebar-boards-count="4"] [data-overview-board-skeleton-index]:nth-child(n + 5),
+html[data-sidebar-boards-count="5"] [data-overview-board-skeleton-index]:nth-child(n + 6) {
   display: none;
 }
 
@@ -629,6 +635,24 @@ html[data-tasks-skeleton-count="16"] [data-task-skeleton-index]:nth-child(n + 17
 html[data-tasks-skeleton-count="17"] [data-task-skeleton-index]:nth-child(n + 18),
 html[data-tasks-skeleton-count="18"] [data-task-skeleton-index]:nth-child(n + 19),
 html[data-tasks-skeleton-count="19"] [data-task-skeleton-index]:nth-child(n + 20) {
+  display: none;
+}
+
+/* Match Needs attention skeleton rows to cached count from WorkspaceRouteScript */
+[data-attention-mode="empty"] {
+  display: none;
+}
+
+html[data-attention-skeleton-count="0"] [data-attention-mode="list"] {
+  display: none;
+}
+
+html[data-attention-skeleton-count="0"] [data-attention-mode="empty"] {
+  display: flex;
+}
+
+html[data-attention-skeleton-count="1"] [data-attention-skeleton-index]:nth-child(n + 2),
+html[data-attention-skeleton-count="2"] [data-attention-skeleton-index]:nth-child(n + 3) {
   display: none;
 }
 
