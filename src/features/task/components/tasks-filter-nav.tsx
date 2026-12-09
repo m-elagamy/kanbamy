@@ -86,7 +86,7 @@ export default function TasksFilterNav({
               >
                 <span>{label}</span>
                 <span
-                  className={`inline-flex h-4 min-w-4 items-center justify-center rounded-full px-1.5 text-[10px] font-medium tabular-nums transition-colors ${
+                  className={`inline-flex h-4 min-w-6 items-center justify-center rounded-full px-1.5 text-[10px] font-medium tabular-nums transition-colors ${
                     isActive
                       ? "bg-primary/15 text-primary"
                       : "bg-muted/70 text-muted-foreground"

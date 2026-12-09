@@ -8,6 +8,7 @@ interface TasksPageShellProps {
   basePath?: string;
   backHref?: string;
   backLabel?: string;
+  showSearchShortcut?: boolean;
 }
 
 export default function TasksPageShell({
@@ -15,6 +16,7 @@ export default function TasksPageShell({
   basePath = "/dashboard",
   backHref = "/dashboard",
   backLabel = "Back to dashboard",
+  showSearchShortcut = true,
 }: TasksPageShellProps) {
   return (
     <main className="mx-auto flex h-full w-full max-w-5xl flex-col overflow-clip px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8">
@@ -40,12 +42,14 @@ export default function TasksPageShell({
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col">{children}</div>
-      <BoardSearch
-        scope="workspace"
-        basePath={basePath}
-        enableShortcut
-        shortcutOnly
-      />
+      {showSearchShortcut && (
+        <BoardSearch
+          scope="workspace"
+          basePath={basePath}
+          enableShortcut
+          shortcutOnly
+        />
+      )}
     </main>
   );
 }
