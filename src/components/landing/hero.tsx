@@ -10,6 +10,7 @@ export default function Hero() {
       <div className="mb-4 flex items-center justify-center">
         <Badge
           variant="outline"
+          animate={false}
           className="border-primary/20 bg-primary/5"
           icon={
             <span className="relative flex h-2 w-2">
