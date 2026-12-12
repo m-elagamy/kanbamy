@@ -33,11 +33,11 @@ const faqs = [
     answer:
       "Optional AI helpers let you polish task descriptions, sharpen board summaries, and get smart tag suggestions in one click — without getting in your way.",
   },
-  {
-    question: "Can I use Kanbamy on mobile?",
-    answer:
-      "Yes. Kanbamy adapts to phones, tablets, and desktops, with accessible keyboard controls and direct task-moving actions alongside drag-and-drop.",
-  },
+  // {
+  //   question: "Can I use Kanbamy on mobile?",
+  //   answer:
+  //     "Yes. Kanbamy adapts to phones, tablets, and desktops, with accessible keyboard controls and direct task-moving actions alongside drag-and-drop.",
+  // },
 ] as const;
 
 export default function FAQ() {
@@ -75,7 +75,7 @@ export default function FAQ() {
             <AccordionItem
               key={faq.question}
               value={`item-${index}`}
-              className="border-border/50 bg-card/30 hover:bg-card/50 rounded-lg border px-4 transition-all duration-200"
+              className="border-border/50 bg-card/30 hover:bg-card/50 rounded-lg border px-4 transition-all duration-200 last:border-b"
             >
               <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
                 {faq.question}

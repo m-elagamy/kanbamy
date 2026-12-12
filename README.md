@@ -2,23 +2,24 @@
 
 ![Kanbamy](src/app/opengraph-image.png)
 
-Personal Kanban for turning open work into a clear, manageable flow.
+Open-source personal Kanban for turning plans into a clear, manageable flow — 100% free with no usage limits.
 
-[Open Kanbamy](https://kanbamy.com/)
+[Open Kanbamy](https://kanbamy.com/) · [Try Live Demo](https://kanbamy.com/demo/enter)
 
-Kanbamy is a personal task management application built around boards, columns, and focused execution. It keeps the everyday workflow compact: create a board, move work through its stages, and quickly find the tasks that need attention.
+Kanbamy is a personal task management application built around boards, columns, and focused execution. It keeps the everyday workflow compact: create unlimited boards, move work through its stages, polish descriptions with AI, and quickly spot the tasks that need attention.
 
-A temporary demo workspace lets you explore the product without creating an account.
+A temporary demo workspace lets you explore the product immediately without creating an account.
 
 ## Key features
 
-- Boards with customizable columns and reusable workflow templates
-- Tasks with descriptions and priority levels
+- Unlimited boards with customizable columns and reusable workflow templates
+- Tasks with Markdown descriptions, tags, and priority levels
+- AI-assisted writing improvement and smart tag suggestions
 - Drag-and-drop task and column reordering, including keyboard interaction
-- Board and workspace task search with pagination
+- Board and workspace task search with command palette and pagination
 - Needs attention, stale, and high-priority task views
 - Clerk authentication and private, user-scoped workspaces
-- Temporary demo workspace for exploring the application
+- Temporary demo workspace for exploring the application without signing up
 
 ## Tech stack
 
@@ -45,7 +46,15 @@ cd kanbamy
 pnpm install
 ```
 
-Copy `.env.example` to `.env.local` and provide a PostgreSQL connection string plus the required Clerk keys. Then run the database migrations and start the development server:
+Copy `.env.example` to `.env.local` and configure:
+
+- `DATABASE_URL` (PostgreSQL connection string)
+- Clerk keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and `CLERK_WEBHOOK_SIGNING_SECRET`)
+- `GEMINI_API_KEY` (for AI writing and tag suggestions)
+- Upstash Redis keys (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, etc. for rate limiting)
+- `GITHUB_TOKEN` (optional, for higher GitHub API rate limits on repo stats)
+
+Then run the database migrations and start the development server:
 
 ```bash
 pnpm db:migrate
@@ -59,6 +68,10 @@ pnpm lint
 pnpm type-check
 pnpm build
 ```
+
+## Contributing
+
+Contributions, bug reports, and feature suggestions are welcome. Feel free to open an issue or submit a pull request.
 
 ## License
 
