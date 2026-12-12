@@ -3,10 +3,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { z } from "zod";
 import { githubRepoTag } from "@/lib/cache/tags";
-
-export const GITHUB_REPO_OWNER = "m-elagamy";
-export const GITHUB_REPO_NAME = "kanbamy";
-export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO_OWNER}/${GITHUB_REPO_NAME}`;
+import { GITHUB_REPO_NAME, GITHUB_REPO_OWNER } from "../constants";
 
 const GITHUB_API_BASE_URL = "https://api.github.com";
 

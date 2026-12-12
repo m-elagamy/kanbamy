@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Zap } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
+import { GITHUB_REPO_URL } from "@/features/github/constants";
 import CtaButton from "./cta-button";
 
 export default function Cta({ children }: { children: ReactNode }) {
@@ -40,13 +41,26 @@ export default function Cta({ children }: { children: ReactNode }) {
           </span>
         </h2>
 
-        <p className="text-muted-foreground mx-auto mb-10 max-w-2xl text-base leading-relaxed md:text-lg">
-          Create your first board and start moving work forward in minutes.
+        <p className="text-muted-foreground mx-auto mb-8 max-w-3xl text-base leading-relaxed md:text-lg">
+          Set up your first board in seconds and keep personal work moving
+          without the clutter.
         </p>
 
         <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
           {children}
         </div>
+
+        <p className="text-muted-foreground mt-8 text-xs sm:mt-10">
+          100% free · No usage limits ·{" "}
+          <a
+            href={GITHUB_REPO_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="text-foreground/85 hover:text-foreground underline decoration-neutral-400/70 underline-offset-4 transition-colors hover:decoration-neutral-700 dark:decoration-neutral-600 dark:hover:decoration-neutral-300"
+          >
+            Open source on GitHub
+          </a>
+        </p>
       </div>
     </section>
   );
