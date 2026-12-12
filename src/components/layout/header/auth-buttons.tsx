@@ -26,44 +26,64 @@ export default function AuthButtons({
 }: AuthButtonsProps) {
   if (!showSignIn && !showSignUp) return null;
 
+  const isCompact = variant === "compact";
+
   if (user) {
     return (
       <div className={cn("flex items-center gap-2", className)}>
-        <UserAvatar {...user} />
+        <UserAvatar {...user} size={variant} />
       </div>
     );
   }
 
   return (
-    <div className={cn("flex items-center gap-2 max-[359px]:gap-1", className)}>
+    <div
+      className={cn(
+        "flex items-center max-[359px]:gap-1",
+        isCompact ? "gap-1.5" : "gap-2",
+        className,
+      )}
+    >
       {showSignIn && (
         <Button
           variant="ghost"
-          size={variant === "compact" ? "sm" : "default"}
-          className="group max-[359px]:!px-2.5"
+          size={isCompact ? "sm" : "default"}
+          className={cn(
+            "group max-[359px]:!px-2",
+            isCompact && "h-8 rounded-[8px] px-3 text-[13px]",
+          )}
           asChild
         >
           <Link
             href={AUTH_ROUTES.SIGN_IN}
-            className="flex items-center gap-2 max-[359px]:gap-1"
+            className="flex items-center gap-1.5 max-[359px]:gap-1"
           >
-            <LogIn className="transition-transform duration-300 group-hover:translate-x-1" />
+            {!isCompact && (
+              <LogIn className="transition-transform duration-300 group-hover:translate-x-1" />
+            )}
             <span className="relative z-10">Sign In</span>
           </Link>
         </Button>
       )}
       {showSignUp && (
         <Button
-          size={variant === "compact" ? "sm" : "default"}
-          className="group max-[359px]:!px-2.5"
+          size={isCompact ? "sm" : "default"}
+          className={cn(
+            "group max-[359px]:!px-2.5",
+            isCompact && "h-8 rounded-[8px] px-3.5 text-[13px]",
+          )}
           asChild
         >
           <Link
             href={AUTH_ROUTES.SIGN_UP}
-            className="flex items-center gap-2 max-[359px]:gap-1"
+            className="flex items-center gap-1.5 max-[359px]:gap-1"
           >
-            <UserPlus className="transition-transform duration-300 group-hover:translate-x-1" />
-            <span className="relative z-10">Sign Up</span>
+            {!isCompact && (
+              <UserPlus className="transition-transform duration-300 group-hover:translate-x-1" />
+            )}
+            <span className="relative z-10">
+              {isCompact ? "Get Started" : "Sign Up"}
+            </span>
           </Link>
         </Button>
       )}

@@ -4,25 +4,31 @@ import { useUser } from "@clerk/nextjs";
 import { Skeleton } from "@/components/ui/skeleton";
 import AuthButtons from "./auth-buttons";
 
-function SignedInAvatarSkeleton() {
+function SignedInAvatarSkeleton({ compact }: { compact?: boolean }) {
   return (
     <div aria-hidden="true" className="flex items-center gap-2">
-      <Skeleton className="size-10 rounded-full" />
+      <Skeleton className={compact ? "size-8 rounded-full" : "size-10 rounded-full"} />
     </div>
   );
 }
 
-export default function ClientAuthButtons() {
+export default function ClientAuthButtons({
+  variant = "default",
+  showSignIn = true,
+}: {
+  variant?: "default" | "compact";
+  showSignIn?: boolean;
+}) {
   const { isLoaded, user } = useUser();
 
   if (!isLoaded) {
     return (
       <>
         <div data-auth-slot="guest">
-          <AuthButtons user={null} />
+          <AuthButtons variant={variant} showSignIn={showSignIn} user={null} />
         </div>
         <div data-auth-slot="signed-in">
-          <SignedInAvatarSkeleton />
+          <SignedInAvatarSkeleton compact={variant === "compact"} />
         </div>
       </>
     );
@@ -30,6 +36,8 @@ export default function ClientAuthButtons() {
 
   return (
     <AuthButtons
+      variant={variant}
+      showSignIn={showSignIn}
       user={
         user
           ? {

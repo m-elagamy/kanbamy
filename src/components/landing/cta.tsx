@@ -35,7 +35,7 @@ export default function Cta({ children }: { children: ReactNode }) {
 
         <h2 className="mb-6 text-3xl font-bold tracking-tight md:text-4xl lg:text-5xl">
           <span className="text-foreground">Ready to turn plans into </span>
-          <span className="to-primary bg-linear-to-r from-amber-500 bg-clip-text text-transparent">
+          <span className="to-primary bg-linear-to-r from-[#d87943] via-amber-500 bg-clip-text text-transparent">
             progress?
           </span>
         </h2>

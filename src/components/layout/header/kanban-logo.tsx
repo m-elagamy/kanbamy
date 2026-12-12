@@ -2,7 +2,7 @@ import Link from "next/link";
 
 type KanbanLogoProps = {
   glow?: "subtle" | "prominent" | "auth" | "none";
-  size?: "default" | "compact";
+  size?: "default" | "compact" | "pill";
   className?: string;
 };
 
@@ -21,6 +21,10 @@ const logoSizeStyles = {
   compact: {
     icon: "size-7 sm:size-8",
     text: "text-base sm:text-lg md:text-xl",
+  },
+  pill: {
+    icon: "size-6",
+    text: "text-base",
   },
 } as const;
 

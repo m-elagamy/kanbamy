@@ -9,20 +9,20 @@ const currentYear = new Date().getFullYear();
 const Footer = () => {
   return (
     <footer className="border-border bg-card/50 border-t" role="contentinfo">
-      <div className="container py-8">
+      <div className="container max-w-6xl py-7">
         {/* Brand Section */}
-        <div className="flex flex-col gap-4">
-          <KanbanLogo size="compact" glow="none" />
-          <p className="text-muted-foreground max-w-md text-sm">
+        <div className="flex flex-col gap-3">
+          <KanbanLogo size="pill" glow="none" />
+          <p className="text-muted-foreground max-w-md text-xs leading-relaxed sm:text-sm">
             Turn plans into progress with a simple workspace for organizing
             tasks and keeping work moving.
           </p>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5">
             {links.map((link, index) => {
               const Icon = link.icon;
               return (
                 <Button
-                  className="text-muted-foreground hover:text-primary hover:bg-primary/10 h-9 w-9 rounded-full transition-all duration-200"
+                  className="text-muted-foreground hover:text-primary hover:bg-primary/10 h-8 w-8 rounded-full transition-all duration-200"
                   variant="ghost"
                   size="icon"
                   asChild
@@ -34,7 +34,7 @@ const Footer = () => {
                     rel="noopener noreferrer"
                     aria-label={link.label}
                   >
-                    <Icon className="h-4 w-4" />
+                    <Icon className="h-3.5 w-3.5" />
                     <span className="sr-only">{link.label}</span>
                   </a>
                 </Button>
@@ -44,8 +44,8 @@ const Footer = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-border/50 mt-6 flex flex-col items-center justify-between gap-3 border-t pt-5 md:flex-row">
-          <p className="text-muted-foreground text-sm">
+        <div className="border-border/50 mt-5 flex flex-col items-center justify-between gap-3 border-t pt-4 md:flex-row">
+          <p className="text-muted-foreground text-xs sm:text-sm">
             © {currentYear} Kanbamy. All rights reserved.
           </p>
           <div className="flex items-center gap-4">

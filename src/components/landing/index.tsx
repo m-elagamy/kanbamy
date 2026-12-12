@@ -6,7 +6,7 @@ import { ClientCtaSectionActions } from "./client-auth-cta";
 
 export default function Landing() {
   return (
-    <div className="container">
+    <div className="container max-w-6xl">
       <Hero />
       <HowItWorks />
       <Features />
