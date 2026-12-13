@@ -72,3 +72,9 @@ pnpm build
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome. Feel free to open an issue or submit a pull request.
+
+## License
+
+Kanbamy is proprietary software. The source code is publicly available for viewing, but no license is granted to use, modify, or redistribute without prior permission.
+
+© 2026 Kanbamy. All rights reserved.

@@ -1,4 +1,4 @@
-import { Layout, Database, UserCircle } from "lucide-react";
+import { Layout, Database, UserCircle, Copyright } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Accordion,
@@ -17,7 +17,12 @@ const TermsOfService = () => (
         </CardTitle>
       </CardHeader>
       <CardContent className="px-4 pb-4">
-        <Accordion type="single" collapsible className="w-full">
+        <Accordion
+          type="single"
+          collapsible
+          defaultValue="usage"
+          className="w-full"
+        >
           <AccordionItem value="usage">
             <AccordionTrigger>
               <span className="flex items-center text-sm font-medium">
@@ -70,6 +75,27 @@ const TermsOfService = () => (
               You retain full ownership of all data you input into the
               application
             </span>
+          </li>
+        </ul>
+      </CardContent>
+    </Card>
+
+    <Card>
+      <CardHeader className="px-4 pt-4 pb-2">
+        <CardTitle className="flex items-center text-lg">
+          <Copyright className="mr-2 h-5 w-5" />
+          Intellectual Property
+        </CardTitle>
+      </CardHeader>
+      <CardContent className="px-4 pb-4">
+        <ul className="list-disc space-y-2 pl-5 text-sm">
+          <li>
+            Kanbamy&apos;s application, source code, design, and branding remain
+            the property of Kanbamy
+          </li>
+          <li>
+            Using the hosted service does not grant you ownership or permission
+            to copy, modify, redistribute, or self-host the application
           </li>
         </ul>
       </CardContent>
