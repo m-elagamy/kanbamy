@@ -89,7 +89,7 @@ export default function DashboardSidebar() {
         </Suspense>
       </SidebarContent>
       <SidebarFooter>
-        <ErrorBoundary fallback={null}>
+        <ErrorBoundary variant="compact" title="Profile unavailable">
           <Suspense fallback={<UserProfileSkeleton />}>
             <SidebarUserProfile />
           </Suspense>

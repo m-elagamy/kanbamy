@@ -9,15 +9,11 @@ import { cn } from "@/lib/utils";
 export interface ErrorBoundaryProps {
   /** Custom fallback UI. Pass `null` to hide the failed widget silently. */
   fallback?: ReactNode;
-  /** Heading for the default fallback UI. */
   title?: string;
-  /** Description for the default fallback UI. */
   description?: string;
-  /** Layout density for the default fallback UI. */
-  variant?: "section" | "sidebar";
-  /** Optional header rendered above the default fallback (e.g. a static section label). */
+  /** `"section"` (full card), `"sidebar"` (narrow card), or `"compact"` (single-row footer). */
+  variant?: "section" | "sidebar" | "compact";
   header?: ReactNode;
-  /** Optional className for the default fallback container. */
   className?: string;
 }
 
@@ -36,21 +32,29 @@ export function SidebarErrorCard({
     <div
       role="alert"
       className={cn(
-        "border-sidebar-border bg-sidebar-accent/30 flex flex-col gap-2 rounded-lg border p-3 text-xs group-data-[collapsible=icon]:hidden",
+        "border-sidebar-border/80 bg-sidebar-accent/25 mt-1 flex flex-col gap-2.5 rounded-lg border p-3 group-data-[collapsible=icon]:hidden",
         className,
       )}
     >
-      <div className="text-sidebar-foreground flex items-center gap-1.5 font-medium">
-        <AlertTriangle className="size-3.5 shrink-0 text-amber-500" aria-hidden="true" />
-        <span>{title}</span>
+      <div className="flex items-start gap-2.5">
+        <span className="bg-destructive/10 text-destructive ring-destructive/20 mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-md ring-1">
+          <AlertTriangle className="size-3.5" aria-hidden="true" />
+        </span>
+        <div className="min-w-0 space-y-0.5">
+          <p className="text-sidebar-foreground text-xs leading-snug font-medium">
+            {title}
+          </p>
+          <p className="text-sidebar-foreground/65 text-[11px] leading-relaxed">
+            {description}
+          </p>
+        </div>
       </div>
-      <p className="text-sidebar-foreground/70">{description}</p>
       <Button
         type="button"
         size="sm"
         variant="outline"
         onClick={onRetry}
-        className="h-7 w-fit gap-1.5 px-2.5 text-xs"
+        className="border-sidebar-border/80 bg-background/40 hover:bg-background/80 h-7 w-full gap-1.5 text-xs font-medium shadow-none"
       >
         <RotateCcw className="size-3" aria-hidden="true" />
         Try again
@@ -76,6 +80,37 @@ function DefaultErrorFallback(
 
   if (fallback !== undefined) {
     return <>{fallback}</>;
+  }
+
+  if (variant === "compact") {
+    return (
+      <div
+        role="alert"
+        className={cn(
+          "border-sidebar-border bg-sidebar-accent/30 flex h-12 items-center justify-between gap-2 rounded-md border px-2.5 text-xs group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0",
+          className,
+        )}
+      >
+        <div className="text-sidebar-foreground/80 flex min-w-0 items-center gap-2 group-data-[collapsible=icon]:hidden">
+          <AlertTriangle
+            className="size-3.5 shrink-0 text-amber-500"
+            aria-hidden="true"
+          />
+          <span className="truncate font-medium">{title}</span>
+        </div>
+        <Button
+          type="button"
+          size="icon"
+          variant="ghost"
+          onClick={() => retry()}
+          aria-label={`${title}. Try again`}
+          title={`${title} — Try again`}
+          className="text-sidebar-foreground/80 hover:text-sidebar-foreground size-7 shrink-0"
+        >
+          <RotateCcw className="size-3.5" aria-hidden="true" />
+        </Button>
+      </div>
+    );
   }
 
   if (variant === "sidebar") {

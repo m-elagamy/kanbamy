@@ -93,17 +93,6 @@ async function NeedsAttentionViewAllLink({
   );
 }
 
-function NeedsAttentionUnavailableState() {
-  return (
-    <div
-      role="status"
-      className="border-border/80 bg-card text-muted-foreground rounded-xl border p-4 text-sm shadow-sm"
-    >
-      Attention items are temporarily unavailable.
-    </div>
-  );
-}
-
 function NeedsAttentionEmptyState() {
   return (
     <div className="border-border/70 bg-card/40 flex flex-col items-center justify-center rounded-xl border px-4 py-5 text-center">
@@ -320,7 +309,10 @@ export default function NeedsAttentionSection({
         </ErrorBoundary>
       </div>
 
-      <ErrorBoundary fallback={<NeedsAttentionUnavailableState />}>
+      <ErrorBoundary
+        title="Unable to load attention items"
+        description="We couldn't load your attention tasks right now. Please try again."
+      >
         <Suspense fallback={<NeedsAttentionItemsSkeleton />}>
           <NeedsAttentionItems
             getOwnerId={getOwnerId}
