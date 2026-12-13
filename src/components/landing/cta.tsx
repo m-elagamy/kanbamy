@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Zap } from "lucide-react";
 import { Spotlight } from "@/components/ui/spotlight";
-import { GITHUB_REPO_URL } from "@/features/github/constants";
 import CtaButton from "./cta-button";
 
 export default function Cta({ children }: { children: ReactNode }) {
@@ -51,15 +50,7 @@ export default function Cta({ children }: { children: ReactNode }) {
         </div>
 
         <p className="text-muted-foreground mt-8 text-xs sm:mt-10">
-          100% free · No usage limits ·{" "}
-          <a
-            href={GITHUB_REPO_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="text-foreground/85 hover:text-foreground underline decoration-neutral-400/70 underline-offset-4 transition-colors hover:decoration-neutral-700 dark:decoration-neutral-600 dark:hover:decoration-neutral-300"
-          >
-            View on GitHub
-          </a>
+          100% free · No usage limits · Start organizing in seconds
         </p>
       </div>
     </section>
