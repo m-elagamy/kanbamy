@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import ErrorBoundary from "@/components/shared/error-boundary";
 import {
   Sidebar,
   SidebarContent,
@@ -63,27 +64,36 @@ export default function DashboardSidebar() {
           <WorkspaceNavigation />
         </Suspense>
         <SidebarGroup>
-          <Suspense
-            fallback={
-              <>
-                <SidebarLabel />
-                <SidebarGroupContent>
-                  <BoardsSkeleton skeletonsLength={6} />
-                </SidebarGroupContent>
-              </>
-            }
+          <ErrorBoundary
+            variant="sidebar"
+            title="Boards unavailable"
+            description="Could not load your boards."
+            header={<SidebarLabel boardsCount={null} />}
           >
-            <BoardsSection />
-          </Suspense>
+            <Suspense
+              fallback={
+                <>
+                  <SidebarLabel />
+                  <SidebarGroupContent>
+                    <BoardsSkeleton skeletonsLength={6} />
+                  </SidebarGroupContent>
+                </>
+              }
+            >
+              <BoardsSection />
+            </Suspense>
+          </ErrorBoundary>
         </SidebarGroup>
         <Suspense fallback={<SidebarActionsFallback />}>
           <SidebarActions />
         </Suspense>
       </SidebarContent>
       <SidebarFooter>
-        <Suspense fallback={<UserProfileSkeleton />}>
-          <SidebarUserProfile />
-        </Suspense>
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={<UserProfileSkeleton />}>
+            <SidebarUserProfile />
+          </Suspense>
+        </ErrorBoundary>
       </SidebarFooter>
     </Sidebar>
   );

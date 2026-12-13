@@ -1,29 +1,62 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import { ChevronRight, SquareKanban } from "lucide-react";
 import type { BoardWithStats } from "@/features/board/types";
+import {
+  getDashboardStatsForUser,
+  getUserBoardsWithStatsForUser,
+} from "@/features/board/dal/board";
+import ErrorBoundary from "@/components/shared/error-boundary";
 import { Skeleton } from "@/components/ui/skeleton";
 import BoardCard, { getBoardBadge } from "@/features/board/components/board-card";
 import OverviewEmptyState from "./overview-empty-state";
 import { OverviewBoardsCardsSkeleton } from "@/components/dashboard/overview-content-skeleton";
 
-export interface OverviewBoardsData {
+interface OverviewBoardsData {
   boards: BoardWithStats[];
   totalBoards: number;
 }
 
+const loadOverviewBoardsData = cache(
+  async (
+    getOwnerId: () => Promise<string>,
+    getDemoBoardId?: () => Promise<string>,
+  ): Promise<OverviewBoardsData> => {
+    const [ownerId, demoBoardId] = await Promise.all([
+      getOwnerId(),
+      getDemoBoardId ? getDemoBoardId() : Promise.resolve(undefined),
+    ]);
+
+    if (demoBoardId) {
+      const allBoards = await getUserBoardsWithStatsForUser(ownerId);
+      const boards = allBoards.filter((board) => board.id === demoBoardId);
+      return { boards, totalBoards: boards.length };
+    }
+
+    const [boards, stats] = await Promise.all([
+      getUserBoardsWithStatsForUser(ownerId),
+      getDashboardStatsForUser(ownerId),
+    ]);
+
+    return { boards, totalBoards: stats.totalBoards };
+  },
+);
+
 interface OverviewBoardsGridProps {
-  boardsDataPromise: Promise<OverviewBoardsData>;
+  getOwnerId: () => Promise<string>;
+  getDemoBoardId?: () => Promise<string>;
   basePath?: string;
 }
 
 async function OverviewBoardsCountBadge({
-  boardsDataPromise,
+  getOwnerId,
+  getDemoBoardId,
 }: {
-  boardsDataPromise: Promise<OverviewBoardsData>;
+  getOwnerId: () => Promise<string>;
+  getDemoBoardId?: () => Promise<string>;
 }) {
-  const { totalBoards } = await boardsDataPromise;
+  const { totalBoards } = await loadOverviewBoardsData(getOwnerId, getDemoBoardId);
 
   return (
     <span className="border-border/60 bg-muted/50 text-muted-foreground inline-flex h-5 min-w-5 items-center justify-center rounded-full border px-1.5 text-[11px] font-medium">
@@ -33,16 +66,20 @@ async function OverviewBoardsCountBadge({
 }
 
 async function OverviewBoardsViewAllLink({
-  boardsDataPromise,
+  getOwnerId,
+  getDemoBoardId,
   basePath,
 }: {
-  boardsDataPromise: Promise<OverviewBoardsData>;
+  getOwnerId: () => Promise<string>;
+  getDemoBoardId?: () => Promise<string>;
   basePath: string;
 }) {
-  const { boards, totalBoards } = await boardsDataPromise;
+  const { boards, totalBoards } = await loadOverviewBoardsData(
+    getOwnerId,
+    getDemoBoardId,
+  );
 
   if (totalBoards <= boards.length) return null;
-
 
   return (
     <Link
@@ -59,14 +96,16 @@ async function OverviewBoardsViewAllLink({
 }
 
 async function OverviewBoardsCards({
-  boardsDataPromise,
+  getOwnerId,
+  getDemoBoardId,
   basePath = "/dashboard",
 }: {
-  boardsDataPromise: Promise<OverviewBoardsData>;
+  getOwnerId: () => Promise<string>;
+  getDemoBoardId?: () => Promise<string>;
   basePath?: string;
 }) {
   const [{ boards }] = await Promise.all([
-    boardsDataPromise,
+    loadOverviewBoardsData(getOwnerId, getDemoBoardId),
     connection(),
   ]);
 
@@ -89,7 +128,8 @@ async function OverviewBoardsCards({
 }
 
 export default function OverviewBoardsGrid({
-  boardsDataPromise,
+  getOwnerId,
+  getDemoBoardId,
   basePath = "/dashboard",
 }: OverviewBoardsGridProps) {
   return (
@@ -107,30 +147,44 @@ export default function OverviewBoardsGrid({
               />
               Your boards
             </h2>
-            <Suspense fallback={<Skeleton className="h-5 w-6 rounded-full" />}>
-              <OverviewBoardsCountBadge boardsDataPromise={boardsDataPromise} />
-            </Suspense>
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={<Skeleton className="h-5 w-6 rounded-full" />}>
+                <OverviewBoardsCountBadge
+                  getOwnerId={getOwnerId}
+                  getDemoBoardId={getDemoBoardId}
+                />
+              </Suspense>
+            </ErrorBoundary>
           </div>
           <p className="text-muted-foreground mt-0.5 text-sm">
             Choose a board to view and manage its tasks.
           </p>
         </div>
         {basePath !== "/demo" && (
-          <Suspense fallback={<Skeleton className="h-4 w-16" />}>
-            <OverviewBoardsViewAllLink
-              boardsDataPromise={boardsDataPromise}
-              basePath={basePath}
-            />
-          </Suspense>
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={<Skeleton className="h-4 w-16" />}>
+              <OverviewBoardsViewAllLink
+                getOwnerId={getOwnerId}
+                getDemoBoardId={getDemoBoardId}
+                basePath={basePath}
+              />
+            </Suspense>
+          </ErrorBoundary>
         )}
       </div>
 
-      <Suspense fallback={<OverviewBoardsCardsSkeleton />}>
-        <OverviewBoardsCards
-          boardsDataPromise={boardsDataPromise}
-          basePath={basePath}
-        />
-      </Suspense>
+      <ErrorBoundary
+        title="Unable to load boards"
+        description="We couldn't load your boards right now. Please try again."
+      >
+        <Suspense fallback={<OverviewBoardsCardsSkeleton />}>
+          <OverviewBoardsCards
+            getOwnerId={getOwnerId}
+            getDemoBoardId={getDemoBoardId}
+            basePath={basePath}
+          />
+        </Suspense>
+      </ErrorBoundary>
     </section>
   );
 }

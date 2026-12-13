@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { createHash } from "node:crypto";
 import { Prisma, type Board, type Column, type Priority } from "@prisma/client";
 import { generateKeyBetween } from "fractional-indexing";
@@ -52,7 +53,7 @@ const isUniqueConstraintError = (error: unknown) =>
 
 type DemoBoard = Board & { columns: Column[] };
 
-export async function getDemoBoardSummary(ownerId: string) {
+async function fetchDemoBoardSummary(ownerId: string) {
   "use cache";
   cacheTag(userBoardIdTag(ownerId, getDemoBoardId(ownerId)));
 
@@ -71,6 +72,10 @@ export async function getDemoBoardSummary(ownerId: string) {
     },
   });
 }
+
+export const getDemoBoardSummary = cache(async (ownerId: string) =>
+  fetchDemoBoardSummary(ownerId),
+);
 
 export async function ensureDemoBoard(ownerId: string): Promise<DemoBoard> {
   const boardId = getDemoBoardId(ownerId);

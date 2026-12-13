@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import { cacheTag } from "next/cache";
 import { User } from "@prisma/client";
 import db from "@/lib/db";
@@ -58,5 +59,6 @@ async function fetchUserOnboardingState(userId: string) {
   };
 }
 
-export const getOnboardingStateForUser = async (userId: string) =>
-  fetchUserOnboardingState(userId);
+export const getOnboardingStateForUser = cache(async (userId: string) =>
+  fetchUserOnboardingState(userId),
+);

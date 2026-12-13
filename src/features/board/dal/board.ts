@@ -1,5 +1,6 @@
 import "server-only";
 
+import { cache } from "react";
 import db from "@/lib/db";
 import { cacheLife, cacheTag } from "next/cache";
 import { Board, type Column, type Priority, Prisma } from "@prisma/client";
@@ -270,8 +271,9 @@ async function fetchBoardById(userId: string, boardId: string) {
   return board ? toBoardDetail(board) : null;
 }
 
-export const getBoardByIdForUser = (userId: string, boardId: string) =>
-  fetchBoardById(userId, boardId);
+export const getBoardByIdForUser = cache(
+  async (userId: string, boardId: string) => fetchBoardById(userId, boardId),
+);
 
 export {
   createBoard,
@@ -344,9 +346,9 @@ async function fetchUserBoards(userId: string) {
   return { boards, totalCount };
 }
 
-export const getAllUserBoardsForUser = async (userId: string) => {
+export const getAllUserBoardsForUser = cache(async (userId: string) => {
   return fetchUserBoards(userId);
-};
+});
 
 async function fetchDashboardStats(userId: string) {
   "use cache";
@@ -357,8 +359,9 @@ async function fetchDashboardStats(userId: string) {
   return { totalBoards };
 }
 
-export const getDashboardStatsForUser = async (userId: string) =>
-  fetchDashboardStats(userId);
+export const getDashboardStatsForUser = cache(async (userId: string) =>
+  fetchDashboardStats(userId),
+);
 
 async function fetchUserBoardsWithStats(
   userId: string,
@@ -377,8 +380,9 @@ async function fetchUserBoardsWithStats(
   return boards.map(toBoardWithStats);
 }
 
-export const getUserBoardsWithStatsForUser = async (userId: string) =>
-  fetchUserBoardsWithStats(userId);
+export const getUserBoardsWithStatsForUser = cache(async (userId: string) =>
+  fetchUserBoardsWithStats(userId),
+);
 
 async function fetchUserBoardsPage(userId: string, page: number) {
   "use cache";

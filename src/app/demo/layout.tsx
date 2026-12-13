@@ -1,13 +1,13 @@
 import { cache, Suspense, type ReactNode } from "react";
 import { cookies } from "next/headers";
+import ErrorBoundary from "@/components/shared/error-boundary";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
-import DemoBreadcrumb, {
-  DemoBreadcrumbFallback,
-} from "@/features/demo/components/demo-breadcrumb";
+import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
 import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
 import {
   DemoSidebarBody,
+  DemoSidebarErrorBoundary,
   DemoSidebarFallback,
 } from "@/features/demo/components/demo-sidebar";
 import DemoSidebarFrame from "@/features/demo/components/demo-sidebar-frame";
@@ -23,17 +23,19 @@ export default function DemoLayout({
     <WorkspaceShell
       sidebar={
         <DemoSidebarFrame>
-          <Suspense fallback={<DemoSidebarFallback />}>
-            <DemoSidebarAsync />
-          </Suspense>
+          <DemoSidebarErrorBoundary>
+            <Suspense fallback={<DemoSidebarFallback />}>
+              <DemoSidebarAsync />
+            </Suspense>
+          </DemoSidebarErrorBoundary>
         </DemoSidebarFrame>
       }
       breadcrumb={
-        <Suspense fallback={<DemoBreadcrumb />}>
+        <ErrorBoundary fallback={<DemoBreadcrumb />}>
           <DemoBreadcrumbAsync />
-        </Suspense>
+        </ErrorBoundary>
       }
-      breadcrumbFallback={<DemoBreadcrumbFallback />}
+      breadcrumbFallback={<DemoBreadcrumb />}
       headerIndicator={<DemoHeaderIndicator />}
       offlineStatus={<OfflineStatus />}
     >

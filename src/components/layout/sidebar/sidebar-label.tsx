@@ -23,7 +23,7 @@ const SidebarLabel = ({
   onToggle,
   actions,
 }: {
-  boardsCount?: number;
+  boardsCount?: number | null;
   isOpen?: boolean;
   onToggle?: () => void;
   actions?: ReactNode;
@@ -37,7 +37,7 @@ const SidebarLabel = ({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Collapse boards" : "Expand boards"}
-        tooltip={boardsCount !== undefined ? `Boards (${boardsCount})` : "Boards"}
+        tooltip={typeof boardsCount === "number" ? `Boards (${boardsCount})` : "Boards"}
         className="hidden cursor-pointer group-data-[collapsible=icon]:flex"
       >
         <FolderIcon className="size-4 shrink-0" aria-hidden="true" />
@@ -51,7 +51,7 @@ const SidebarLabel = ({
         >
           <FolderIcon className="size-3.5 shrink-0" aria-hidden="true" />
           <span>Boards</span>
-          {boardsCount !== undefined ? (
+          {typeof boardsCount === "number" ? (
             <Badge
               variant="outline"
               className="h-5 rounded-md px-[7px] text-[0.690rem]"
@@ -59,9 +59,9 @@ const SidebarLabel = ({
             >
               {boardsCount}
             </Badge>
-          ) : (
+          ) : boardsCount === undefined ? (
             <Skeleton className="h-5 w-6 rounded-md" />
-          )}
+          ) : null}
         </button>
         <span className="flex items-center gap-1">
           {actions ?? (

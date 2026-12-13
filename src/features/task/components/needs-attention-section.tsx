@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import Link from "next/link";
 import { connection } from "next/server";
 import {
@@ -18,15 +18,24 @@ import { getTaskAgeDays } from "@/features/task/utils/task-helpers";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import { NeedsAttentionItemsSkeleton } from "@/components/dashboard/overview-content-skeleton";
 import { buildBoardUrl } from "@/lib/workspace/url";
+import ErrorBoundary from "@/components/shared/error-boundary";
+import { getNeedsAttentionTasksForUser } from "@/features/task/dal/workspace-task-queries";
 import AttentionSkeletonHintSync from "./attention-skeleton-hint-sync";
 
+const loadNeedsAttentionTasks = cache(
+  async (getOwnerId: () => Promise<string>): Promise<NeedsAttentionPreview> => {
+    const ownerId = await getOwnerId();
+    return getNeedsAttentionTasksForUser(ownerId);
+  },
+);
+
 async function NeedsAttentionCountBadge({
-  tasksPromise,
+  getOwnerId,
 }: {
-  tasksPromise: Promise<NeedsAttentionPreview | null>;
+  getOwnerId: () => Promise<string>;
 }) {
-  const tasks = await tasksPromise;
-  const attentionCount = tasks?.totalCount ?? tasks?.items.length ?? 0;
+  const tasks = await loadNeedsAttentionTasks(getOwnerId);
+  const attentionCount = tasks.totalCount ?? tasks.items.length;
 
   if (attentionCount === 0) {
     return (
@@ -44,16 +53,16 @@ async function NeedsAttentionCountBadge({
 }
 
 async function NeedsAttentionViewAllLink({
-  tasksPromise,
+  getOwnerId,
   basePath,
   canNavigateTasks,
 }: {
-  tasksPromise: Promise<NeedsAttentionPreview | null>;
+  getOwnerId: () => Promise<string>;
   basePath: string;
   canNavigateTasks: boolean;
 }) {
-  const tasks = await tasksPromise;
-  const attentionCount = tasks?.totalCount ?? tasks?.items.length ?? 0;
+  const tasks = await loadNeedsAttentionTasks(getOwnerId);
+  const attentionCount = tasks.totalCount ?? tasks.items.length;
 
   if (attentionCount === 0 || attentionCount === 1)  return null;
   
@@ -227,19 +236,18 @@ function NeedsAttentionTaskCard({
 }
 
 async function NeedsAttentionItems({
-  tasksPromise,
+  getOwnerId,
   basePath = "/dashboard",
   canNavigateTasks = true,
 }: {
-  tasksPromise: Promise<NeedsAttentionPreview | null>;
+  getOwnerId: () => Promise<string>;
   basePath?: string;
   canNavigateTasks?: boolean;
 }) {
-  const [tasks] = await Promise.all([tasksPromise, connection()]);
-
-  if (tasks === null) {
-    return <NeedsAttentionUnavailableState />;
-  }
+  const [tasks] = await Promise.all([
+    loadNeedsAttentionTasks(getOwnerId),
+    connection(),
+  ]);
 
   if (tasks.items.length === 0) {
     return (
@@ -268,11 +276,11 @@ async function NeedsAttentionItems({
 }
 
 export default function NeedsAttentionSection({
-  tasksPromise,
+  getOwnerId,
   basePath = "/dashboard",
   canNavigateTasks = true,
 }: {
-  tasksPromise: Promise<NeedsAttentionPreview | null>;
+  getOwnerId: () => Promise<string>;
   basePath?: string;
   canNavigateTasks?: boolean;
 }) {
@@ -291,30 +299,36 @@ export default function NeedsAttentionSection({
               />
               Needs attention
             </h2>
-            <Suspense fallback={<Skeleton className="h-5 w-6 rounded-full" />}>
-              <NeedsAttentionCountBadge tasksPromise={tasksPromise} />
-            </Suspense>
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={<Skeleton className="h-5 w-6 rounded-full" />}>
+                <NeedsAttentionCountBadge getOwnerId={getOwnerId} />
+              </Suspense>
+            </ErrorBoundary>
           </div>
           <p className="text-muted-foreground mt-0.5 text-sm">
             Stale work and high-priority tasks across your boards.
           </p>
         </div>
-        <Suspense fallback={<Skeleton className="h-4 w-16" />}>
-          <NeedsAttentionViewAllLink
-            tasksPromise={tasksPromise}
+        <ErrorBoundary fallback={null}>
+          <Suspense fallback={<Skeleton className="h-4 w-16" />}>
+            <NeedsAttentionViewAllLink
+              getOwnerId={getOwnerId}
+              basePath={basePath}
+              canNavigateTasks={canNavigateTasks}
+            />
+          </Suspense>
+        </ErrorBoundary>
+      </div>
+
+      <ErrorBoundary fallback={<NeedsAttentionUnavailableState />}>
+        <Suspense fallback={<NeedsAttentionItemsSkeleton />}>
+          <NeedsAttentionItems
+            getOwnerId={getOwnerId}
             basePath={basePath}
             canNavigateTasks={canNavigateTasks}
           />
         </Suspense>
-      </div>
-
-      <Suspense fallback={<NeedsAttentionItemsSkeleton />}>
-        <NeedsAttentionItems
-          tasksPromise={tasksPromise}
-          basePath={basePath}
-          canNavigateTasks={canNavigateTasks}
-        />
-      </Suspense>
+      </ErrorBoundary>
     </section>
   );
 }

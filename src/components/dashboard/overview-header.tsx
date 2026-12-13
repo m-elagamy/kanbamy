@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { LockKeyhole, Plus } from "lucide-react";
+import ErrorBoundary from "@/components/shared/error-boundary";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import DemoLockedBoardAction from "@/features/demo/components/demo-locked-board-action";
@@ -27,16 +28,18 @@ export default function OverviewHeader({
         <h1 className="text-gradient text-[clamp(1.875rem,3vw,2.25rem)] font-semibold">
           Welcome back
           {getUserName ? (
-            <Suspense
-              fallback={
-                <Skeleton
-                  aria-hidden="true"
-                  className="ml-2 inline-block h-[0.75em] w-28 rounded-md align-baseline"
-                />
-              }
-            >
-              <OverviewGreeting getUserName={getUserName} />
-            </Suspense>
+            <ErrorBoundary fallback={null}>
+              <Suspense
+                fallback={
+                  <Skeleton
+                    aria-hidden="true"
+                    className="ml-2 inline-block h-[0.75em] w-28 rounded-md align-baseline"
+                  />
+                }
+              >
+                <OverviewGreeting getUserName={getUserName} />
+              </Suspense>
+            </ErrorBoundary>
           ) : null}
         </h1>
         <p className="text-muted-foreground mt-1.5 text-sm">

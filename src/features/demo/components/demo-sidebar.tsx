@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, type ReactNode } from "react";
+import { catchError, type ErrorInfo } from "next/error";
 import { usePathname } from "next/navigation";
+import { SidebarErrorCard } from "@/components/shared/error-boundary";
 import {
   SidebarContent,
   SidebarFooter,
@@ -70,13 +73,20 @@ export function DemoSidebarContent({
   );
 }
 
-export function DemoSidebarFallback() {
+export function DemoSidebarFallback({
+  boardsCount,
+  boardsSlot,
+}: {
+  boardsCount?: number | null;
+  boardsSlot?: ReactNode;
+} = {}) {
   return (
     <>
       <SidebarContent>
         <DemoGatedNavigationFallback />
         <SidebarGroup>
           <SidebarLabel
+            boardsCount={boardsCount}
             actions={
               <>
                 <BoardSearchFallback />
@@ -90,7 +100,7 @@ export function DemoSidebarFallback() {
             }
           />
           <SidebarGroupContent>
-            <BoardsSkeleton skeletonsLength={1} />
+            {boardsSlot ?? <BoardsSkeleton skeletonsLength={1} />}
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -100,6 +110,30 @@ export function DemoSidebarFallback() {
     </>
   );
 }
+
+function DemoSidebarErrorFallback(
+  _props: unknown,
+  { error, retry }: ErrorInfo,
+) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
+  return (
+    <DemoSidebarFallback
+      boardsCount={null}
+      boardsSlot={
+        <SidebarErrorCard
+          title="Boards unavailable"
+          description="Could not load demo workspace."
+          onRetry={() => retry()}
+        />
+      }
+    />
+  );
+}
+
+export const DemoSidebarErrorBoundary = catchError(DemoSidebarErrorFallback);
 
 export function DemoSidebarBody({
   board,
