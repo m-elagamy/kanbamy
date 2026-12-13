@@ -6,7 +6,10 @@ import { ClientHeroCtaActions } from "./client-auth-cta";
 
 export default function Hero() {
   return (
-    <div className="my-16 grid min-h-96 min-w-0 grid-cols-[minmax(0,1fr)] text-center md:mt-24">
+    <div
+      id="hero"
+      className="my-16 grid min-h-96 min-w-0 grid-cols-[minmax(0,1fr)] text-center md:mt-24"
+    >
       <div className="mb-5 flex items-center justify-center">
         <Badge
           variant="outline"
