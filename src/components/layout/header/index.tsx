@@ -22,7 +22,7 @@ export default function Header() {
           <GitHubStarsLink />
         </Suspense>
         <ThemeToggleButton />
-        <ClientAuthButtons variant="compact" showSignIn={false} />
+        <ClientAuthButtons variant="compact" />
       </div>
     </HeaderScrollShell>
   );
