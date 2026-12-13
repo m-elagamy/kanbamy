@@ -14,12 +14,12 @@ export default function WorkspaceContentFrame({
 }: WorkspaceContentFrameProps) {
   return (
     <section
+      aria-label={ariaLabel}
       className={cn(
         "board-canvas relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-xl",
         className,
       )}
     >
-      {ariaLabel ? <h2 className="sr-only">{ariaLabel}</h2> : null}
       <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {children}
       </div>

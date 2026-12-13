@@ -61,6 +61,9 @@ export default async function BoardPage({
   );
 }
 
+const DEFAULT_BOARD_DESCRIPTION =
+  "Manage and organize tasks on your Kanbamy board.";
+
 export async function generateMetadata({
   params,
 }: {
@@ -71,11 +74,14 @@ export async function generateMetadata({
     resolveWorkspaceOwner(),
   ]);
   const boardId = safeDecodeBoardId(rawBoardId);
-  if (!owner || !boardId) return { title: "Board" };
+  if (!owner || !boardId) {
+    return { title: "Board", description: DEFAULT_BOARD_DESCRIPTION };
+  }
 
   const board = await getBoardByIdForUser(owner.ownerId, boardId);
 
   return {
     title: board?.title ?? "Board",
+    description: board?.description?.trim() || DEFAULT_BOARD_DESCRIPTION,
   };
 }

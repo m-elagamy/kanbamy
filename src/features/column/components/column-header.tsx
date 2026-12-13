@@ -59,7 +59,7 @@ export default function ColumnHeader({
               style={{ color }}
             />
           </span>
-          <span
+          <h2
             className={clsx(
               "min-w-0 truncate",
               columnStatus.length > 21 && "max-w-[152px]",
@@ -67,7 +67,7 @@ export default function ColumnHeader({
             title={columnStatus.length > 21 ? columnStatus : ""}
           >
             {columnStatus}
-          </span>
+          </h2>
         <Badge
           variant="outline"
           animate={false}
