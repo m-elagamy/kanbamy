@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@clerk/nextjs";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
+import { useDemoEntryHref } from "@/features/demo/hooks/use-demo-entry-href";
 
 const baseLinks = [
   { href: "#how-it-works", label: "How it works" },
@@ -15,6 +16,7 @@ export default function HeaderNav() {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const reducedMotion = useReducedMotion();
   const { isLoaded, isSignedIn } = useAuth();
+  const demoHref = useDemoEntryHref();
 
   const showSignedIn = isLoaded && isSignedIn;
 
@@ -39,10 +41,10 @@ export default function HeaderNav() {
         <>
           <div data-auth-slot="guest">
             <NavLinkItem
-              href="/demo/enter"
+              href={demoHref}
               label="Demo"
               isAppLink
-              isHovered={hoveredHref === "/demo/enter"}
+              isHovered={hoveredHref === demoHref}
               reducedMotion={Boolean(reducedMotion)}
               onHover={setHoveredHref}
             />
@@ -60,11 +62,11 @@ export default function HeaderNav() {
         </>
       ) : (
         <NavLinkItem
-          href={showSignedIn ? "/dashboard" : "/demo/enter"}
+          href={showSignedIn ? "/dashboard" : demoHref}
           label={showSignedIn ? "Dashboard" : "Demo"}
           isAppLink
           isHovered={
-            hoveredHref === (showSignedIn ? "/dashboard" : "/demo/enter")
+            hoveredHref === (showSignedIn ? "/dashboard" : demoHref)
           }
           reducedMotion={Boolean(reducedMotion)}
           onHover={setHoveredHref}

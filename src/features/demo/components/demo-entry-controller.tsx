@@ -19,6 +19,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { startDemoAction } from "@/features/demo/actions/demo";
+import { markDemoSessionActive } from "@/features/demo/hooks/use-demo-entry-href";
 import { AUTH_ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { delay } from "@/lib/utils/timing";
@@ -53,6 +54,8 @@ export default function DemoEntryController({
 
   useEffect(() => {
     if (!result || !result.ok) return;
+
+    markDemoSessionActive();
 
     let cancelled = false;
     let timeoutId: number | undefined;

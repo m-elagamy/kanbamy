@@ -13,6 +13,7 @@ import {
   Zap,
 } from "lucide-react";
 import { AUTH_ROUTES } from "@/lib/constants";
+import { useDemoEntryHref } from "@/features/demo/hooks/use-demo-entry-href";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -88,8 +89,13 @@ export default function CtaButton({
   effect,
   isSignedIn,
 }: CtaButtonProps) {
+  const demoEntryHref = useDemoEntryHref();
   const config = variantConfig[variant];
-  const href = isSignedIn ? "/dashboard" : config.href;
+  const href = isSignedIn
+    ? "/dashboard"
+    : variant === "demo"
+      ? demoEntryHref
+      : config.href;
   const label = isSignedIn ? "Go to dashboard" : config.label;
   const displayIcon =
     icon ??

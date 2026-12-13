@@ -17,8 +17,9 @@ export const getDemoWorkspaceContext = cache(async () => {
   }
 
   const demoSession = await resolveDemoSession();
+
   if (!demoSession) {
-    redirect("/");
+    redirect("/demo/enter");
   }
 
   const [cookieStore, demoBoard] = await Promise.all([
