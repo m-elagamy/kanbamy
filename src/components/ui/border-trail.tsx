@@ -1,7 +1,12 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { motion, useReducedMotion, type Transition } from "motion/react";
+import { useRef, type CSSProperties } from "react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  type Transition,
+} from "motion/react";
 import { cn } from "@/lib/utils";
 
 export type BorderTrailProps = {
@@ -19,12 +24,15 @@ export function BorderTrail({
   onAnimationComplete,
   style,
 }: BorderTrailProps) {
+  const trailRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(trailRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
 
   if (shouldReduceMotion) return null;
 
   return (
     <div
+      ref={trailRef}
       aria-hidden="true"
       className="pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)] [mask-composite:intersect] [mask-clip:padding-box,border-box] motion-reduce:hidden"
     >
@@ -35,7 +43,7 @@ export function BorderTrail({
           offsetPath: `rect(0 auto auto 0 round ${size}px)`,
           ...style,
         }}
-        animate={{ offsetDistance: ["0%", "100%"] }}
+        animate={isInView ? { offsetDistance: ["0%", "100%"] } : undefined}
         transition={{
           repeat: Infinity,
           duration: 5,

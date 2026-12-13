@@ -1,8 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  motion,
+  useInView,
+  useReducedMotion,
+} from "motion/react";
 import { Check, ChevronDown, ChevronUp, Ellipsis, Minus, type LucideIcon } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import columnStatusOptions from "@/features/column/data/column-status-options";
 import { getBoardIdentity } from "@/features/board/utils/board-identity";
 import HowItWorksBackground from "./how-it-works-background";
@@ -175,8 +180,15 @@ function Task({
   );
 }
 
-function Stage({ activeStep }: { activeStep: number }) {
+function Stage({
+  activeStep,
+  isInView,
+}: {
+  activeStep: number;
+  isInView: boolean;
+}) {
   const reduced = useReducedMotion();
+  const shouldAnimateLoop = !reduced && isInView;
   const boardIdentity = getBoardIdentity("Website Launch", "website-launch");
   const stepBadgeLabel =
     activeStep === 0
@@ -212,7 +224,7 @@ function Stage({ activeStep }: { activeStep: number }) {
         </div>
         <span className="border-primary/20 bg-primary/10 text-[color-mix(in_oklch,var(--primary)_65%,black)] dark:text-primary inline-flex shrink-0 items-center gap-1.5 overflow-hidden rounded-full border px-2.5 py-1 text-[0.625rem] font-medium">
           <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
-            {!reduced && (
+            {shouldAnimateLoop && (
               <span className="bg-primary/75 absolute inline-flex size-full animate-ping rounded-full" />
             )}
             <span className="bg-primary relative inline-flex size-1.5 rounded-full" />
@@ -277,15 +289,17 @@ function Stage({ activeStep }: { activeStep: number }) {
                   <motion.span
                     aria-hidden="true"
                     className="via-primary/60 absolute right-3 bottom-0 left-3 h-px bg-gradient-to-r from-transparent to-transparent"
-                    animate={reduced ? undefined : { x: ["-100%", "100%"] }}
+                    animate={
+                      shouldAnimateLoop ? { x: ["-100%", "100%"] } : undefined
+                    }
                     transition={
-                      reduced
-                        ? { duration: 0 }
-                        : {
+                      shouldAnimateLoop
+                        ? {
                             duration: 2.2,
                             ease: "easeInOut",
                             repeat: Infinity,
                           }
+                        : { duration: 0 }
                     }
                   />
                 </motion.div>
@@ -303,17 +317,19 @@ function Stage({ activeStep }: { activeStep: number }) {
 }
 
 export default function HowItWorks() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { amount: "some" });
   const reduced = useReducedMotion();
   const [activeStep, setActiveStep] = useState(0);
   const [resumeAt, setResumeAt] = useState<number | null>(null);
   useEffect(() => {
-    if (reduced || resumeAt !== null) return;
+    if (reduced || resumeAt !== null || !isInView) return;
     const timer = window.setInterval(
       () => setActiveStep((step) => (step + 1) % steps.length),
       6500,
     );
     return () => window.clearInterval(timer);
-  }, [reduced, resumeAt]);
+  }, [reduced, resumeAt, isInView]);
   useEffect(() => {
     if (resumeAt === null) return;
     const remaining = Math.max(0, resumeAt - Date.now());
@@ -322,6 +338,7 @@ export default function HowItWorks() {
   }, [resumeAt]);
   return (
     <section
+      ref={sectionRef}
       id="how-it-works"
       className="relative isolate scroll-mt-20 py-14 sm:py-16 md:py-24"
       aria-labelledby="how-it-works-title"
@@ -379,7 +396,7 @@ export default function HowItWorks() {
             ))}
           </div>
         </div>
-        <Stage activeStep={activeStep} />
+        <Stage activeStep={activeStep} isInView={isInView} />
       </div>
     </section>
   );
