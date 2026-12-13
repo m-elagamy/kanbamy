@@ -58,7 +58,7 @@ export default function Cta({ children }: { children: ReactNode }) {
             rel="noreferrer"
             className="text-foreground/85 hover:text-foreground underline decoration-neutral-400/70 underline-offset-4 transition-colors hover:decoration-neutral-700 dark:decoration-neutral-600 dark:hover:decoration-neutral-300"
           >
-            Open source on GitHub
+            View on GitHub
           </a>
         </p>
       </div>

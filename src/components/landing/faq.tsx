@@ -16,7 +16,7 @@ const faqs = [
   {
     question: "Is Kanbamy open source, and can I self-host it?",
     answer:
-      "Yes. Kanbamy is open source under the MIT license on GitHub. You can use the hosted version or inspect, fork, and self-host your own instance.",
+      "No. Kanbamy's repository is publicly viewable on GitHub, but it is not open-source software and is not licensed for self-hosting. You can use the hosted version for free.",
   },
   {
     question: "What is Kanbamy built for — and what is it not trying to be?",

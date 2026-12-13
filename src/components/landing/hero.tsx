@@ -19,7 +19,7 @@ export default function Hero() {
             </span>
           }
         >
-          Open-Source Personal Kanban
+          Personal Kanban
         </Badge>
       </div>
       <div className="relative">

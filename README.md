@@ -2,7 +2,7 @@
 
 ![Kanbamy](src/app/opengraph-image.png)
 
-Open-source personal Kanban for turning plans into a clear, manageable flow — 100% free with no usage limits.
+Personal Kanban for turning plans into a clear, manageable flow — 100% free with no usage limits.
 
 [Open Kanbamy](https://kanbamy.com/) · [Try Live Demo](https://kanbamy.com/demo/enter)
 
@@ -72,7 +72,3 @@ pnpm build
 ## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome. Feel free to open an issue or submit a pull request.
-
-## License
-
-MIT
