@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useState } from "react";
+import { useDeferredReady } from "@/hooks/use-deferred-ready";
 
 const FloatingParticles = dynamic(() => import("./floating-particles"), {
   ssr: false,
@@ -9,29 +9,9 @@ const FloatingParticles = dynamic(() => import("./floating-particles"), {
 });
 
 export default function FloatingParticlesWrapper() {
-  const [shouldRender, setShouldRender] = useState(false);
+  const isReady = useDeferredReady(800);
 
-  useEffect(() => {
-    let idleId: number | undefined;
-    const timer = window.setTimeout(() => {
-      if ("requestIdleCallback" in window) {
-        idleId = window.requestIdleCallback(() => setShouldRender(true), {
-          timeout: 500,
-        });
-      } else {
-        setShouldRender(true);
-      }
-    }, 800);
-
-    return () => {
-      window.clearTimeout(timer);
-      if (idleId !== undefined && "cancelIdleCallback" in window) {
-        window.cancelIdleCallback(idleId);
-      }
-    };
-  }, []);
-
-  if (!shouldRender) {
+  if (!isReady) {
     return <div className="absolute size-7" />;
   }
 

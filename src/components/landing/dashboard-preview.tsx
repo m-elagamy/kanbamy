@@ -287,6 +287,7 @@ export default function DashboardPreview() {
         </div>
         <BorderTrail
           size={120}
+          delayMs={1000}
           className="from-primary/10 via-primary/70 to-secondary/60 bg-linear-to-r opacity-70"
           transition={{ duration: 8 }}
         />
