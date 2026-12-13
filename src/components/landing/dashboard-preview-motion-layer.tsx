@@ -9,7 +9,8 @@ import {
   RefreshCw,
   SquareCheck,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { useRef, type RefObject } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 const PREVIEW_STATUS_OPTIONS = {
   "To Do": { icon: SquareCheck, color: "#4A90E2" },
@@ -26,21 +27,32 @@ const PREVIEW_PRIORITY_OPTIONS = {
 type PreviewPriority = keyof typeof PREVIEW_PRIORITY_OPTIONS;
 
 export function DashboardPreviewOrbit() {
+  const orbitRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(orbitRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = !shouldReduceMotion && isInView;
 
   return (
     <motion.div
+      ref={orbitRef}
       className="border-primary/12 pointer-events-none absolute -inset-x-[12%] -inset-y-[14%] z-0 rounded-[50%] border [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)] opacity-70"
-      animate={shouldReduceMotion ? undefined : { rotate: [0, 1.5, 0] }}
+      animate={shouldAnimate ? { rotate: [0, 1.5, 0] } : undefined}
       transition={{ duration: 28, repeat: Infinity, ease: "easeInOut" }}
       aria-hidden="true"
     />
   );
 }
 
-function OrbitalTrails({ reducedMotion }: { reducedMotion: boolean }) {
+function OrbitalTrails({
+  svgRef,
+  paused,
+}: {
+  svgRef: RefObject<SVGSVGElement | null>;
+  paused: boolean;
+}) {
   return (
     <svg
+      ref={svgRef}
       className="pointer-events-none absolute -inset-x-[9%] -inset-y-[18%] z-0 h-[136%] w-[118%] opacity-60"
       viewBox="0 0 1000 500"
       fill="none"
@@ -82,7 +94,7 @@ function OrbitalTrails({ reducedMotion }: { reducedMotion: boolean }) {
         strokeLinecap="round"
         strokeWidth="1.25"
       />
-      {reducedMotion ? (
+      {paused ? (
         <>
           <circle cx="240" cy="80" r="3" fill="var(--primary)" opacity="0.55" />
           <circle
@@ -132,17 +144,20 @@ function OrbitalTrails({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 export function DashboardPreviewAtmosphere() {
+  const svgRef = useRef<SVGSVGElement>(null);
+  const isInView = useInView(svgRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = !shouldReduceMotion && isInView;
 
   return (
     <>
-      <OrbitalTrails reducedMotion={Boolean(shouldReduceMotion)} />
+      <OrbitalTrails svgRef={svgRef} paused={!shouldAnimate} />
       <motion.div
         className="bg-primary/20 pointer-events-none absolute -top-5 right-[7%] z-0 size-16 rounded-full blur-2xl sm:size-20"
         animate={
-          shouldReduceMotion
-            ? undefined
-            : { y: [0, -8, 0], opacity: [0.35, 0.55, 0.35] }
+          shouldAnimate
+            ? { y: [0, -8, 0], opacity: [0.35, 0.55, 0.35] }
+            : undefined
         }
         transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
@@ -150,9 +165,9 @@ export function DashboardPreviewAtmosphere() {
       <motion.div
         className="bg-secondary/15 pointer-events-none absolute -bottom-3 left-[9%] z-0 size-12 rounded-full blur-xl sm:size-16"
         animate={
-          shouldReduceMotion
-            ? undefined
-            : { y: [0, 6, 0], opacity: [0.2, 0.38, 0.2] }
+          shouldAnimate
+            ? { y: [0, 6, 0], opacity: [0.2, 0.38, 0.2] }
+            : undefined
         }
         transition={{
           duration: 8,
@@ -181,7 +196,10 @@ function FloatingTaskCard({
   rotate: number;
   delay: number;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(cardRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = !shouldReduceMotion && isInView;
   const option = PREVIEW_STATUS_OPTIONS[status];
   const StatusIcon = option.icon;
   const priorityOption = PREVIEW_PRIORITY_OPTIONS[priority];
@@ -195,12 +213,11 @@ function FloatingTaskCard({
 
   return (
     <motion.div
+      ref={cardRef}
       className={`border-border/70 bg-card/95 pointer-events-auto absolute z-20 hidden w-56 cursor-default rounded-xl border p-3.5 text-left shadow-[0_18px_38px_-18px_rgba(0,0,0,0.78)] xl:block ${position}`}
       style={{ rotate }}
       animate={
-        shouldReduceMotion
-          ? undefined
-          : { y: [0, -5, 0], opacity: [0.82, 1, 0.82] }
+        shouldAnimate ? { y: [0, -5, 0], opacity: [0.82, 1, 0.82] } : undefined
       }
       transition={{
         duration: 8,
@@ -245,7 +262,10 @@ function FloatingTaskCard({
 }
 
 export function DashboardPreviewFloatingElements() {
+  const pillRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(pillRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = !shouldReduceMotion && isInView;
   const floatingStatus = PREVIEW_STATUS_OPTIONS["In Progress"];
   const FloatingStatusIcon = floatingStatus.icon;
 
@@ -276,8 +296,9 @@ export function DashboardPreviewFloatingElements() {
         delay={2}
       />
       <motion.div
+        ref={pillRef}
         className="border-border/70 bg-background text-foreground pointer-events-none absolute top-[31%] -right-3 z-10 hidden items-center gap-2 rounded-full border px-3 py-2 text-xs font-medium shadow-lg lg:flex"
-        animate={shouldReduceMotion ? undefined : { y: [0, -4, 0] }}
+        animate={shouldAnimate ? { y: [0, -4, 0] } : undefined}
         transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         aria-hidden="true"
       >

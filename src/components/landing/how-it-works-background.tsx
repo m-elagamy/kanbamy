@@ -1,12 +1,17 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
 
 export default function HowItWorksBackground() {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(containerRef, { amount: "some" });
   const shouldReduceMotion = useReducedMotion();
+  const shouldAnimate = !shouldReduceMotion && isInView;
 
   return (
     <div
+      ref={containerRef}
       className="pointer-events-none absolute inset-y-0 left-[calc(50%-50vw)] right-[calc(50%-50vw)] z-0 hidden overflow-hidden sm:block"
       aria-hidden="true"
     >
@@ -14,9 +19,9 @@ export default function HowItWorksBackground() {
 
       <motion.div
         className="absolute inset-0 opacity-20 mask-[radial-gradient(ellipse_at_center,black_42%,transparent_100%)]"
-        animate={!shouldReduceMotion ? { opacity: [0.2, 0.4, 0.2] } : undefined}
+        animate={shouldAnimate ? { opacity: [0.2, 0.4, 0.2] } : undefined}
         transition={
-          !shouldReduceMotion
+          shouldAnimate
             ? { repeat: Infinity, duration: 8, ease: "easeInOut" }
             : undefined
         }
@@ -34,12 +39,12 @@ export default function HowItWorksBackground() {
           }}
           initial={{ opacity: 0, scale: 0 }}
           animate={
-            !shouldReduceMotion
+            shouldAnimate
               ? { y: [0, -10, 0], opacity: [0.25, 0.55, 0.25], scale: [1, 1.1, 1] }
               : undefined
           }
           transition={
-            !shouldReduceMotion
+            shouldAnimate
               ? {
                   repeat: Infinity,
                   duration: 4 + index * 0.5,
@@ -71,9 +76,9 @@ export default function HowItWorksBackground() {
             stroke="currentColor"
             strokeWidth="0.05"
             className="text-primary/15"
-            animate={!shouldReduceMotion ? { opacity: [0.1, 0.3, 0.1] } : undefined}
+            animate={shouldAnimate ? { opacity: [0.1, 0.3, 0.1] } : undefined}
             transition={
-              !shouldReduceMotion
+              shouldAnimate
                 ? { repeat: Infinity, duration: 6, ease: "easeInOut", delay: index }
                 : undefined
             }
