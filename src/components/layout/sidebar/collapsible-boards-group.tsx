@@ -27,6 +27,7 @@ export default function CollapsibleBoardsGroup({
           isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
         }`}
         aria-hidden={!isOpen}
+        inert={!isOpen}
       >
         <div className="overflow-hidden">{children}</div>
       </div>
