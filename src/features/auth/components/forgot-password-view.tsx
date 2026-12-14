@@ -162,8 +162,24 @@ export function ForgotPasswordView() {
         {step === "code" && (
           <form className="grid gap-4" noValidate onSubmit={verifyCode}>
             <Label className="flex items-center gap-1.5" htmlFor="reset-code"><ShieldCheck className="text-muted-foreground size-3.5" />Reset code</Label>
-            <OtpInput id="reset-code" disabled={loading} value={code} onChange={(value) => { setCode(value); validateField("code", value, verificationCodeSchema.shape.code); }} />
-            {fieldErrors.code && <p className="text-destructive text-sm">{fieldErrors.code}</p>}
+            <OtpInput
+              id="reset-code"
+              disabled={loading}
+              value={code}
+              aria-invalid={Boolean(fieldErrors.code)}
+              aria-describedby={fieldErrors.code ? "reset-code-error" : undefined}
+              onChange={(value) => {
+                setCode(value);
+                if (fieldErrors.code) {
+                  validateField("code", value, verificationCodeSchema.shape.code);
+                }
+              }}
+            />
+            {fieldErrors.code && (
+              <p id="reset-code-error" className="text-destructive text-sm">
+                {fieldErrors.code}
+              </p>
+            )}
             <Button disabled={loading}>
               {loading && <LoaderCircle className="animate-spin" />}
               Verify code

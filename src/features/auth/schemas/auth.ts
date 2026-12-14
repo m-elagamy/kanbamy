@@ -24,7 +24,8 @@ export const verificationCodeSchema = z.object({
     .string()
     .trim()
     .min(1, "Enter the verification code.")
-    .regex(/^\d+$/, "The verification code must contain numbers only."),
+    .regex(/^\d+$/, "The verification code must contain numbers only.")
+    .length(6, "Enter all 6 digits of the verification code."),
 });
 
 export function getFieldErrors(error: z.ZodError): Record<string, string> {
