@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlignLeft, ChevronRight, Clock3 } from "lucide-react";
@@ -41,12 +41,16 @@ export default function TasksList({
     updateUrlSearchParam(pathname, "task", taskId);
   };
 
-  useEffect(() => {
-    const setColumns = useColumnStore.getState().setColumns;
-    for (const [boardId, colsMap] of Object.entries(columnsByBoard)) {
-      setColumns(boardId, Object.values(colsMap));
+  const handleEditTask = (task: WorkspaceTask) => {
+    const colsMap = columnsByBoard[task.board.id];
+    if (colsMap) {
+      useColumnStore
+        .getState()
+        .setColumns(task.board.id, Object.values(colsMap));
     }
-  }, [columnsByBoard]);
+    setEditingTaskId(task.id);
+    setSelectedTaskId(null);
+  };
 
   const selectedTask = selectedTaskId
     ? items.find((item) => item.id === selectedTaskId) ?? null
@@ -176,10 +180,7 @@ export default function TasksList({
           onOpenChange={(open) => {
             if (!open) setSelectedTaskId(null);
           }}
-          onEdit={() => {
-            setEditingTaskId(selectedTask.id);
-            setSelectedTaskId(null);
-          }}
+          onEdit={() => handleEditTask(selectedTask)}
           board={{
             id: selectedTask.board.id,
             title: selectedTask.board.title,

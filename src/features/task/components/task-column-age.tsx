@@ -14,6 +14,9 @@ type TaskColumnAgeProps = {
   columnName?: string;
 };
 
+const emptySubscribe = () => () => undefined;
+const getServerSnapshot = () => null;
+
 export default function TaskColumnAge({
   columnEnteredAt,
   compact = true,
@@ -25,9 +28,9 @@ export default function TaskColumnAge({
     return getTaskAgeDays(columnEnteredAt);
   }, [columnEnteredAt]);
   const days = useSyncExternalStore(
-    () => () => undefined,
+    emptySubscribe,
     getDays,
-    () => null,
+    getServerSnapshot,
   );
 
   if (days === null || days < STALE_TASK_DAYS) return null;
