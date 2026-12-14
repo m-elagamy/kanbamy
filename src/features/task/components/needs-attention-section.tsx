@@ -138,18 +138,18 @@ function NeedsAttentionTaskCard({
             {task.title}
           </span>
         </div>
-        <div className="text-muted-foreground flex shrink-0 items-center gap-1.5 text-xs">
+        <div className="text-muted-foreground flex min-w-0 shrink-0 items-center gap-1.5 text-xs">
           <span
             className={`${boardIdentity.className} flex size-3.5 shrink-0 items-center justify-center rounded-[3px] text-[9px] leading-none font-semibold`}
             aria-hidden="true"
           >
             {boardIdentity.initial}
           </span>
-          <span className="truncate">{task.board.title}</span>
+          <span className="max-w-40 truncate">{task.board.title}</span>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-2 self-start sm:self-auto">
+      <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
         {isStale ? (
           <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
             <Clock3
@@ -161,30 +161,30 @@ function NeedsAttentionTaskCard({
               : `Stale in ${task.column.status}`}
           </span>
         ) : task.priority === "high" ? (
-          <>
-            <span
-              className="border-border/70 bg-muted/35 text-foreground/85 inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium"
-              title={`Status: ${task.column.status}`}
-            >
-              {StatusIcon && (
-                <StatusIcon
-                  size={11}
-                  color={statusOption.color}
-                  className="shrink-0"
-                  aria-hidden="true"
-                />
-              )}
-              <span className="max-w-28 truncate">{task.column.status}</span>
-            </span>
-            <span className="inline-flex items-center gap-0.5 rounded-md border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-              <SignalHigh
-                className="size-3 shrink-0 text-rose-600 dark:text-rose-400"
+          <span
+            className="border-border/70 bg-muted/35 text-foreground/85 inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 text-[11px] font-medium"
+            title={`Status: ${task.column.status}`}
+          >
+            {StatusIcon && (
+              <StatusIcon
+                size={11}
+                color={statusOption.color}
+                className="shrink-0"
                 aria-hidden="true"
               />
-              High priority
-            </span>
-          </>
+            )}
+            <span className="max-w-28 truncate">{task.column.status}</span>
+          </span>
         ) : null}
+        {task.priority === "high" && (
+          <span className="inline-flex items-center gap-0.5 rounded-md border border-rose-500/20 bg-rose-500/10 px-2 py-0.5 text-[11px] font-medium text-rose-600 dark:text-rose-400">
+            <SignalHigh
+              className="size-3 shrink-0 text-rose-600 dark:text-rose-400"
+              aria-hidden="true"
+            />
+            High priority
+          </span>
+        )}
         {canNavigateTasks ? (
           <ArrowUpRight
             className="text-muted-foreground/60 group-hover:text-primary hidden size-3.5 shrink-0 opacity-0 transition-all duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block"
