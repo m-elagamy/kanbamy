@@ -7,7 +7,7 @@ export default function Cta({ children }: { children: ReactNode }) {
   return (
     <section
       id="get-started"
-      className="bg-background border-border/50 shadow-primary/5 relative my-12 overflow-hidden rounded-2xl border p-8 sm:p-12 md:my-20 md:p-16 max-w-7xl mx-auto scroll-mt-20"
+      className="bg-background border-border/50 shadow-primary/5 relative mx-auto my-12 max-w-7xl scroll-mt-20 overflow-hidden rounded-2xl border px-6 py-9 sm:px-10 sm:py-11 md:my-20"
     >
       <Spotlight />
       <div className="cta-grid-pulse absolute inset-0">
@@ -17,11 +17,11 @@ export default function Cta({ children }: { children: ReactNode }) {
 
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* Logo/Icon */}
-        <div className="mb-8 flex items-center justify-center">
+        <div className="mb-6 flex items-center justify-center sm:mb-7">
           <div className="ring-primary/20 shadow-primary/20 dark:bg-primary/10 flex size-14 items-center justify-center rounded-full bg-white shadow-lg ring-1 transition-transform duration-300 hover:scale-110 sm:size-16">
             <span
               aria-hidden="true"
-              className="bg-[#d87943] size-7 sm:size-8"
+              className="size-7 bg-[#d87943] sm:size-8"
               style={{
                 WebkitMaskImage: "url('/brand/kanbamy.webp')",
                 maskImage: "url('/brand/kanbamy.webp')",
@@ -52,8 +52,16 @@ export default function Cta({ children }: { children: ReactNode }) {
           {children}
         </div>
 
-        <p className="text-muted-foreground mt-8 text-xs sm:mt-10">
-          100% free · No usage limits · Start organizing in seconds
+        <p className="text-muted-foreground/80 mt-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs tracking-wide sm:mt-12">
+          <span>100% free</span>
+          <span aria-hidden="true" className="text-[#d87943]/80">
+            ·
+          </span>
+          <span>No usage limits</span>
+          <span aria-hidden="true" className="text-[#d87943]/80">
+            ·
+          </span>
+          <span>Start organizing in seconds</span>
         </p>
       </div>
     </section>
