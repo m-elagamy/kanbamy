@@ -25,6 +25,7 @@ type TaskModalProps = {
   mode: FormMode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
+  onSuccess?: () => void;
 };
 
 const TaskModal = ({
@@ -35,6 +36,7 @@ const TaskModal = ({
   mode,
   open: controlledOpen,
   onOpenChange,
+  onSuccess,
 }: TaskModalProps) => {
   const [localOpen, setLocalOpen] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
@@ -78,6 +80,7 @@ const TaskModal = ({
             columnId={columnId}
             boardId={formBoardId}
             onClose={() => setOpen(false)}
+            onSuccess={onSuccess}
             task={task}
             formMode={mode}
           />

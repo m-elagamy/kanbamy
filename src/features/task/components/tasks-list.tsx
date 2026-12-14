@@ -200,9 +200,9 @@ export default function TasksList({
           onOpenChange={(open) => {
             if (!open) {
               setEditingTaskId(null);
-              router.refresh();
             }
           }}
+          onSuccess={() => router.refresh()}
         />
       )}
     </>

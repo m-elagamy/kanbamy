@@ -22,6 +22,7 @@ type UseTaskFormStateOptions = {
   columnId?: string;
   boardId?: string;
   onClose: () => void;
+  onSuccess?: () => void;
 };
 
 function resolveBoardId(
@@ -46,6 +47,7 @@ export function useTaskFormState({
   columnId,
   boardId,
   onClose,
+  onSuccess,
 }: UseTaskFormStateOptions) {
   const columns = useColumnStore(
     useShallow((state) => {
@@ -138,7 +140,10 @@ export function useTaskFormState({
     task,
     formMode,
     columnId,
-    onClose,
+    onClose: () => {
+      onSuccess?.();
+      onClose();
+    },
     validateBeforeSubmit,
   });
 

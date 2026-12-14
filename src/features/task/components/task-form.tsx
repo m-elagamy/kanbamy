@@ -22,12 +22,14 @@ type TaskFormProps = {
   columnId?: string;
   boardId?: string;
   onClose: () => void;
+  onSuccess?: () => void;
 };
 
 const TaskForm = ({
   formMode,
   task,
   onClose,
+  onSuccess,
   columnId,
   boardId,
 }: TaskFormProps) => {
@@ -68,6 +70,7 @@ const TaskForm = ({
     columnId,
     boardId,
     onClose,
+    onSuccess,
   });
 
   const hasNoColumns = showColumnSelector && columnOptions.length === 0;

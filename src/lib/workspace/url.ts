@@ -40,7 +40,7 @@ export function updateUrlSearchParam(
   value: string | null | undefined,
 ): void {
   const params = new URLSearchParams(window.location.search);
-  if (value) {
+  if (value !== undefined && value !== null && value !== "") {
     params.set(key, value);
   } else {
     params.delete(key);
