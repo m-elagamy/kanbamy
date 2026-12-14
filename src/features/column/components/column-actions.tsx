@@ -87,8 +87,6 @@ const ColumnActions = ({
 
     setIsLoading("column", "updating", true, columnId);
 
-    setIsMainDropdownOpen(false);
-
     try {
       const result = await updateColumnAction(columnId, updates);
       if (!result.success || !result.fields) {
@@ -103,6 +101,7 @@ const ColumnActions = ({
       handleOnError(error, "Failed to update column");
     } finally {
       setIsLoading("column", "updating", false, columnId);
+      setIsMainDropdownOpen(false);
     }
   };
 
