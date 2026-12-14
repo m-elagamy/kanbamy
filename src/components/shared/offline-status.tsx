@@ -40,7 +40,7 @@ export default function OfflineStatus() {
           dismissible: false,
           position: "top-center",
           className:
-            "min-w-[360px] max-w-[calc(100vw-2rem)] border-amber-500/30 border-l-4 border-l-amber-500 bg-background/95 shadow-lg shadow-amber-950/10 backdrop-blur",
+            "w-[min(360px,calc(100vw-2rem))] border-amber-500/30 border-l-4 border-l-amber-500 bg-background/95 shadow-lg shadow-amber-950/10 backdrop-blur",
           classNames: {
             title: "text-amber-500 font-semibold",
             description: "text-muted-foreground mt-1 leading-5",
