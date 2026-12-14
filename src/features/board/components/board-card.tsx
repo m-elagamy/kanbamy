@@ -57,7 +57,7 @@ export default function BoardCard({
         href={buildBoardUrl(basePath, board.id)}
         className="flex h-full flex-col gap-3 p-4"
       >
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-2 [@media(hover:none)]:pr-8">
           <div className="min-w-0">
             <div className="flex min-w-0 items-center gap-2">
               <span
@@ -90,7 +90,7 @@ export default function BoardCard({
           </div>
 
           <ArrowUpRight
-            className="text-muted-foreground group-hover:text-primary h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="text-muted-foreground group-hover:text-primary mr-1 h-4 w-4 shrink-0 transition-all duration-200 group-focus-within:opacity-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-0 [@media(hover:none)]:hidden"
             aria-hidden="true"
           />
         </div>

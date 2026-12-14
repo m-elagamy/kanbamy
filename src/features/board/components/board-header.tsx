@@ -205,7 +205,7 @@ const BoardHeader = ({
             )}
           </div>
           <div className="shrink-0">
-            <BoardActions board={currentBoard} />
+            <BoardActions board={currentBoard} showAddColumn />
           </div>
         </div>
       </div>

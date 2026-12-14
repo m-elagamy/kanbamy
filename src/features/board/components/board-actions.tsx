@@ -40,6 +40,7 @@ const ColumnModal = dynamic(
 type BoardActionsProps = {
   board: BoardSummary;
   isSidebarTrigger?: boolean;
+  showAddColumn?: boolean;
 };
 
 export function BoardActionsTrigger({
@@ -64,6 +65,7 @@ export function BoardActionsTrigger({
 export default function BoardActions({
   board,
   isSidebarTrigger,
+  showAddColumn = false,
 }: Readonly<BoardActionsProps>) {
   const router = useRouter();
   const params = useParams();
@@ -125,7 +127,7 @@ export default function BoardActions({
         side={isSidebarTrigger && !isMobile ? "right" : "bottom"}
         align={isSidebarTrigger ? "start" : "end"}
       >
-        {!isSidebarTrigger && (
+        {showAddColumn && (
           <DropdownMenuItem
             className="h-8 gap-2 px-2 py-1.5 cursor-pointer"
             onSelect={() => setIsAddColumnOpen(true)}
@@ -195,7 +197,7 @@ export default function BoardActions({
           isPending={isPending}
         />
       )}
-      {board.id && isAddColumnOpen && (
+      {showAddColumn && board.id && isAddColumnOpen && (
         <ColumnModal
           boardId={board.id}
           open={isAddColumnOpen}
