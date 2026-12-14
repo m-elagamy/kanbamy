@@ -9,7 +9,7 @@ import ThemeToggleButton from "./theme-toggle-button";
 export default function Header() {
   return (
     <HeaderScrollShell>
-      <div className="flex items-center gap-3">
+      <div className="flex min-w-0 items-center gap-3">
         <KanbanLogo size="pill" glow="none" className="mx-0 shrink-0" />
         <span
           aria-hidden="true"
@@ -17,7 +17,7 @@ export default function Header() {
         />
         <HeaderNav />
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1 sm:gap-2">
         <Suspense fallback={<GitHubStarsFallback />}>
           <GitHubStarsLink />
         </Suspense>

@@ -48,7 +48,7 @@ export default function Cta({ children }: { children: ReactNode }) {
           without the clutter.
         </p>
 
-        <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+        <div className="flex flex-row items-start justify-center gap-2.5 sm:gap-3">
           {children}
         </div>
 
@@ -76,12 +76,18 @@ export function CtaSectionButtons({ isSignedIn }: { isSignedIn: boolean }) {
           variant="cta-section"
           size="lg"
           isSignedIn={isSignedIn}
+          className="max-sm:h-9 max-sm:px-4"
         />
       </div>
       {!isSignedIn && (
         <div className="relative flex flex-col items-center gap-2">
           <div className="transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none">
-            <CtaButton variant="demo" size="lg" isSignedIn={false} />
+            <CtaButton
+              variant="demo"
+              size="lg"
+              isSignedIn={false}
+              className="max-sm:h-9 max-sm:px-4"
+            />
           </div>
           <span className="text-muted-foreground flex items-center gap-1 text-xs leading-4 whitespace-nowrap sm:absolute sm:top-full sm:mt-2">
             <Zap

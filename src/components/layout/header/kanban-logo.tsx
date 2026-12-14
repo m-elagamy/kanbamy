@@ -23,8 +23,8 @@ const logoSizeStyles = {
     text: "text-base sm:text-lg md:text-xl",
   },
   pill: {
-    icon: "size-6",
-    text: "text-base",
+    icon: "size-5 sm:size-6",
+    text: "text-[15px] sm:text-base",
   },
 } as const;
 

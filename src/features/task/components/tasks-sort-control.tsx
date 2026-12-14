@@ -158,7 +158,7 @@ export default function TasksSortControl({
       {canClear && (
         <button
           type="button"
-          className="bg-background text-muted-foreground border-border hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring absolute -top-2 -right-2 z-20 flex size-5 items-center justify-center rounded-full border shadow-sm transition-colors focus-visible:ring-2"
+          className="bg-background text-muted-foreground border-border hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring absolute -top-2 -right-2 z-20 flex size-5 items-center justify-center rounded-full border shadow-sm transition-colors after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:outline-none md:after:hidden"
           aria-label="Reset sort order"
           title="Reset sort order"
           onPointerDown={(event) => {

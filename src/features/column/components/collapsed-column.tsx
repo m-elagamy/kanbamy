@@ -85,7 +85,7 @@ export default function CollapsedColumn({
       <div className="flex flex-col items-center gap-2">
         <button
           type="button"
-          className="text-muted-foreground/40 hover:text-muted-foreground relative flex size-6 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 active:cursor-grabbing md:after:hidden"
+          className="text-muted-foreground/40 hover:text-muted-foreground focus-visible:ring-ring relative flex size-6 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 focus-visible:ring-2 active:cursor-grabbing md:after:hidden"
           aria-label="Drag to reorder column"
           {...attributes}
           {...listeners}
@@ -117,7 +117,7 @@ export default function CollapsedColumn({
       <button
         type="button"
         onClick={onExpand}
-        className="text-muted-foreground hover:text-foreground flex flex-1 cursor-pointer items-center justify-center py-4 text-xs font-semibold tracking-wider uppercase transition-colors outline-none [writing-mode:vertical-rl] rotate-180"
+        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex flex-1 cursor-pointer items-center justify-center rounded-md py-4 text-xs font-semibold tracking-wider uppercase transition-colors outline-none focus-visible:ring-2 [writing-mode:vertical-rl] rotate-180"
         title={`Click to expand ${columnStatus}`}
       >
         <span className="truncate max-h-52">{columnStatus}</span>

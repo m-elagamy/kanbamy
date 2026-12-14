@@ -135,7 +135,7 @@ const TaskCard = ({
   }, [isFocused]);
 
   const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter") {
+    if (event.target === event.currentTarget && event.key === "Enter") {
       event.preventDefault();
       openTask();
     }
@@ -164,6 +164,7 @@ const TaskCard = ({
         )}
         ref={setCardRef}
         style={style}
+        role={columnId ? "button" : undefined}
         tabIndex={columnId ? 0 : -1}
         aria-label={
           columnId ? `${task.title}. Press Enter to open.` : undefined
