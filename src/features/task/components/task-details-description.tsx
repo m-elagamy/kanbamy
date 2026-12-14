@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { AlignLeft, Check, Copy, Loader2, Pencil } from "lucide-react";
+import { Check, Copy, Loader2, NotebookPen, Pencil } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -249,14 +249,19 @@ export function TaskDetailsDescription({
         <button
           type="button"
           onClick={startEditing}
-          className="text-muted-foreground/60 hover:text-muted-foreground group flex w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-3 text-left text-sm transition-colors hover:border-border/80 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="group border-border/60 bg-muted/15 hover:border-primary/35 hover:bg-muted/25 focus-visible:ring-ring flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed px-4 py-7 text-center transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
-          <AlignLeft
-            size={15}
-            className="text-muted-foreground/40 group-hover:text-muted-foreground/70 transition-colors"
-            aria-hidden="true"
-          />
-          <span className="italic">Add description or notes...</span>
+          <span className="border-border/60 bg-background/80 text-muted-foreground/75 group-hover:border-primary/30 group-hover:text-primary flex size-9 items-center justify-center rounded-lg border shadow-2xs transition-colors">
+            <NotebookPen className="size-4" aria-hidden="true" />
+          </span>
+          <div className="space-y-0.5">
+            <p className="text-foreground/80 group-hover:text-foreground text-sm font-medium transition-colors">
+              No description yet
+            </p>
+            <p className="text-muted-foreground/70 text-xs">
+              Click to add notes or markdown details
+            </p>
+          </div>
         </button>
       )}
     </div>
