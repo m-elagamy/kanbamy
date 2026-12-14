@@ -71,8 +71,14 @@ export function SignInView() {
 
     window.sessionStorage.removeItem("oauth-notice");
     const timeout = window.setTimeout(() => {
+      const providerLabel =
+        provider === "github"
+          ? "GitHub"
+          : provider === "google"
+            ? "Google"
+            : "Social";
       setOauthNotice(
-        `${provider === "github" ? "GitHub" : "Social"} sign-in was cancelled. You can choose another method.`,
+        `${providerLabel} sign-in was cancelled. You can choose another method.`,
       );
     }, 0);
 
@@ -190,7 +196,9 @@ export function SignInView() {
               error={emailError}
               onChange={(value) => {
                 setEmail(value);
-                validateField("email", value, emailPasswordSchema.shape.email);
+                if (emailError) {
+                  validateField("email", value, emailPasswordSchema.shape.email);
+                }
               }}
             />
             <AuthPasswordField
@@ -200,11 +208,13 @@ export function SignInView() {
               forgotPassword={() => router.push("/forgot-password")}
               onChange={(value) => {
                 setPassword(value);
-                validateField(
-                  "password",
-                  value,
-                  emailPasswordSchema.shape.password,
-                );
+                if (passwordError) {
+                  validateField(
+                    "password",
+                    value,
+                    emailPasswordSchema.shape.password,
+                  );
+                }
               }}
             />
             <Button className="h-10" disabled={loading}>

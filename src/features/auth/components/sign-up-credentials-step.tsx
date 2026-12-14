@@ -25,8 +25,29 @@ export function SignUpCredentialsStep({ email, password, errors, loading, provid
       <SocialAuthButtons loading={loading} provider={provider} onProvider={onProvider} />
       <p className="text-muted-foreground before:bg-border flex items-center gap-3 text-sm before:h-px before:flex-1 after:h-px after:flex-1">or continue with email</p>
       <form className="grid gap-4" noValidate onSubmit={onSubmit}>
-        <AuthEmailField id="sign-up-email" value={email} error={errors.email} onChange={(value) => { onEmailChange(value); onValidate("email", value, emailPasswordSchema.shape.email); }} />
-        <AuthPasswordField id="sign-up-password" value={password} error={errors.password} autoComplete="new-password" onChange={(value) => { onPasswordChange(value); onValidate("password", value, emailPasswordSchema.shape.password); }} />
+        <AuthEmailField
+          id="sign-up-email"
+          value={email}
+          error={errors.email}
+          onChange={(value) => {
+            onEmailChange(value);
+            if (errors.email) {
+              onValidate("email", value, emailPasswordSchema.shape.email);
+            }
+          }}
+        />
+        <AuthPasswordField
+          id="sign-up-password"
+          value={password}
+          error={errors.password}
+          autoComplete="new-password"
+          onChange={(value) => {
+            onPasswordChange(value);
+            if (errors.password) {
+              onValidate("password", value, emailPasswordSchema.shape.password);
+            }
+          }}
+        />
         <div id="clerk-captcha" />
         <Button disabled={loading}>
           {loading && <Loader className="animate-spin" />}
