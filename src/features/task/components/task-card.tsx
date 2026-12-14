@@ -11,6 +11,7 @@ import { useTaskStore } from "@/features/task/stores/task.store";
 import PrioritySelector from "./priority-selector";
 import TagBadge from "@/components/shared/tag-badge";
 import { cn } from "@/lib/utils";
+import { updateUrlSearchParam } from "@/lib/workspace/url";
 import { getTaskTagOption } from "@/features/task/data/task-tags";
 import TaskColumnAge from "./task-column-age";
 import { Check, CheckCircle2, GripVertical } from "lucide-react";
@@ -75,9 +76,7 @@ const TaskCard = ({
   const openTask = () => {
     if (!columnId || isDragging) return;
     setSelectedTaskId(task.id);
-    const params = new URLSearchParams(window.location.search);
-    params.set("focus", task.id);
-    window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
+    updateUrlSearchParam(pathname, "focus", task.id);
   };
   const {
     attributes,

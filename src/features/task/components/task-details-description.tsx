@@ -16,6 +16,7 @@ type TaskDetailsDescriptionProps = {
   boardTitle?: string;
   boardDescription?: string;
   isSheetOpen: boolean;
+  onDescriptionUpdated?: (description: string) => void;
 };
 
 export function TaskDetailsDescription({
@@ -24,6 +25,7 @@ export function TaskDetailsDescription({
   boardTitle,
   boardDescription,
   isSheetOpen,
+  onDescriptionUpdated,
 }: TaskDetailsDescriptionProps) {
   const { copied, copy } = useCopyToClipboard({
     errorMessage: "Failed to copy description",
@@ -39,7 +41,7 @@ export function TaskDetailsDescription({
     startEditing,
     cancelEditing,
     save,
-  } = useTaskInlineDescription({ task, columnId });
+  } = useTaskInlineDescription({ task, columnId, onDescriptionUpdated });
 
   const { isImprovingDescription, handleImproveDescription } =
     useWritingImprovement({

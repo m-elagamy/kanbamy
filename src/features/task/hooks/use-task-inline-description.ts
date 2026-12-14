@@ -7,11 +7,13 @@ import { useTaskFieldUpdate } from "./use-task-field-update";
 interface UseTaskInlineDescriptionProps {
   task: ClientTask;
   columnId?: string | null;
+  onDescriptionUpdated?: (description: string) => void;
 }
 
 export function useTaskInlineDescription({
   task,
   columnId,
+  onDescriptionUpdated,
 }: UseTaskInlineDescriptionProps) {
   const [prevTask, setPrevTask] = useState({
     id: task.id,
@@ -25,6 +27,8 @@ export function useTaskInlineDescription({
   const { updateField, isUpdating: isSaving } = useTaskFieldUpdate({
     task,
     columnId,
+    onFieldUpdated: (_field, value) =>
+      onDescriptionUpdated?.((value as string) ?? ""),
   });
 
   if (

@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import type { ClientTask } from "@/lib/types";
+import type { SimplifiedColumn } from "@/features/column/types";
 import {
   Sheet,
   SheetContent,
@@ -11,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import {
+  ArrowUpRight,
   CalendarDays,
   Check,
   CheckCircle2,
@@ -24,7 +27,10 @@ import TagBadge from "@/components/shared/tag-badge";
 import TaskDevShortcuts from "./task-dev-shortcuts";
 import { TaskDetailsProperties } from "./task-details-properties";
 import { TaskDetailsDescription } from "./task-details-description";
-import { useTaskDetailsSheet } from "@/features/task/hooks/use-task-details-sheet";
+import {
+  useTaskDetailsSheet,
+  type TaskDetailsBoardContext,
+} from "@/features/task/hooks/use-task-details-sheet";
 import type { PriorityValue } from "./priority-selector";
 import {
   formatFullCreatedDate,
@@ -38,6 +44,9 @@ type TaskDetailsSheetProps = {
   onOpenChange: (open: boolean) => void;
   onEdit: () => void;
   isCompleted?: boolean;
+  board?: TaskDetailsBoardContext;
+  columns?: Record<string, SimplifiedColumn>;
+  onMutate?: () => void;
 };
 
 export default function TaskDetailsSheet({
@@ -47,6 +56,9 @@ export default function TaskDetailsSheet({
   onOpenChange,
   onEdit,
   isCompleted: initialIsCompleted = false,
+  board,
+  columns: columnsProp,
+  onMutate,
 }: TaskDetailsSheetProps) {
   const {
     liveTask,
@@ -61,6 +73,7 @@ export default function TaskDetailsSheet({
     isUpdating,
     isUpdatingField,
     updateField,
+    handleDescriptionUpdated,
     confirmDelete,
     setConfirmDelete,
     copiedLink,
@@ -76,6 +89,9 @@ export default function TaskDetailsSheet({
     onOpenChange,
     onEdit,
     isCompleted: initialIsCompleted,
+    board,
+    columns: columnsProp,
+    onMutate,
   });
 
   return (
@@ -101,6 +117,21 @@ export default function TaskDetailsSheet({
               </SheetClose>
 
               <div className="flex shrink-0 items-center gap-1.5">
+                {board?.href && (
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="sm"
+                    className="text-muted-foreground hover:text-foreground h-8 gap-1 px-2.5 text-xs font-medium"
+                    title={`Open in ${board.title}`}
+                  >
+                    <Link href={board.href}>
+                      <span className="max-w-28 truncate">{board.title}</span>
+                      <ArrowUpRight size={13} aria-hidden="true" />
+                    </Link>
+                  </Button>
+                )}
+
                 <Button
                   variant="ghost"
                   size="icon"
@@ -207,6 +238,7 @@ export default function TaskDetailsSheet({
                 boardTitle={boardTitle}
                 boardDescription={boardDescription}
                 isSheetOpen={open}
+                onDescriptionUpdated={handleDescriptionUpdated}
               />
             </div>
           </div>

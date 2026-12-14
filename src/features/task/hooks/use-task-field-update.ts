@@ -19,11 +19,16 @@ export interface UpdateFieldOptions {
 interface UseTaskFieldUpdateProps {
   task: ClientTask;
   columnId?: string | null;
+  onFieldUpdated?: <K extends UpdatableTaskField>(
+    field: K,
+    value: ClientTask[K],
+  ) => void;
 }
 
 export function useTaskFieldUpdate({
   task,
   columnId,
+  onFieldUpdated,
 }: UseTaskFieldUpdateProps) {
   const [isUpdating, setIsUpdating] = useState(false);
 
@@ -91,6 +96,7 @@ export function useTaskFieldUpdate({
       }
 
       useTaskStore.getState().updateTask(task.id, { [field]: value });
+      onFieldUpdated?.(field, value);
 
       if (showToast && successMessage) {
         toast.success(successMessage);
