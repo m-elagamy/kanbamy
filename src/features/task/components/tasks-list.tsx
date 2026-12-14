@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlignLeft, ChevronRight, Clock3 } from "lucide-react";
 import type { WorkspaceTask } from "@/lib/types";
@@ -12,9 +13,12 @@ import columnStatusOptions from "@/features/column/data/column-status-options";
 import PrioritySelector from "./priority-selector";
 import { getTaskAgeDays } from "@/features/task/utils/task-helpers";
 import TagBadge from "@/components/shared/tag-badge";
-import TaskDetailsSheet from "./task-details-sheet";
 import TaskModal from "./task-modal";
 import { useColumnStore } from "@/features/column/stores/column.store";
+
+const TaskDetailsSheet = dynamic(() => import("./task-details-sheet"), {
+  ssr: false,
+});
 
 interface TasksListProps {
   items: WorkspaceTask[];

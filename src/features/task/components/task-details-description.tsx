@@ -1,14 +1,58 @@
 "use client";
 
 import { type RefObject, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { AlignLeft, Check, Copy, Loader2, Pencil } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useTaskInlineDescription } from "@/features/task/hooks/use-task-inline-description";
 import { useWritingImprovement } from "@/features/ai/hooks/use-writing-improvement";
-import RichDescription from "./rich-description";
-import MarkdownTextarea from "./markdown-textarea";
+
+const RichDescription = dynamic(() => import("./rich-description"), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-16 space-y-2 rounded-lg bg-muted/25 p-3">
+      <Skeleton className="h-3.5 w-3/4 bg-muted/60" />
+      <Skeleton className="h-3.5 w-1/2 bg-muted/50" />
+    </div>
+  ),
+});
+
+const MarkdownTextarea = dynamic(() => import("./markdown-textarea"), {
+  ssr: false,
+  loading: () => (
+    <div className="space-y-1.5" aria-hidden="true">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-6 w-28 rounded-md bg-muted/60" />
+          <Skeleton className="h-3.5 w-12 bg-muted/50" />
+        </div>
+      </div>
+
+      <div className="border-border/80 bg-input/20 rounded-lg border shadow-2xs">
+        <div className="border-border/60 bg-muted/20 flex items-center justify-between gap-2 border-b px-2 py-1">
+          <div className="flex items-center gap-0.5">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Skeleton key={index} className="size-6 rounded bg-muted/50" />
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Skeleton className="h-5 w-16 rounded bg-muted/50" />
+            <Skeleton className="h-3 w-11 bg-muted/40" />
+          </div>
+        </div>
+
+        <div className="min-h-[240px] space-y-2.5 p-3 sm:min-h-[300px]">
+          <Skeleton className="h-3.5 w-4/5 bg-muted/55" />
+          <Skeleton className="h-3.5 w-3/5 bg-muted/45" />
+          <Skeleton className="h-3.5 w-2/5 bg-muted/35" />
+        </div>
+      </div>
+    </div>
+  ),
+});
 
 type TaskDetailsDescriptionProps = {
   task: ClientTask;
