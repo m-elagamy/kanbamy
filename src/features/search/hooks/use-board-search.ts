@@ -208,7 +208,7 @@ export function useBoardSearch({
           }
         } catch {
           if (!cancelled) {
-            if (scope === "workspace") {
+            if (scope === "workspace" && isBoardTab) {
               setBoardSearch({
                 key: boardSearchKey,
                 items: [],
@@ -216,13 +216,14 @@ export function useBoardSearch({
                 totalCount: 0,
                 error: "Search failed. Please try again.",
               });
+            } else {
+              setTaskSearch({
+                key: taskSearchKey,
+                items: [],
+                nextCursor: null,
+                error: "Search failed. Please try again.",
+              });
             }
-            setTaskSearch({
-              key: taskSearchKey,
-              items: [],
-              nextCursor: null,
-              error: "Search failed. Please try again.",
-            });
           }
         }
       },
@@ -405,10 +406,9 @@ export function useBoardSearch({
   ]);
 
   const handleCloseAutoFocus = (event: Event) => {
-    event.preventDefault();
-    triggerRef.current?.focus();
     const pendingTask = pendingTaskRef.current;
     if (pendingTask) {
+      event.preventDefault();
       pendingTaskRef.current = null;
       useTaskStore.setState((state) => {
         if (!state.tasks[pendingTask.id]) {
@@ -426,6 +426,8 @@ export function useBoardSearch({
     }
     setQuery("");
     setActiveTab("boards");
+    setBoardSearch(null);
+    setTaskSearch(null);
   };
 
   const isPending = Boolean(open && canSearch && !currentSearch);
