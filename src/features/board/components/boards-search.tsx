@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { LoaderCircle, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { hasOpenDialog, isEditableTarget } from "@/lib/utils/keyboard";
 
 export default function BoardsSearch() {
   const pathname = usePathname();
@@ -49,14 +50,14 @@ export default function BoardsSearch() {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      const el = e.target as HTMLElement | null;
       if (
+        e.defaultPrevented ||
         e.key !== "/" ||
         e.metaKey ||
         e.ctrlKey ||
         e.altKey ||
-        el?.isContentEditable ||
-        /^(INPUT|TEXTAREA|SELECT)$/.test(el?.tagName ?? "")
+        isEditableTarget(e.target) ||
+        hasOpenDialog()
       ) {
         return;
       }

@@ -18,6 +18,7 @@ import {
 } from "@/features/task/actions/task";
 import handleOnError from "@/lib/utils/handle-on-error";
 import { updateUrlSearchParam } from "@/lib/workspace/url";
+import { isEditableTarget } from "@/lib/utils/keyboard";
 
 export type TaskDetailsBoardContext = {
   id: string;
@@ -202,19 +203,20 @@ export function useTaskDetailsSheet({
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || confirmDelete) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
       if (
-        target?.tagName === "INPUT" ||
-        target?.tagName === "TEXTAREA" ||
-        target?.isContentEditable
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        isEditableTarget(event.target)
       ) {
         return;
       }
 
-      if (event.key === "e" || event.key === "E") {
+      if (event.key.toLowerCase() === "e") {
         event.preventDefault();
         handleEdit();
       }
@@ -223,7 +225,7 @@ export function useTaskDetailsSheet({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- React Compiler handles handleEdit stability
-  }, [open]);
+  }, [open, confirmDelete]);
 
   return {
     liveTask,
