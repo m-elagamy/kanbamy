@@ -166,7 +166,7 @@ export const updateTaskAction = withActionGuard(
 
   const taskUpdates = {
     ...(titleChanged && { title }),
-    ...(descriptionChanged && { description }),
+    ...(descriptionChanged && { description: description ?? "" }),
     ...(priorityChanged && { priority }),
     ...(tagsChanged && { tags }),
   };

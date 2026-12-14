@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import Link from "next/link";
 import type { ClientTask } from "@/lib/types";
 import type { SimplifiedColumn } from "@/features/column/types";
@@ -94,12 +95,20 @@ export default function TaskDetailsSheet({
     onMutate,
   });
 
+  const cancelDescriptionEditRef = useRef<(() => void) | null>(null);
+
   return (
     <>
       <Sheet open={open} onOpenChange={handleOpenChange}>
         <SheetContent
           side="right"
           hideClose
+          onEscapeKeyDown={(event) => {
+            if (cancelDescriptionEditRef.current) {
+              event.preventDefault();
+              cancelDescriptionEditRef.current();
+            }
+          }}
           className="border-border bg-background flex h-full max-h-dvh w-full flex-col gap-0 overflow-hidden border-s p-0 shadow-2xl sm:max-w-lg md:max-w-xl lg:max-w-2xl"
         >
           <SheetHeader className="border-border/80 shrink-0 border-b px-4 py-2.5 sm:px-6">
@@ -238,6 +247,7 @@ export default function TaskDetailsSheet({
                 boardTitle={boardTitle}
                 boardDescription={boardDescription}
                 isSheetOpen={open}
+                cancelEditRef={cancelDescriptionEditRef}
                 onDescriptionUpdated={handleDescriptionUpdated}
               />
             </div>

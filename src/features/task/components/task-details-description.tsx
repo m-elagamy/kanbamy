@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { type RefObject, useEffect } from "react";
 import { AlignLeft, Check, Copy, Loader2, Pencil } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ type TaskDetailsDescriptionProps = {
   boardTitle?: string;
   boardDescription?: string;
   isSheetOpen: boolean;
+  cancelEditRef?: RefObject<(() => void) | null>;
   onDescriptionUpdated?: (description: string) => void;
 };
 
@@ -25,6 +26,7 @@ export function TaskDetailsDescription({
   boardTitle,
   boardDescription,
   isSheetOpen,
+  cancelEditRef,
   onDescriptionUpdated,
 }: TaskDetailsDescriptionProps) {
   const { copied, copy } = useCopyToClipboard({
@@ -36,8 +38,8 @@ export function TaskDetailsDescription({
     value: draft,
     isSaving,
     hasDescription,
+    hasChanges,
     setValue: setDraft,
-    setIsEditing,
     startEditing,
     cancelEditing,
     save,
@@ -56,9 +58,17 @@ export function TaskDetailsDescription({
 
   useEffect(() => {
     if (!isSheetOpen) {
-      setIsEditing(false);
+      cancelEditing();
     }
-  }, [isSheetOpen, setIsEditing]);
+  }, [isSheetOpen, cancelEditing]);
+
+  useEffect(() => {
+    if (!cancelEditRef) return;
+    cancelEditRef.current = isEditing && !isSaving ? cancelEditing : null;
+    return () => {
+      cancelEditRef.current = null;
+    };
+  }, [cancelEditRef, isEditing, isSaving, cancelEditing]);
 
   const handleCopy = async () => {
     if (!task.description) return;
@@ -143,22 +153,20 @@ export function TaskDetailsDescription({
             </span>
 
             <div className="ml-auto flex items-center gap-2">
-              {hasDescription && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isSaving}
-                  onClick={cancelEditing}
-                  className="h-8 cursor-pointer px-3 text-xs"
-                >
-                  Cancel
-                </Button>
-              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={isSaving}
+                onClick={cancelEditing}
+                className="h-8 cursor-pointer px-3 text-xs"
+              >
+                Cancel
+              </Button>
               <Button
                 type="button"
                 size="sm"
-                disabled={isSaving || !draft.trim()}
+                disabled={isSaving || !hasChanges}
                 onClick={() => void save()}
                 className="h-8 cursor-pointer gap-1.5 px-3 text-xs font-medium"
               >

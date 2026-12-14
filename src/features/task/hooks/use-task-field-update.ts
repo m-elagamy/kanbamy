@@ -73,9 +73,7 @@ export function useTaskFieldUpdate({
       field === "description"
         ? ((value as string | null) ?? "")
         : (task.description ?? "");
-    if (resolvedDesc) {
-      formData.append("description", resolvedDesc);
-    }
+    formData.append("description", resolvedDesc);
     formData.append(
       "priority",
       field === "priority" ? (value as ClientTask["priority"]) : task.priority,
