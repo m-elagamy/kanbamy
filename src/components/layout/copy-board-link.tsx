@@ -47,13 +47,16 @@ export default function CopyBoardLink() {
           size="icon"
           className="text-muted-foreground hover:text-foreground size-10 cursor-pointer md:size-8"
           onClick={() => copy(window.location.href)}
-          aria-label="Copy board link"
+          aria-label={copied ? "Link copied" : "Copy board link"}
         >
           {copied ? (
             <Check className="size-4 text-emerald-500" aria-hidden="true" />
           ) : (
             <Link2 className="size-4" aria-hidden="true" />
           )}
+          <span className="sr-only" role="status">
+            {copied ? "Board link copied" : ""}
+          </span>
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
