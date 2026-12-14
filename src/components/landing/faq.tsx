@@ -61,7 +61,7 @@ export default function FAQ() {
           FAQ
         </Badge>
       </div>
-      <div className="mb-12 flex flex-col items-center justify-center gap-4 text-center md:mb-16">
+      <div className="mb-8 flex flex-col items-center justify-center gap-4 text-center md:mb-16">
         <h2 className="text-gradient text-3xl font-bold tracking-tighter md:text-4xl lg:text-5xl">
           Frequently Asked Questions
         </h2>
@@ -77,10 +77,10 @@ export default function FAQ() {
               value={`item-${index}`}
               className="border-border/50 bg-card/30 hover:bg-card/50 rounded-lg border px-4 transition-all duration-200 last:border-b"
             >
-              <AccordionTrigger className="text-left text-base font-semibold hover:no-underline">
+              <AccordionTrigger className="text-left text-sm font-medium hover:no-underline sm:text-base sm:font-semibold">
                 {faq.question}
               </AccordionTrigger>
-              <AccordionContent className="text-muted-foreground text-base leading-relaxed">
+              <AccordionContent className="text-muted-foreground text-sm leading-relaxed sm:text-[15px]">
                 {faq.answer}
               </AccordionContent>
             </AccordionItem>
