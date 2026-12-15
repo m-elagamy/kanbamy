@@ -8,17 +8,21 @@ import {
   KeyboardSensor,
   MouseSensor,
   TouchSensor,
+  defaultDropAnimationSideEffects,
   useSensor,
   useSensors,
-  type DragStartEvent,
-  type DragOverEvent,
   type DragEndEvent,
+  type DragOverEvent,
+  type DragStartEvent,
+  type DropAnimation,
 } from "@dnd-kit/core";
 import { sortableKeyboardCoordinates } from "@dnd-kit/sortable";
 import TaskCard from "@/features/task/components/task-card";
 import ColumnDragOverlay from "@/features/column/components/column-drag-overlay";
 import useDndHandlers from "@/features/task/hooks/use-dnd-handlers";
 import useColumnDndHandlers from "@/features/column/hooks/use-column-dnd-handlers";
+import { useTaskStore } from "@/features/task/stores/task.store";
+import { findColumnIdByTaskId } from "@/features/task/utils/task-helpers";
 import {
   dndAnnouncements,
   screenReaderInstructions,
@@ -33,6 +37,7 @@ type DndProviderProps = {
 import {
   DndActiveDragTypeContext,
   DndIsOverTaskContext,
+  DndOverColumnIdContext,
   DndTaskMoveSuccessContext,
   DndTaskMoveSuccessTriggerContext,
 } from "./dnd-context";
@@ -44,6 +49,28 @@ const isColumnDrag = (event: { active: { data: { current?: unknown } } }) =>
 const isOverTaskTarget = (event: { over: { data: { current?: unknown } } | null }) =>
   (event.over?.data.current as { type?: string } | undefined)?.type === "task";
 
+const dropAnimation: DropAnimation = {
+  duration: 200,
+  easing: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+  sideEffects: defaultDropAnimationSideEffects({
+    styles: {
+      active: {
+        opacity: "0",
+      },
+    },
+  }),
+};
+
+const resolveOverColumnId = (event: DragOverEvent): string | null => {
+  if (!event.over) return null;
+  const overId = String(event.over.id);
+  if (isOverTaskTarget(event)) {
+    const { columnTaskIds } = useTaskStore.getState();
+    return findColumnIdByTaskId(columnTaskIds, overId) ?? null;
+  }
+  return overId;
+};
+
 export const DndProvider = ({ children, boardId }: DndProviderProps) => {
   use(browser());
   const [recentlyMovedTaskId, setRecentlyMovedTaskId] = useState<string | null>(
@@ -53,6 +80,7 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
     "task" | "column" | null
   >(null);
   const [isOverTask, setIsOverTask] = useState(false);
+  const [overColumnId, setOverColumnId] = useState<string | null>(null);
   const showTaskMoveSuccess = useCallback((taskId: string) => {
     setRecentlyMovedTaskId(taskId);
   }, []);
@@ -61,7 +89,7 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
     if (!recentlyMovedTaskId) return;
     const timeout = window.setTimeout(
       () => setRecentlyMovedTaskId(null),
-      1200,
+      480,
     );
     return () => window.clearTimeout(timeout);
   }, [recentlyMovedTaskId]);
@@ -72,7 +100,7 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
     handleDragOver: handleTaskDragOver,
     handleDragEnd: handleTaskDragEnd,
     handleDragCancel: handleTaskDragCancel,
-  } = useDndHandlers(showTaskMoveSuccess);
+  } = useDndHandlers();
 
   const {
     activeColumn,
@@ -107,10 +135,12 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
     if (isColumnDrag(event)) {
       setActiveDragType("column");
       setIsOverTask(false);
+      setOverColumnId(null);
       handleColumnDragStart(event);
     } else {
       setActiveDragType("task");
       setIsOverTask(false);
+      setOverColumnId(null);
       handleTaskDragStart(event);
     }
   };
@@ -118,12 +148,14 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
   const handleDragOver = (event: DragOverEvent) => {
     if (isColumnDrag(event)) return;
     setIsOverTask(isOverTaskTarget(event));
+    setOverColumnId(resolveOverColumnId(event));
     handleTaskDragOver(event);
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     setActiveDragType(null);
     setIsOverTask(false);
+    setOverColumnId(null);
     if (isColumnDrag(event)) {
       handleColumnDragEnd(event);
     } else {
@@ -134,6 +166,7 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
   const handleDragCancel = () => {
     setActiveDragType(null);
     setIsOverTask(false);
+    setOverColumnId(null);
     handleTaskDragCancel();
     handleColumnDragCancel();
   };
@@ -153,15 +186,17 @@ export const DndProvider = ({ children, boardId }: DndProviderProps) => {
     >
       <DndActiveDragTypeContext.Provider value={activeDragType}>
         <DndIsOverTaskContext.Provider value={isOverTask}>
-          <DndTaskMoveSuccessTriggerContext.Provider value={showTaskMoveSuccess}>
-            <DndTaskMoveSuccessContext.Provider value={recentlyMovedTaskId}>
-              {children}
-            </DndTaskMoveSuccessContext.Provider>
-          </DndTaskMoveSuccessTriggerContext.Provider>
+          <DndOverColumnIdContext.Provider value={overColumnId}>
+            <DndTaskMoveSuccessTriggerContext.Provider value={showTaskMoveSuccess}>
+              <DndTaskMoveSuccessContext.Provider value={recentlyMovedTaskId}>
+                {children}
+              </DndTaskMoveSuccessContext.Provider>
+            </DndTaskMoveSuccessTriggerContext.Provider>
+          </DndOverColumnIdContext.Provider>
         </DndIsOverTaskContext.Provider>
       </DndActiveDragTypeContext.Provider>
       {createPortal(
-        <DragOverlay>
+        <DragOverlay dropAnimation={dropAnimation}>
           {activeTask && <TaskCard task={activeTask} isDragging />}
           {activeColumn && <ColumnDragOverlay column={activeColumn} boardId={boardId} />}
         </DragOverlay>,

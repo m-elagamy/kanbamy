@@ -13,9 +13,7 @@ import useTaskStateComparison from "./use-task-position-comparison";
 import handleOnError from "@/lib/utils/handle-on-error";
 import useLoadingStore from "@/lib/stores/loading";
 
-type TaskMoveSuccessHandler = (taskId: string) => void;
-
-const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
+const useDndHandlers = () => {
   const dragOperationRef = useRef<string | null>(null);
   const {
     getTask,
@@ -131,7 +129,6 @@ const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
                   .getState()
                   .updateTask(activeId, result.fields);
               }
-              onTaskMoveSuccess?.(activeId);
               useTaskStore.getState().clearSnapshot(operationId);
             }
           })

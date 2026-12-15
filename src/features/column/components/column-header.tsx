@@ -38,17 +38,23 @@ export default function ColumnHeader({
 
   return (
     <CardHeader className="bg-muted/30 dark:bg-muted/20 sticky top-0 z-5 flex flex-row items-center justify-between gap-2 border-b p-4 pb-3!">
-      <CardTitle className="flex min-w-0 flex-1 items-center gap-2 text-sm text-ellipsis whitespace-nowrap">
+      <CardTitle
+        className={clsx(
+          "flex min-w-0 flex-1 items-center gap-2 text-sm text-ellipsis whitespace-nowrap select-none",
+          dragHandleProps &&
+            "focus-visible:ring-ring cursor-grab touch-none rounded outline-none focus-visible:ring-2 active:cursor-grabbing",
+        )}
+        aria-label={dragHandleProps ? `${columnStatus}. Drag to reorder column.` : undefined}
+        {...(dragHandleProps ? dragHandleProps.attributes : {})}
+        {...(dragHandleProps ? dragHandleProps.listeners : {})}
+      >
         {dragHandleProps && (
-          <button
-            type="button"
-            className="text-muted-foreground/50 hover:text-muted-foreground focus-visible:ring-ring relative -ml-2 flex size-7 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 md:after:hidden focus-visible:ring-2 active:cursor-grabbing"
-            aria-label="Drag to reorder column"
-            {...dragHandleProps.attributes}
-            {...dragHandleProps.listeners}
+          <span
+            aria-hidden="true"
+            className="text-muted-foreground/40 group-hover/column:text-muted-foreground/75 -ml-1.5 flex size-5 shrink-0 items-center justify-center transition-colors"
           >
             <GripVertical size={14} />
-          </button>
+          </span>
         )}
         <span className="relative flex min-w-0 flex-1 items-center gap-2">
           <span className="relative flex size-4 shrink-0 items-center justify-center">
