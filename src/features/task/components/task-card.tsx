@@ -219,27 +219,29 @@ const TaskCard = ({
             </span>
           )}
           <div className="min-w-0 flex-1 space-y-1">
-            <h3
-              className={cn(
-                "text-sm leading-5 font-semibold transition-colors duration-150",
-                !isAnyDragActive &&
-                  "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
-                isCardActive && "text-primary font-bold",
-                isCompleted
-                  ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
-                  : "text-foreground",
-                task.title.length > 30 && "line-clamp-2",
-              )}
-              title={task.title}
-            >
+            <div className="flex items-start gap-1.5">
               {isCompleted && (
                 <CheckCircle2
-                  className="animate-in fade-in zoom-in-75 mr-1 inline-flex size-4 translate-y-0.5 text-emerald-600/80 duration-200 dark:text-emerald-400/80"
+                  className="animate-in fade-in zoom-in-75 mt-0.5 size-4 shrink-0 text-emerald-600/80 duration-200 dark:text-emerald-400/80"
                   aria-hidden="true"
                 />
               )}
-              {task.title}
-            </h3>
+              <h3
+                className={cn(
+                  "min-w-0 text-sm leading-5 font-semibold transition-colors duration-150",
+                  !isAnyDragActive &&
+                    "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
+                  isCardActive && "text-primary font-bold",
+                  isCompleted
+                    ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
+                    : "text-foreground",
+                  task.title.length > 30 && "line-clamp-2",
+                )}
+                title={task.title}
+              >
+                {task.title}
+              </h3>
+            </div>
             {task.description && (
               <p className="text-muted-foreground line-clamp-1 text-xs leading-4">
                 {task.description}
