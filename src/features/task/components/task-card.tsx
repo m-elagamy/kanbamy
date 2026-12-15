@@ -14,11 +14,8 @@ import { cn } from "@/lib/utils";
 import { updateUrlSearchParam } from "@/lib/workspace/url";
 import { getTaskTagOption } from "@/features/task/data/task-tags";
 import TaskColumnAge from "./task-column-age";
-import { Check, CheckCircle2, GripVertical } from "lucide-react";
-import {
-  DndActiveDragTypeContext,
-  DndTaskMoveSuccessContext,
-} from "@/providers/dnd-context";
+import { CheckCircle2, GripVertical } from "lucide-react";
+import { DndActiveDragTypeContext } from "@/providers/dnd-context";
 
 type TaskCardProps = {
   task: ClientTask;
@@ -71,8 +68,6 @@ const TaskCard = ({
   const isUpdating = useLoadingStore((state) =>
     state.isLoading("task", "updating", task.id),
   );
-  const recentlyMovedTaskId = useContext(DndTaskMoveSuccessContext);
-  const showMoveSuccess = columnId && recentlyMovedTaskId === task.id;
   const openTask = () => {
     if (!columnId || isDragging) return;
     setSelectedTaskId(task.id);
@@ -145,12 +140,13 @@ const TaskCard = ({
           "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out",
           "hover:-translate-y-0.5 hover:border-primary/45 hover:bg-accent/25 hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30",
           "focus-visible:ring-2 focus-visible:ring-ring",
-          isSortableDragging &&
-            "scale-[0.98] border-dashed border-primary/40 bg-primary/[0.04] opacity-65",
+          !isDragging &&
+            isSortableDragging &&
+            "scale-[0.98] border-dashed border-primary/40 bg-primary/[0.04] opacity-40",
           isDragging &&
-            "z-50 scale-[1.02] cursor-grabbing border-primary/50 bg-card ring-2 ring-primary/20 shadow-xl",
+            "z-50 rotate-[1.5deg] scale-[1.02] cursor-grabbing border-primary/50 bg-card ring-2 ring-primary/25 shadow-xl",
           isDropTarget &&
-            "border-primary/45 bg-primary/[0.03] ring-1 ring-primary/20 after:absolute after:-top-2 after:right-3 after:left-3 after:h-px after:rounded-full after:bg-primary/60",
+            "border-primary/45 bg-primary/[0.03] ring-1 ring-primary/20 before:absolute before:-top-[11px] before:left-2.5 before:size-2 before:rounded-full before:bg-primary after:absolute after:-top-2 after:right-3 after:left-3 after:h-0.5 after:rounded-full after:bg-primary/90",
           isCardActive &&
             "z-10 -translate-y-0.5 border-primary/80 ring-1 ring-primary/40 ring-offset-1 ring-offset-background bg-primary/[0.03] dark:bg-primary/[0.06] shadow-md shadow-primary/10",
         )}
@@ -204,14 +200,6 @@ const TaskCard = ({
                     />
                   )}
                   {task.title}
-                  {showMoveSuccess && !isCompleted && (
-                    <span
-                      className="task-move-success ml-1 inline-flex translate-y-0.5 text-emerald-600 dark:text-emerald-400"
-                      aria-label="Task moved successfully"
-                    >
-                      <Check size={15} strokeWidth={2.5} aria-hidden="true" />
-                    </span>
-                  )}
                 </h3>
               </div>
               {task.description && (
