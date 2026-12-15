@@ -99,7 +99,13 @@ export default function TaskDetailsSheet({
 
   return (
     <>
-      <Sheet open={open} onOpenChange={handleOpenChange}>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 z-40 bg-black/20 transition-opacity duration-300 ${
+          open ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <Sheet open={open} onOpenChange={handleOpenChange} modal={false}>
         <SheetContent
           side="right"
           hideClose
@@ -109,7 +115,13 @@ export default function TaskDetailsSheet({
               cancelDescriptionEditRef.current();
             }
           }}
-          className="border-border bg-background flex h-full max-h-dvh w-full flex-col gap-0 overflow-hidden border-s p-0 shadow-2xl sm:max-w-lg md:max-w-xl lg:max-w-2xl"
+          onPointerDownOutside={(event) => {
+            const target = event.target as HTMLElement | null;
+            if (target?.closest("[data-task-card]")) {
+              event.preventDefault();
+            }
+          }}
+          className="border-border bg-background flex h-full max-h-dvh w-full flex-col gap-0 overflow-hidden border-s p-0 shadow-2xl sm:inset-y-3 sm:right-3 sm:h-[calc(100dvh-1.5rem)] sm:max-w-lg sm:rounded-xl sm:border sm:border-border/80 sm:shadow-[0_24px_64px_-16px_rgba(0,0,0,0.45)] md:max-w-xl lg:max-w-2xl"
         >
           <SheetHeader className="border-border/80 shrink-0 border-b px-4 py-2.5 sm:px-6">
             <div className="flex items-center justify-between gap-3">

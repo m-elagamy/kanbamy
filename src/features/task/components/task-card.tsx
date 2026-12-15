@@ -43,6 +43,38 @@ const getPriorityBorderClass = (priority: string, isHoverable: boolean) => {
   return classes[priority as keyof typeof classes] ?? "border-s-border/70";
 };
 
+const getPrioritySheenClasses = (priority: string, isActive: boolean) => {
+  const classes = {
+    high: {
+      hairline: isActive ? "via-destructive/75" : "via-destructive/55",
+      glow: isActive
+        ? "from-destructive/[0.06] via-destructive/[0.015] h-10"
+        : "from-destructive/[0.035] via-destructive/[0.008] h-8",
+    },
+    medium: {
+      hairline: isActive ? "via-amber-500/75" : "via-amber-500/55",
+      glow: isActive
+        ? "from-amber-500/[0.06] via-amber-500/[0.015] h-10"
+        : "from-amber-500/[0.035] via-amber-500/[0.008] h-8",
+    },
+    low: {
+      hairline: isActive ? "via-sky-400/75" : "via-sky-400/55",
+      glow: isActive
+        ? "from-sky-400/[0.06] via-sky-400/[0.015] h-10"
+        : "from-sky-400/[0.035] via-sky-400/[0.008] h-8",
+    },
+  };
+
+  return (
+    classes[priority as keyof typeof classes] ?? {
+      hairline: isActive ? "via-primary/75" : "via-primary/55",
+      glow: isActive
+        ? "from-primary/[0.06] via-primary/[0.015] h-10"
+        : "from-primary/[0.035] via-primary/[0.008] h-8",
+    }
+  );
+};
+
 const TaskCard = ({
   task,
   columnId,
@@ -146,6 +178,7 @@ const TaskCard = ({
   };
 
   const isHoverable = !isAnyDragActive && !isDragSource && !isDragging;
+  const prioritySheen = getPrioritySheenClasses(task.priority, isCardActive);
   const cardClassName = cn(
     "group/task relative touch-manipulation rounded-lg border px-3 py-2.5 shadow-xs outline-none",
     columnId && !isDragging && !isDropTarget && "task-card-content-visibility",
@@ -162,11 +195,12 @@ const TaskCard = ({
       "z-50 rotate-[0.6deg] scale-[1.015] cursor-grabbing border-t-primary/35 border-e-primary/35 border-b-primary/35 bg-card/80 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_22px_52px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md",
     isDropTarget && "border-primary/35 bg-primary/[0.02]",
     isCardActive &&
-      "z-10 -translate-y-0.5 border-primary/80 bg-primary/[0.03] ring-1 ring-primary/40 ring-offset-1 ring-offset-background shadow-md shadow-primary/10 dark:bg-primary/[0.06]",
+      "z-10 shadow-md shadow-black/10 dark:shadow-black/40",
   );
 
   return (
     <div
+      data-task-card={columnId ? "true" : undefined}
       className={cardClassName}
       ref={setCardRef}
       style={style}
@@ -192,14 +226,29 @@ const TaskCard = ({
         </div>
       )}
 
-      {/* Overhead light sheen on hover */}
-      {isHoverable && (
+      {/* Overhead light sheen on hover / active */}
+      {(isHoverable || isCardActive) && (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden rounded-lg opacity-0 transition-opacity duration-300 group-hover/task:opacity-100"
+          className={cn(
+            "pointer-events-none absolute inset-0 overflow-hidden rounded-lg transition-opacity duration-300",
+            isCardActive
+              ? "opacity-100"
+              : "opacity-0 group-hover/task:opacity-100",
+          )}
         >
-          <div className="via-primary/65 absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent" />
-          <div className="from-primary/[0.06] via-primary/[0.015] h-14 bg-linear-to-b to-transparent" />
+          <div
+            className={cn(
+              "h-px bg-linear-to-r from-transparent to-transparent",
+              prioritySheen.hairline,
+            )}
+          />
+          <div
+            className={cn(
+              "bg-linear-to-b to-transparent",
+              prioritySheen.glow,
+            )}
+          />
         </div>
       )}
 
@@ -231,7 +280,6 @@ const TaskCard = ({
                   "min-w-0 text-sm leading-5 font-semibold transition-colors duration-150",
                   !isAnyDragActive &&
                     "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
-                  isCardActive && "text-primary font-bold",
                   isCompleted
                     ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
                     : "text-foreground",

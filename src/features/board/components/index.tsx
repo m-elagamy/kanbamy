@@ -87,6 +87,21 @@ export default function BoardLayout({
   const selectedTask = useTaskStore((state) =>
     selectedTaskId ? state.tasks[selectedTaskId] : null,
   );
+  const [cachedSelectedTask, setCachedSelectedTask] = useState(selectedTask);
+
+  if (selectedTask && cachedSelectedTask !== selectedTask) {
+    setCachedSelectedTask(selectedTask);
+  }
+
+  useEffect(() => {
+    if (selectedTask || !cachedSelectedTask) return;
+    const timeout = window.setTimeout(() => {
+      setCachedSelectedTask(null);
+    }, 320);
+    return () => window.clearTimeout(timeout);
+  }, [selectedTask, cachedSelectedTask]);
+
+  const activeDetailTask = selectedTask ?? cachedSelectedTask;
   const editingTask = useTaskStore((state) =>
     editingTaskId ? state.tasks[editingTaskId] : null,
   );
@@ -285,10 +300,10 @@ export default function BoardLayout({
         initialColumns={initialBoard.columns}
         filters={filters}
       />
-      {selectedTask && (
+      {activeDetailTask && (
         <TaskDetailSheet
-          task={selectedTask}
-          columnId={selectedTask.columnId}
+          task={activeDetailTask}
+          columnId={activeDetailTask.columnId}
           open={Boolean(selectedTaskId)}
           onOpenChange={handleDetailOpenChange}
           onEdit={handleEditFromDetail}
