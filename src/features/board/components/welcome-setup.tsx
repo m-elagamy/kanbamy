@@ -143,7 +143,7 @@ export default function WelcomeSetup({
                 <label
                   key={id}
                   className={cn(
-                    "focus-within:ring-ring group relative flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-[border-color,background-color,box-shadow,transform] duration-200 outline-none focus-within:ring-offset-0 motion-reduce:transition-none",
+                    "focus-within:ring-ring has-[:focus-visible]:ring-2 group relative flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition-[border-color,background-color,box-shadow,transform] duration-200 outline-none focus-within:ring-offset-0 motion-reduce:transition-none",
                     active
                       ? "border-primary/35 bg-primary/[0.07] shadow-primary/80 shadow-[0_12px_30px_-24px]"
                       : "border-border/70 bg-background/70 hover:border-primary/25 hover:bg-card/70 hover:-translate-y-0.5 hover:shadow-md",

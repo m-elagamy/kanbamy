@@ -10,3 +10,4 @@ export const DndActiveDragTypeContext = createContext<"task" | "column" | null>(
   null,
 );
 export const DndIsOverTaskContext = createContext<boolean>(false);
+export const DndOverColumnIdContext = createContext<string | null>(null);

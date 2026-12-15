@@ -34,6 +34,25 @@ export function buildPaginatedUrl({
   return `${basePath}${search ? `?${search}` : ""}`;
 }
 
+export function updateUrlSearchParam(
+  pathname: string,
+  key: string,
+  value: string | null | undefined,
+): void {
+  const params = new URLSearchParams(window.location.search);
+  if (value !== undefined && value !== null && value !== "") {
+    params.set(key, value);
+  } else {
+    params.delete(key);
+  }
+  const query = params.toString();
+  window.history.replaceState(
+    null,
+    "",
+    query ? `${pathname}?${query}` : pathname,
+  );
+}
+
 export function buildTasksUrl(
   basePath: string,
   filter: TasksFilter = "all",

@@ -508,43 +508,38 @@
 
 .board-lane-task-drop-target {
   outline: 1px dashed
-    color-mix(in oklab, var(--column-drop-color) 58%, transparent);
+    color-mix(in oklab, var(--column-drop-color) 38%, transparent);
   outline-offset: -5px;
-  background-color: color-mix(
-    in oklab,
-    var(--column-drop-color) 7%,
-    transparent
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--column-drop-color) 4%, var(--background)) 0%,
+    color-mix(in oklab, var(--column-drop-color) 1.5%, var(--background)) 42%,
+    var(--background) 100%
   );
 }
 
 .dark .board-lane-task-drop-target {
-  outline-color: color-mix(in oklab, var(--column-drop-color) 34%, transparent);
-  background-color: color-mix(
-    in oklab,
-    var(--column-drop-color) 4%,
-    transparent
+  outline-color: color-mix(in oklab, var(--column-drop-color) 30%, transparent);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--column-drop-color) 3%, var(--background)) 0%,
+    color-mix(in oklab, var(--column-drop-color) 1%, var(--background)) 42%,
+    var(--background) 100%
   );
 }
 
 @keyframes task-move-success {
   0% {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-
-  20% {
     opacity: 1;
-    transform: scale(1.08);
   }
 
   100% {
-    opacity: 0.4;
-    transform: scale(1);
+    opacity: 0;
   }
 }
 
 .task-move-success {
-  animation: task-move-success 1200ms ease-out both;
+  animation: task-move-success 450ms ease-out both;
 }
 
 .task-card-content-visibility {

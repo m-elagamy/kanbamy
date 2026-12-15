@@ -45,15 +45,23 @@ export default function Pagination({
       aria-label={ariaLabel}
       className={`${className} flex shrink-0 items-center justify-center gap-1`}
     >
-      <Link
-        href={hrefForPage(currentPage - 1)}
-        aria-disabled={currentPage <= 1}
-        tabIndex={currentPage <= 1 ? -1 : undefined}
-        className={`mr-1 flex size-8 items-center justify-center rounded-md ${currentPage <= 1 ? "text-muted-foreground/40 pointer-events-none" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"}`}
-        aria-label="Previous page"
-      >
-        <ChevronLeft className="size-4" aria-hidden="true" />
-      </Link>
+      {currentPage <= 1 ? (
+        <span
+          aria-disabled="true"
+          className="text-muted-foreground/40 mr-1 flex size-8 items-center justify-center rounded-md"
+          aria-label="Previous page"
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </span>
+      ) : (
+        <Link
+          href={hrefForPage(currentPage - 1)}
+          className="text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring mr-1 flex size-8 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          aria-label="Previous page"
+        >
+          <ChevronLeft className="size-4" aria-hidden="true" />
+        </Link>
+      )}
       {pageItems.map((item) =>
         typeof item === "number" ? (
           <Link
@@ -61,7 +69,7 @@ export default function Pagination({
             href={hrefForPage(item)}
             aria-current={item === currentPage ? "page" : undefined}
             aria-label={`Page ${item}`}
-            className={`flex size-8 items-center justify-center rounded-md text-sm transition-colors ${item === currentPage ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"}`}
+            className={`focus-visible:ring-ring flex size-8 items-center justify-center rounded-md text-sm transition-colors focus-visible:ring-2 focus-visible:outline-none ${item === currentPage ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"}`}
           >
             {item}
           </Link>
@@ -75,15 +83,23 @@ export default function Pagination({
           </span>
         ),
       )}
-      <Link
-        href={hrefForPage(currentPage + 1)}
-        aria-disabled={currentPage >= totalPages}
-        tabIndex={currentPage >= totalPages ? -1 : undefined}
-        className={`ml-1 flex size-8 items-center justify-center rounded-md ${currentPage >= totalPages ? "text-muted-foreground/40 pointer-events-none" : "text-muted-foreground hover:bg-accent hover:text-accent-foreground transition-colors"}`}
-        aria-label="Next page"
-      >
-        <ChevronRight className="size-4" aria-hidden="true" />
-      </Link>
+      {currentPage >= totalPages ? (
+        <span
+          aria-disabled="true"
+          className="text-muted-foreground/40 ml-1 flex size-8 items-center justify-center rounded-md"
+          aria-label="Next page"
+        >
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </span>
+      ) : (
+        <Link
+          href={hrefForPage(currentPage + 1)}
+          className="text-muted-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring ml-1 flex size-8 items-center justify-center rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          aria-label="Next page"
+        >
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </Link>
+      )}
     </nav>
   );
 }

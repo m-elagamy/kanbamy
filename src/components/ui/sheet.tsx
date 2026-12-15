@@ -77,7 +77,7 @@ function SheetContent({
       >
         {children}
         {!hideClose && (
-          <SheetPrimitive.Close className="ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-accent-foreground absolute top-4 right-4 rounded-xs opacity-70 transition-opacity hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none">
+          <SheetPrimitive.Close className="ring-offset-background data-[state=open]:bg-accent data-[state=open]:text-accent-foreground absolute top-3.5 right-3.5 flex size-7 items-center justify-center rounded-xs opacity-70 transition-opacity after:absolute after:-inset-2 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none md:after:hidden">
             {closeIcon ?? <XIcon className="size-4" />}
             <span className="sr-only">Close</span>
           </SheetPrimitive.Close>

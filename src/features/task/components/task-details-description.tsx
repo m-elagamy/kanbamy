@@ -1,14 +1,58 @@
 "use client";
 
-import { useEffect } from "react";
-import { AlignLeft, Check, Copy, Loader2, Pencil } from "lucide-react";
+import { type RefObject, useEffect } from "react";
+import dynamic from "next/dynamic";
+import { Check, Copy, Loader2, NotebookPen, Pencil } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useTaskInlineDescription } from "@/features/task/hooks/use-task-inline-description";
 import { useWritingImprovement } from "@/features/ai/hooks/use-writing-improvement";
-import RichDescription from "./rich-description";
-import MarkdownTextarea from "./markdown-textarea";
+
+const RichDescription = dynamic(() => import("./rich-description"), {
+  ssr: false,
+  loading: () => (
+    <div className="min-h-16 space-y-2 rounded-lg bg-muted/25 p-3">
+      <Skeleton className="h-3.5 w-3/4 bg-muted/60" />
+      <Skeleton className="h-3.5 w-1/2 bg-muted/50" />
+    </div>
+  ),
+});
+
+const MarkdownTextarea = dynamic(() => import("./markdown-textarea"), {
+  ssr: false,
+  loading: () => (
+    <div className="space-y-1.5" aria-hidden="true">
+      <div className="flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Skeleton className="h-6 w-28 rounded-md bg-muted/60" />
+          <Skeleton className="h-3.5 w-12 bg-muted/50" />
+        </div>
+      </div>
+
+      <div className="border-border/80 bg-input/20 rounded-lg border shadow-2xs">
+        <div className="border-border/60 bg-muted/20 flex items-center justify-between gap-2 border-b px-2 py-1">
+          <div className="flex items-center gap-0.5">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <Skeleton key={index} className="size-6 rounded bg-muted/50" />
+            ))}
+          </div>
+          <div className="flex items-center gap-1.5">
+            <Skeleton className="h-5 w-16 rounded bg-muted/50" />
+            <Skeleton className="h-3 w-11 bg-muted/40" />
+          </div>
+        </div>
+
+        <div className="min-h-[240px] space-y-2.5 p-3 sm:min-h-[300px]">
+          <Skeleton className="h-3.5 w-4/5 bg-muted/55" />
+          <Skeleton className="h-3.5 w-3/5 bg-muted/45" />
+          <Skeleton className="h-3.5 w-2/5 bg-muted/35" />
+        </div>
+      </div>
+    </div>
+  ),
+});
 
 type TaskDetailsDescriptionProps = {
   task: ClientTask;
@@ -16,6 +60,8 @@ type TaskDetailsDescriptionProps = {
   boardTitle?: string;
   boardDescription?: string;
   isSheetOpen: boolean;
+  cancelEditRef?: RefObject<(() => void) | null>;
+  onDescriptionUpdated?: (description: string) => void;
 };
 
 export function TaskDetailsDescription({
@@ -24,6 +70,8 @@ export function TaskDetailsDescription({
   boardTitle,
   boardDescription,
   isSheetOpen,
+  cancelEditRef,
+  onDescriptionUpdated,
 }: TaskDetailsDescriptionProps) {
   const { copied, copy } = useCopyToClipboard({
     errorMessage: "Failed to copy description",
@@ -34,12 +82,12 @@ export function TaskDetailsDescription({
     value: draft,
     isSaving,
     hasDescription,
+    hasChanges,
     setValue: setDraft,
-    setIsEditing,
     startEditing,
     cancelEditing,
     save,
-  } = useTaskInlineDescription({ task, columnId });
+  } = useTaskInlineDescription({ task, columnId, onDescriptionUpdated });
 
   const { isImprovingDescription, handleImproveDescription } =
     useWritingImprovement({
@@ -54,9 +102,17 @@ export function TaskDetailsDescription({
 
   useEffect(() => {
     if (!isSheetOpen) {
-      setIsEditing(false);
+      cancelEditing();
     }
-  }, [isSheetOpen, setIsEditing]);
+  }, [isSheetOpen, cancelEditing]);
+
+  useEffect(() => {
+    if (!cancelEditRef) return;
+    cancelEditRef.current = isEditing && !isSaving ? cancelEditing : null;
+    return () => {
+      cancelEditRef.current = null;
+    };
+  }, [cancelEditRef, isEditing, isSaving, cancelEditing]);
 
   const handleCopy = async () => {
     if (!task.description) return;
@@ -141,22 +197,20 @@ export function TaskDetailsDescription({
             </span>
 
             <div className="ml-auto flex items-center gap-2">
-              {hasDescription && (
-                <Button
-                  type="button"
-                  variant="ghost"
-                  size="sm"
-                  disabled={isSaving}
-                  onClick={cancelEditing}
-                  className="h-8 cursor-pointer px-3 text-xs"
-                >
-                  Cancel
-                </Button>
-              )}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                disabled={isSaving}
+                onClick={cancelEditing}
+                className="h-8 cursor-pointer px-3 text-xs"
+              >
+                Cancel
+              </Button>
               <Button
                 type="button"
                 size="sm"
-                disabled={isSaving || !draft.trim()}
+                disabled={isSaving || !hasChanges}
                 onClick={() => void save()}
                 className="h-8 cursor-pointer gap-1.5 px-3 text-xs font-medium"
               >
@@ -195,14 +249,19 @@ export function TaskDetailsDescription({
         <button
           type="button"
           onClick={startEditing}
-          className="text-muted-foreground/60 hover:text-muted-foreground group flex w-full cursor-pointer items-center gap-2 rounded-lg border border-dashed border-border/50 bg-muted/10 px-3 py-3 text-left text-sm transition-colors hover:border-border/80 hover:bg-muted/25 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+          className="group border-border/60 bg-muted/15 hover:border-primary/35 hover:bg-muted/25 focus-visible:ring-ring flex w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed px-4 py-7 text-center transition-colors focus-visible:ring-2 focus-visible:outline-none"
         >
-          <AlignLeft
-            size={15}
-            className="text-muted-foreground/40 group-hover:text-muted-foreground/70 transition-colors"
-            aria-hidden="true"
-          />
-          <span className="italic">Add description or notes...</span>
+          <span className="border-border/60 bg-background/80 text-muted-foreground/75 group-hover:border-primary/30 group-hover:text-primary flex size-9 items-center justify-center rounded-lg border shadow-2xs transition-colors">
+            <NotebookPen className="size-4" aria-hidden="true" />
+          </span>
+          <div className="space-y-0.5">
+            <p className="text-foreground/80 group-hover:text-foreground text-sm font-medium transition-colors">
+              No description yet
+            </p>
+            <p className="text-muted-foreground/70 text-xs">
+              Click to add notes or markdown details
+            </p>
+          </div>
         </button>
       )}
     </div>

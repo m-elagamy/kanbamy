@@ -13,6 +13,7 @@ import type { BoardSearchState, TaskSearchState } from "../types";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import { TASKS_PAGE_SIZE } from "@/lib/constants";
 import { buildBoardUrl } from "@/lib/workspace/url";
+import { hasOpenDialog } from "@/lib/utils/keyboard";
 
 type UseBoardSearchOptions = {
   scope: "board" | "workspace";
@@ -86,7 +87,14 @@ export function useBoardSearch({
     if (!enableShortcut) return;
 
     const handleShortcut = (event: KeyboardEvent) => {
-      if (event.key.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey)) {
+      if (
+        event.defaultPrevented ||
+        event.shiftKey ||
+        event.altKey ||
+        event.key.toLowerCase() !== "k" ||
+        !(event.metaKey || event.ctrlKey) ||
+        (!open && hasOpenDialog())
+      ) {
         return;
       }
 
@@ -96,7 +104,7 @@ export function useBoardSearch({
 
     document.addEventListener("keydown", handleShortcut);
     return () => document.removeEventListener("keydown", handleShortcut);
-  }, [enableShortcut]);
+  }, [enableShortcut, open]);
 
   const currentSearch = isBoardTab ? currentBoardSearch : currentTaskSearch;
   const hasCurrentSearch = Boolean(currentSearch);
@@ -200,7 +208,7 @@ export function useBoardSearch({
           }
         } catch {
           if (!cancelled) {
-            if (scope === "workspace") {
+            if (scope === "workspace" && isBoardTab) {
               setBoardSearch({
                 key: boardSearchKey,
                 items: [],
@@ -208,13 +216,14 @@ export function useBoardSearch({
                 totalCount: 0,
                 error: "Search failed. Please try again.",
               });
+            } else {
+              setTaskSearch({
+                key: taskSearchKey,
+                items: [],
+                nextCursor: null,
+                error: "Search failed. Please try again.",
+              });
             }
-            setTaskSearch({
-              key: taskSearchKey,
-              items: [],
-              nextCursor: null,
-              error: "Search failed. Please try again.",
-            });
           }
         }
       },
@@ -397,10 +406,9 @@ export function useBoardSearch({
   ]);
 
   const handleCloseAutoFocus = (event: Event) => {
-    event.preventDefault();
-    triggerRef.current?.focus();
     const pendingTask = pendingTaskRef.current;
     if (pendingTask) {
+      event.preventDefault();
       pendingTaskRef.current = null;
       useTaskStore.setState((state) => {
         if (!state.tasks[pendingTask.id]) {
@@ -418,6 +426,8 @@ export function useBoardSearch({
     }
     setQuery("");
     setActiveTab("boards");
+    setBoardSearch(null);
+    setTaskSearch(null);
   };
 
   const isPending = Boolean(open && canSearch && !currentSearch);

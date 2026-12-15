@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 import type { ClientTask } from "@/lib/types";
+import type { SimplifiedColumn } from "@/features/column/types";
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { useTaskFieldUpdate } from "@/features/task/hooks/use-task-field-update";
 import { useTaskStore } from "@/features/task/stores/task.store";
@@ -16,6 +17,15 @@ import {
   updateTaskPositionAction,
 } from "@/features/task/actions/task";
 import handleOnError from "@/lib/utils/handle-on-error";
+import { updateUrlSearchParam } from "@/lib/workspace/url";
+import { isEditableTarget } from "@/lib/utils/keyboard";
+
+export type TaskDetailsBoardContext = {
+  id: string;
+  title: string;
+  description?: string | null;
+  href?: string;
+};
 
 type UseTaskDetailsSheetOptions = {
   task: ClientTask;
@@ -24,6 +34,9 @@ type UseTaskDetailsSheetOptions = {
   onOpenChange: (open: boolean) => void;
   onEdit: () => void;
   isCompleted?: boolean;
+  board?: TaskDetailsBoardContext;
+  columns?: Record<string, SimplifiedColumn>;
+  onMutate?: () => void;
 };
 
 export function useTaskDetailsSheet({
@@ -33,25 +46,38 @@ export function useTaskDetailsSheet({
   onOpenChange,
   onEdit,
   isCompleted: initialIsCompleted = false,
+  board,
+  columns: columnsProp,
+  onMutate,
 }: UseTaskDetailsSheetOptions) {
   const pathname = usePathname();
   const { copied: copiedLink, copy: copyLink } = useCopyToClipboard({
     errorMessage: "Failed to copy link",
   });
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [prevTaskProp, setPrevTaskProp] = useState(task);
+  const [localTask, setLocalTask] = useState(task);
 
-  const liveTask = useTaskStore((state) => state.tasks[task.id]) ?? task;
+  if (prevTaskProp !== task) {
+    setPrevTaskProp(task);
+    setLocalTask(task);
+  }
+
+  const storeTask = useTaskStore((state) => state.tasks[task.id]);
+  const liveTask = storeTask ?? localTask;
   const currentColumnId = liveTask.columnId || columnId;
 
-  const boardId = useBoardStore((state) => state.activeBoardId);
+  const storeBoardId = useBoardStore((state) => state.activeBoardId);
+  const boardId = board?.id ?? storeBoardId;
   const activeBoard = useBoardStore((state) =>
     boardId ? state.boards[boardId] : null,
   );
-  const columns = useColumnStore(
+  const storeColumns = useColumnStore(
     useShallow((state) =>
       boardId ? (state.columnsByBoard[boardId] ?? {}) : {},
     ),
   );
+  const columns = columnsProp ?? storeColumns;
 
   const currentColumn = currentColumnId ? columns[currentColumnId] : null;
   const currentStatus = currentColumn?.status;
@@ -77,12 +103,22 @@ export function useTaskDetailsSheet({
   const { isUpdating: isUpdatingField, updateField } = useTaskFieldUpdate({
     task: liveTask,
     columnId: currentColumnId,
+    onFieldUpdated: (field, value) => {
+      setLocalTask((prev) => ({ ...prev, [field]: value }));
+      onMutate?.();
+    },
   });
+
+  const handleDescriptionUpdated = (description: string) => {
+    setLocalTask((prev) => ({ ...prev, description }));
+    onMutate?.();
+  };
 
   const handleCopyLink = async () => {
     const url = new URL(window.location.href);
-    url.searchParams.set("focus", liveTask.id);
-    url.searchParams.delete("task");
+    if (!url.searchParams.has("task")) {
+      url.searchParams.set("focus", liveTask.id);
+    }
     await copyLink(url.toString());
   };
 
@@ -99,6 +135,7 @@ export function useTaskDetailsSheet({
         deleteTask(currentColumnId, liveTask.id);
         setConfirmDelete(false);
         onOpenChange(false);
+        onMutate?.();
       }
     } catch (error) {
       handleOnError(error, "Failed to delete task");
@@ -125,6 +162,12 @@ export function useTaskDetailsSheet({
         handleOnError(result.message, "Failed to move task");
         return;
       }
+      setLocalTask((prev) => ({
+        ...prev,
+        columnId: destinationId,
+        columnEnteredAt: new Date().toISOString(),
+        ...(result.fields ?? {}),
+      }));
       if (useBoardStore.getState().activeBoardId === boardId) {
         store.moveTaskBetweenColumns(
           liveTask.id,
@@ -135,6 +178,7 @@ export function useTaskDetailsSheet({
         );
         if (result.fields) store.updateTask(liveTask.id, result.fields);
       }
+      onMutate?.();
     } catch (error) {
       handleOnError(error, "Failed to move task");
     } finally {
@@ -143,16 +187,7 @@ export function useTaskDetailsSheet({
   };
 
   const removeFocusQueryParam = () => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.has("focus")) {
-      params.delete("focus");
-      const query = params.toString();
-      window.history.replaceState(
-        null,
-        "",
-        query ? `${pathname}?${query}` : pathname,
-      );
-    }
+    updateUrlSearchParam(pathname, "focus", null);
   };
 
   const handleOpenChange = (isOpen: boolean) => {
@@ -168,19 +203,20 @@ export function useTaskDetailsSheet({
   };
 
   useEffect(() => {
-    if (!open) return;
+    if (!open || confirmDelete) return;
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      const target = event.target as HTMLElement | null;
       if (
-        target?.tagName === "INPUT" ||
-        target?.tagName === "TEXTAREA" ||
-        target?.isContentEditable
+        event.defaultPrevented ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.altKey ||
+        isEditableTarget(event.target)
       ) {
         return;
       }
 
-      if (event.key === "e" || event.key === "E") {
+      if (event.key.toLowerCase() === "e") {
         event.preventDefault();
         handleEdit();
       }
@@ -189,21 +225,22 @@ export function useTaskDetailsSheet({
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- React Compiler handles handleEdit stability
-  }, [open]);
+  }, [open, confirmDelete]);
 
   return {
     liveTask,
     currentColumnId,
     columns,
     currentStatus,
-    boardTitle: activeBoard?.title,
-    boardDescription: activeBoard?.description ?? undefined,
+    boardTitle: board?.title ?? activeBoard?.title,
+    boardDescription: board?.description ?? activeBoard?.description ?? undefined,
     isCompleted,
     isTerminalStatus,
     isDeleting,
     isUpdating,
     isUpdatingField,
     updateField,
+    handleDescriptionUpdated,
     confirmDelete,
     setConfirmDelete,
     copiedLink,

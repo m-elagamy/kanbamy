@@ -11,6 +11,7 @@ import type {
   TasksSort,
   WorkspaceTasksPage,
 } from "@/lib/types";
+import type { SimplifiedColumn } from "@/features/column/types";
 import {
   DASHBOARD_FOCUS_PREVIEW_SIZE,
   TERMINAL_COLUMN_STATUSES,
@@ -268,4 +269,39 @@ export const getWorkspaceTasksOverviewPageForUser = async (
   }
 
   return fetchCachedWorkspaceTasksOverviewPage(userId, filter, page, limit, sort);
+};
+
+export const getWorkspaceColumnsByBoardIds = async (
+  userId: string,
+  boardIds: string[],
+): Promise<Record<string, Record<string, SimplifiedColumn>>> => {
+  const uniqueBoardIds = Array.from(new Set(boardIds)).filter(Boolean);
+  if (uniqueBoardIds.length === 0) return {};
+
+  const columns = await db.column.findMany({
+    where: {
+      boardId: { in: uniqueBoardIds },
+      board: { userId },
+    },
+    orderBy: [{ order: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      boardId: true,
+      status: true,
+      order: true,
+    },
+  });
+
+  const byBoard: Record<string, Record<string, SimplifiedColumn>> = {};
+  for (const col of columns) {
+    if (!byBoard[col.boardId]) {
+      byBoard[col.boardId] = {};
+    }
+    byBoard[col.boardId][col.id] = {
+      id: col.id,
+      status: col.status,
+      order: col.order,
+    };
+  }
+  return byBoard;
 };

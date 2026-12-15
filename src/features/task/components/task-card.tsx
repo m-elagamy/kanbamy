@@ -4,6 +4,7 @@ import { useCallback, useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { CheckCircle2, GripVertical } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import TaskActions from "./task-actions";
 import useLoadingStore from "@/lib/stores/loading";
@@ -11,13 +12,10 @@ import { useTaskStore } from "@/features/task/stores/task.store";
 import PrioritySelector from "./priority-selector";
 import TagBadge from "@/components/shared/tag-badge";
 import { cn } from "@/lib/utils";
+import { updateUrlSearchParam } from "@/lib/workspace/url";
 import { getTaskTagOption } from "@/features/task/data/task-tags";
 import TaskColumnAge from "./task-column-age";
-import { Check, CheckCircle2, GripVertical } from "lucide-react";
-import {
-  DndActiveDragTypeContext,
-  DndTaskMoveSuccessContext,
-} from "@/providers/dnd-context";
+import { DndActiveDragTypeContext } from "@/providers/dnd-context";
 
 type TaskCardProps = {
   task: ClientTask;
@@ -29,14 +27,52 @@ type TaskCardProps = {
   isDragDisabled?: boolean;
 };
 
-const getPriorityBorderClass = (priority: string) => {
+const getPriorityBorderClass = (priority: string, isHoverable: boolean) => {
   const classes = {
-    high: "border-s-2 border-s-destructive/70 hover:border-s-destructive/90",
-    medium: "border-s-2 border-s-amber-500/60 hover:border-s-amber-500/80",
-    low: "border-s-2 border-s-sky-400/55 hover:border-s-sky-400/75",
+    high: isHoverable
+      ? "border-s-2 border-s-destructive/55 hover:border-s-destructive/80"
+      : "border-s-2 border-s-destructive/55",
+    medium: isHoverable
+      ? "border-s-2 border-s-amber-500/50 hover:border-s-amber-500/75"
+      : "border-s-2 border-s-amber-500/50",
+    low: isHoverable
+      ? "border-s-2 border-s-sky-400/45 hover:border-s-sky-400/70"
+      : "border-s-2 border-s-sky-400/45",
   };
 
   return classes[priority as keyof typeof classes] ?? "border-s-border/70";
+};
+
+const getPrioritySheenClasses = (priority: string, isActive: boolean) => {
+  const classes = {
+    high: {
+      hairline: isActive ? "via-destructive/75" : "via-destructive/55",
+      glow: isActive
+        ? "from-destructive/[0.06] via-destructive/[0.015] h-10"
+        : "from-destructive/[0.035] via-destructive/[0.008] h-8",
+    },
+    medium: {
+      hairline: isActive ? "via-amber-500/75" : "via-amber-500/55",
+      glow: isActive
+        ? "from-amber-500/[0.06] via-amber-500/[0.015] h-10"
+        : "from-amber-500/[0.035] via-amber-500/[0.008] h-8",
+    },
+    low: {
+      hairline: isActive ? "via-sky-400/75" : "via-sky-400/55",
+      glow: isActive
+        ? "from-sky-400/[0.06] via-sky-400/[0.015] h-10"
+        : "from-sky-400/[0.035] via-sky-400/[0.008] h-8",
+    },
+  };
+
+  return (
+    classes[priority as keyof typeof classes] ?? {
+      hairline: isActive ? "via-primary/75" : "via-primary/55",
+      glow: isActive
+        ? "from-primary/[0.06] via-primary/[0.015] h-10"
+        : "from-primary/[0.035] via-primary/[0.008] h-8",
+    }
+  );
 };
 
 const TaskCard = ({
@@ -70,15 +106,14 @@ const TaskCard = ({
   const isUpdating = useLoadingStore((state) =>
     state.isLoading("task", "updating", task.id),
   );
-  const recentlyMovedTaskId = useContext(DndTaskMoveSuccessContext);
-  const showMoveSuccess = columnId && recentlyMovedTaskId === task.id;
+
   const openTask = () => {
     if (!columnId || isDragging) return;
     setSelectedTaskId(task.id);
-    const params = new URLSearchParams(window.location.search);
-    params.set("focus", task.id);
-    window.history.replaceState(null, "", `${pathname}?${params.toString()}`);
+    updateUrlSearchParam(pathname, "focus", task.id);
   };
+
+  const canDrag = Boolean(columnId) && !isUpdating && !isDragDisabled;
   const {
     attributes,
     listeners,
@@ -89,27 +124,25 @@ const TaskCard = ({
     isOver,
   } = useSortable({
     id: task.id,
-    disabled: isUpdating || isDragDisabled,
+    disabled: !canDrag,
     data: { type: "task" },
   });
-  const isTaskDragActive = useContext(DndActiveDragTypeContext) === "task";
+
+  const activeDragType = useContext(DndActiveDragTypeContext);
+
+  const isAnyDragActive = activeDragType !== null;
+  const isTaskDragActive = activeDragType === "task";
+  const isDragSource = !isDragging && isSortableDragging;
   const isDropTarget = isTaskDragActive && isOver && !isSortableDragging;
-  const smoothSortableTransition = transition?.replace(
-    /transform\s+[^,]+/,
-    "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-  );
-  const isDndTransitioning = Boolean(
-    transform || isSortableDragging || isTaskDragActive,
-  );
-  const style = {
-    transform: isTaskDragActive ? undefined : CSS.Transform.toString(transform),
-    transition:
-      isDndTransitioning && smoothSortableTransition
-        ? `${smoothSortableTransition}, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease`
-        : undefined,
-    opacity: isSortableDragging ? "0.65" : "1",
-    scale: isSortableDragging ? "0.98" : "1",
-  };
+  const isCardActive = !isDragSource && (isSelected || showFocus);
+
+  const style =
+    !isTaskDragActive && transform
+      ? {
+          transform: CSS.Transform.toString(transform),
+          transition,
+        }
+      : undefined;
 
   const setCardRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -136,157 +169,193 @@ const TaskCard = ({
   }, [isFocused]);
 
   const handleCardKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    if (event.key === "Enter") {
+    if (event.target === event.currentTarget && event.key === "Enter") {
       event.preventDefault();
       openTask();
+      return;
     }
+    listeners?.onKeyDown?.(event);
   };
 
-  const isCardActive = isSelected || showFocus;
+  const isHoverable = !isAnyDragActive && !isDragSource && !isDragging;
+  const prioritySheen = getPrioritySheenClasses(task.priority, isCardActive);
+  const cardClassName = cn(
+    "group/task relative touch-manipulation rounded-lg border px-3 py-2.5 shadow-xs outline-none",
+    columnId && !isDragging && !isDropTarget && "task-card-content-visibility",
+    "border-border/80 bg-card",
+    !isDragSource && getPriorityBorderClass(task.priority, isHoverable),
+    "transition-[background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out",
+    "focus-visible:ring-2 focus-visible:ring-ring",
+    columnId && !isDragging && "cursor-pointer",
+    isHoverable &&
+      "hover:-translate-y-px hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30",
+    isDragSource &&
+      "border-dashed border-primary/40 bg-primary/[0.03] shadow-none",
+    isDragging &&
+      "z-50 rotate-[0.6deg] scale-[1.015] cursor-grabbing border-t-primary/35 border-e-primary/35 border-b-primary/35 bg-card/80 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_22px_52px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md",
+    isDropTarget && "border-primary/35 bg-primary/[0.02]",
+    isCardActive &&
+      "z-10 shadow-md shadow-black/10 dark:shadow-black/40",
+  );
 
   return (
-    <>
-      <div
-        className={cn(
-          "group/task relative touch-manipulation rounded-lg border px-3 py-2 shadow-xs outline-none cursor-pointer",
-          columnId && !isDragging && "task-card-content-visibility",
-          "border-border/80 bg-card",
-          getPriorityBorderClass(task.priority),
-          "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out",
-          "hover:-translate-y-0.5 hover:border-primary/45 hover:bg-accent/25 hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30",
-          "focus-visible:ring-2 focus-visible:ring-ring",
-          isSortableDragging && "border-dashed border-primary/40 bg-primary/[0.04]",
-          isDragging &&
-            "z-50 scale-[1.02] cursor-grabbing border-primary/50 bg-card ring-2 ring-primary/20 shadow-xl",
-          isDropTarget &&
-            "border-primary/45 bg-primary/[0.03] ring-1 ring-primary/20 after:absolute after:-top-2 after:right-3 after:left-3 after:h-px after:rounded-full after:bg-primary/60",
-          isCardActive &&
-            "z-10 -translate-y-0.5 border-primary/80 ring-1 ring-primary/40 ring-offset-1 ring-offset-background bg-primary/[0.03] dark:bg-primary/[0.06] shadow-md shadow-primary/10",
-        )}
-        ref={setCardRef}
-        style={style}
-        tabIndex={columnId ? 0 : -1}
-        aria-label={
-          columnId ? `${task.title}. Press Enter to open.` : undefined
-        }
-        onClick={openTask}
-        onKeyDown={handleCardKeyDown}
-      >
+    <div
+      data-task-card={columnId ? "true" : undefined}
+      className={cardClassName}
+      ref={setCardRef}
+      style={style}
+      {...(canDrag ? attributes : {})}
+      {...(canDrag ? listeners : {})}
+      role={columnId ? "button" : undefined}
+      tabIndex={columnId ? 0 : -1}
+      aria-label={
+        columnId ? `${task.title}. Press Enter to open.` : undefined
+      }
+      onClick={openTask}
+      onKeyDown={handleCardKeyDown}
+    >
+      {/* Drop target insertion line */}
+      {isDropTarget && (
         <div
           aria-hidden="true"
-          className="via-primary/55 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent opacity-0 transition-opacity duration-200 group-hover/task:opacity-100"
-        />
-        <div className="relative z-10 space-y-1.5">
-          <div className="flex items-start gap-2">
-            {columnId && (
-              <button
-                type="button"
-                data-no-overlay
-                className="text-muted-foreground/30 group-hover/task:text-muted-foreground/70 hover:text-foreground focus-visible:ring-ring relative mt-0.5 flex size-6 shrink-0 cursor-grab touch-none items-center justify-center rounded transition-colors duration-200 outline-none after:absolute after:-inset-2 focus-visible:ring-2 active:cursor-grabbing md:after:hidden"
-                aria-label="Drag task"
-                onClick={(event) => event.stopPropagation()}
-                {...attributes}
-                {...listeners}
-              >
-                <GripVertical size={16} aria-hidden="true" />
-              </button>
+          className="pointer-events-none absolute -top-[6px] inset-x-3 z-20 flex items-center"
+        >
+          <span className="to-primary/55 h-px flex-1 bg-linear-to-r from-transparent" />
+          <span className="bg-primary/75 mx-1 size-1.5 shrink-0 rounded-full" />
+          <span className="from-primary/55 h-px flex-1 bg-linear-to-r to-transparent" />
+        </div>
+      )}
+
+      {/* Overhead light sheen on hover / active */}
+      {(isHoverable || isCardActive) && (
+        <div
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-0 overflow-hidden rounded-lg transition-opacity duration-300",
+            isCardActive
+              ? "opacity-100"
+              : "opacity-0 group-hover/task:opacity-100",
+          )}
+        >
+          <div
+            className={cn(
+              "h-px bg-linear-to-r from-transparent to-transparent",
+              prioritySheen.hairline,
             )}
-            <div className="min-w-0 flex-1 space-y-1">
-              <div className="min-w-0">
-                <h3
-                  className={cn(
-                    "text-sm leading-5 font-semibold transition-colors duration-150",
-                    "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
-                    isCardActive && "text-primary font-bold",
-                    isCompleted
-                      ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
-                      : "text-foreground",
-                    task.title.length > 30 && "line-clamp-2",
-                  )}
-                  title={task.title}
-                >
-                  {isCompleted && (
-                    <CheckCircle2
-                      className="mr-1 inline-flex size-4 translate-y-0.5 text-emerald-600/80 dark:text-emerald-400/80"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {task.title}
-                  {showMoveSuccess && !isCompleted && (
-                    <span
-                      className="task-move-success ml-1 inline-flex translate-y-0.5 text-emerald-600 dark:text-emerald-400"
-                      aria-label="Task moved successfully"
-                    >
-                      <Check size={15} strokeWidth={2.5} aria-hidden="true" />
-                    </span>
-                  )}
-                </h3>
-              </div>
-              {task.description && (
-                <p className="text-muted-foreground line-clamp-1 text-xs leading-4">
-                  {task.description}
-                </p>
-              )}
-            </div>
-            {columnId && (
-              <div
-                data-no-overlay
-                className="relative z-30 shrink-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-100 [@media(hover:hover)]:group-hover/task:opacity-100"
-                onClick={(event) => event.stopPropagation()}
-                onPointerDown={(event) => event.stopPropagation()}
-                onKeyDown={(event) => event.stopPropagation()}
-              >
-                <TaskActions
-                  task={task}
-                  columnId={columnId}
-                  onViewDetails={openTask}
-                  onEdit={() => setEditingTaskId(task.id)}
+          />
+          <div
+            className={cn(
+              "bg-linear-to-b to-transparent",
+              prioritySheen.glow,
+            )}
+          />
+        </div>
+      )}
+
+      <div
+        className={cn(
+          "relative z-10 space-y-2 transition-opacity duration-150",
+          isDragSource && "opacity-40",
+        )}
+      >
+        <div className="flex items-start gap-1.5">
+          {columnId && !isDragging && (
+            <span
+              aria-hidden="true"
+              className="text-muted-foreground/45 mt-0.5 flex w-4 shrink-0 items-center justify-center [@media(hover:hover)]:hidden"
+            >
+              <GripVertical size={14} />
+            </span>
+          )}
+          <div className="min-w-0 flex-1 space-y-1">
+            <div className="flex items-start gap-1.5">
+              {isCompleted && (
+                <CheckCircle2
+                  className="animate-in fade-in zoom-in-75 mt-0.5 size-4 shrink-0 text-emerald-600/80 duration-200 dark:text-emerald-400/80"
+                  aria-hidden="true"
                 />
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-2 pt-0.5">
-            <div className="flex min-w-0 items-center gap-1.5">
-              <PrioritySelector
-                priority={task.priority}
-                showLabel={false}
-                className="shrink-0"
-              />
-              {task.tags && task.tags.length > 0 && (
-                <div
-                  className={cn(
-                    "flex min-w-0 items-center gap-1",
-                    isCompleted && "opacity-65 transition-opacity group-hover/task:opacity-100",
-                  )}
-                >
-                  {task.tags.slice(0, 2).map((tag) => (
-                    <TagBadge key={tag} tag={tag} size="sm" />
-                  ))}
-                  {task.tags.length > 2 && (
-                    <span
-                      className="inline-flex shrink-0 items-center rounded-md border border-border/50 bg-muted/30 px-1 py-0.5 text-[0.625rem] leading-none font-normal text-muted-foreground tabular-nums"
-                      title={task.tags
-                        .slice(2)
-                        .map((tag) => getTaskTagOption(tag).label)
-                        .join(", ")}
-                    >
-                      +{task.tags.length - 2}
-                    </span>
-                  )}
-                </div>
               )}
+              <h3
+                className={cn(
+                  "min-w-0 text-sm leading-5 font-semibold transition-colors duration-150",
+                  !isAnyDragActive &&
+                    "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
+                  isCompleted
+                    ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
+                    : "text-foreground",
+                  task.title.length > 30 && "line-clamp-2",
+                )}
+                title={task.title}
+              >
+                {task.title}
+              </h3>
             </div>
+            {task.description && (
+              <p className="text-muted-foreground line-clamp-1 text-xs leading-4">
+                {task.description}
+              </p>
+            )}
+          </div>
+          {columnId && !isDragging && (
+            <div
+              data-no-overlay
+              className="relative z-30 shrink-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-100 [@media(hover:hover)]:group-hover/task:opacity-100"
+              onClick={(event) => event.stopPropagation()}
+              onMouseDown={(event) => event.stopPropagation()}
+              onPointerDown={(event) => event.stopPropagation()}
+              onKeyDown={(event) => event.stopPropagation()}
+            >
+              <TaskActions
+                task={task}
+                columnId={columnId}
+                onViewDetails={openTask}
+                onEdit={() => setEditingTaskId(task.id)}
+              />
+            </div>
+          )}
+        </div>
 
-            {showColumnAge && (
-              <div className="text-muted-foreground shrink-0 text-xs">
-                <TaskColumnAge columnEnteredAt={task.columnEnteredAt} />
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-center gap-1.5">
+            <PrioritySelector
+              priority={task.priority}
+              showLabel={false}
+              className="shrink-0"
+            />
+            {task.tags && task.tags.length > 0 && (
+              <div
+                className={cn(
+                  "flex min-w-0 items-center gap-1",
+                  isCompleted &&
+                    "opacity-65 transition-opacity group-hover/task:opacity-100",
+                )}
+              >
+                {task.tags.slice(0, 2).map((tag) => (
+                  <TagBadge key={tag} tag={tag} size="sm" />
+                ))}
+                {task.tags.length > 2 && (
+                  <span
+                    className="border-border/50 bg-muted/30 text-muted-foreground inline-flex shrink-0 items-center rounded-md border px-1 py-0.5 text-[0.625rem] leading-none font-normal tabular-nums"
+                    title={task.tags
+                      .slice(2)
+                      .map((tag) => getTaskTagOption(tag).label)
+                      .join(", ")}
+                  >
+                    +{task.tags.length - 2}
+                  </span>
+                )}
               </div>
             )}
           </div>
+
+          {showColumnAge && (
+            <div className="text-muted-foreground shrink-0 text-xs">
+              <TaskColumnAge columnEnteredAt={task.columnEnteredAt} />
+            </div>
+          )}
         </div>
       </div>
-    </>
+    </div>
   );
 };
 

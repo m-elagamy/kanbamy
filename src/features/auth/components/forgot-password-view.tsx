@@ -149,7 +149,16 @@ export function ForgotPasswordView() {
               autoComplete="email"
               placeholder="name@example.com"
               value={email}
-              onChange={(event) => { setEmail(event.target.value); validateField("email", event.target.value, emailSchemaForAuth.shape.email); }}
+              onChange={(event) => {
+                setEmail(event.target.value);
+                if (fieldErrors.email) {
+                  validateField(
+                    "email",
+                    event.target.value,
+                    emailSchemaForAuth.shape.email,
+                  );
+                }
+              }}
             />
             {fieldErrors.email && <p className="text-destructive text-sm">{fieldErrors.email}</p>}
             <Button disabled={loading}>
@@ -162,8 +171,24 @@ export function ForgotPasswordView() {
         {step === "code" && (
           <form className="grid gap-4" noValidate onSubmit={verifyCode}>
             <Label className="flex items-center gap-1.5" htmlFor="reset-code"><ShieldCheck className="text-muted-foreground size-3.5" />Reset code</Label>
-            <OtpInput id="reset-code" disabled={loading} value={code} onChange={(value) => { setCode(value); validateField("code", value, verificationCodeSchema.shape.code); }} />
-            {fieldErrors.code && <p className="text-destructive text-sm">{fieldErrors.code}</p>}
+            <OtpInput
+              id="reset-code"
+              disabled={loading}
+              value={code}
+              aria-invalid={Boolean(fieldErrors.code)}
+              aria-describedby={fieldErrors.code ? "reset-code-error" : undefined}
+              onChange={(value) => {
+                setCode(value);
+                if (fieldErrors.code) {
+                  validateField("code", value, verificationCodeSchema.shape.code);
+                }
+              }}
+            />
+            {fieldErrors.code && (
+              <p id="reset-code-error" className="text-destructive text-sm">
+                {fieldErrors.code}
+              </p>
+            )}
             <Button disabled={loading}>
               {loading && <LoaderCircle className="animate-spin" />}
               Verify code
@@ -177,7 +202,7 @@ export function ForgotPasswordView() {
         {step === "password" && (
           <form className="grid gap-4" noValidate onSubmit={resetPassword}>
             <Label className="flex items-center gap-1.5" htmlFor="new-password"><LockKeyhole className="text-muted-foreground size-3.5" />New password</Label>
-            <div className="relative"><Input className="border-border bg-background/80 h-10 pr-10 shadow-xs dark:bg-input/50" id="new-password" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="••••••••" value={password} onChange={(event) => { setPassword(event.target.value); validateField("password", event.target.value, emailPasswordSchema.shape.password); }} /><Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary absolute top-1/2 right-0 size-9 -translate-y-1/2" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((current) => !current)}>{showPassword ? <EyeOff /> : <Eye />}</Button></div>
+            <div className="relative"><Input className="border-border bg-background/80 h-10 pr-10 shadow-xs dark:bg-input/50" id="new-password" type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="••••••••" value={password} onChange={(event) => { setPassword(event.target.value); if (fieldErrors.password) { validateField("password", event.target.value, emailPasswordSchema.shape.password); } }} /><Button type="button" variant="ghost" size="icon" className="text-muted-foreground hover:text-primary absolute top-1/2 right-0 size-9 -translate-y-1/2" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((current) => !current)}>{showPassword ? <EyeOff /> : <Eye />}</Button></div>
             {fieldErrors.password && <p className="text-destructive text-sm">{fieldErrors.password}</p>}
             <Button disabled={loading}>
               {loading && <LoaderCircle className="animate-spin" />}

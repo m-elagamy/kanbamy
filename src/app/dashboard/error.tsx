@@ -25,7 +25,7 @@ export default function Error({
         Try again
       </Button>
       <Button size="sm" asChild>
-        <Link href="/dashboard">Return to dashboard</Link>
+        <Link href="/">Return home</Link>
       </Button>
     </>
   );

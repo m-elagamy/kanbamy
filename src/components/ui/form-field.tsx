@@ -123,11 +123,7 @@ const FormField = ({
             aria-describedby={describedBy}
             animate={error ? { x: [-2, 2, -2, 2, 0] } : undefined}
             transition={{ duration: 0.2 }}
-            className={
-              onAiImprove
-                ? "pr-8"
-                : undefined
-            }
+            className={onAiImprove ? "peer pr-8" : undefined}
           />
           {onAiImprove && (
             <div className="absolute inset-y-0 right-1.5 flex items-center peer-[&:dir(rtl)]:right-auto peer-[&:dir(rtl)]:left-1.5">
@@ -148,7 +144,7 @@ const FormField = ({
             id={name}
             name={name}
             className={cn(
-              "max-h-48 resize-none overflow-y-auto [overflow-wrap:anywhere]",
+              "peer max-h-48 resize-none overflow-y-auto [overflow-wrap:anywhere]",
               onAiImprove && "pr-8",
             )}
             defaultValue={isControlled ? undefined : defaultValue}

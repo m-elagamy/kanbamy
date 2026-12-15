@@ -8,7 +8,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ChevronsRightLeft, GripVertical } from "lucide-react";
 import type { SimplifiedColumn } from "@/features/column/types";
-import { DndActiveDragTypeContext } from "@/providers/dnd-context";
+import {
+  DndActiveDragTypeContext,
+  DndOverColumnIdContext,
+} from "@/providers/dnd-context";
 import { useTaskStore } from "@/features/task/stores/task.store";
 import columnStatusOptions from "../data/column-status-options";
 
@@ -55,13 +58,16 @@ export default function CollapsedColumn({
     data: { type: "column" },
   });
 
-  const isTaskDragActive = useContext(DndActiveDragTypeContext) === "task";
-  const isTaskColumnDropTarget = isOver && isTaskDragActive;
+  const activeDragType = useContext(DndActiveDragTypeContext);
+  const overColumnId = useContext(DndOverColumnIdContext);
+  const isAnyDragActive = activeDragType !== null;
+  const isTaskDragActive = activeDragType === "task";
+  const isTaskColumnDropTarget =
+    isTaskDragActive && (isOver || overColumnId === columnId);
 
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.4 : 1,
   };
 
   return (
@@ -73,19 +79,23 @@ export default function CollapsedColumn({
           "--column-drop-color": color ?? "var(--primary)",
         } as CSSProperties
       }
-      className={`board-lane group/column border-border/80 hover:border-primary/25 relative flex h-full min-h-0 w-12 shrink-0 flex-col items-center justify-between rounded-lg border py-3 transition-[background-color,border-color,box-shadow,width] duration-200 select-none ${
-        isOver && !isTaskColumnDropTarget
-          ? "ring-primary/20 border-primary/40 bg-primary/3 shadow-md ring-2"
-          : isTaskColumnDropTarget
-            ? "board-lane-task-drop-target"
-            : "bg-muted/10 hover:bg-muted/20"
+      className={`board-lane group/column relative flex h-full min-h-0 w-12 shrink-0 flex-col items-center justify-between rounded-lg border py-3 transition-[background-color,border-color,box-shadow,width,opacity] duration-200 select-none ${
+        isDragging
+          ? "border-dashed border-primary/40 bg-muted/25 opacity-40 shadow-none"
+          : isOver && !isTaskColumnDropTarget
+            ? "ring-primary/25 border-primary/50 bg-primary/[0.03] shadow-md ring-2"
+            : isTaskColumnDropTarget
+              ? "board-lane-task-drop-target border-primary/45 ring-1 ring-primary/25"
+              : isAnyDragActive
+                ? "border-border/80 bg-muted/10"
+                : "border-border/80 bg-muted/10 hover:border-primary/30 hover:bg-muted/20"
       }`}
     >
       {/* Top: Drag handle + Expand button + Status Icon */}
       <div className="flex flex-col items-center gap-2">
         <button
           type="button"
-          className="text-muted-foreground/40 hover:text-muted-foreground relative flex size-6 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 active:cursor-grabbing md:after:hidden"
+          className="text-muted-foreground/40 hover:text-muted-foreground focus-visible:ring-ring relative flex size-6 touch-none items-center justify-center rounded outline-none after:absolute after:-inset-2 focus-visible:ring-2 active:cursor-grabbing md:after:hidden"
           aria-label="Drag to reorder column"
           {...attributes}
           {...listeners}
@@ -117,7 +127,7 @@ export default function CollapsedColumn({
       <button
         type="button"
         onClick={onExpand}
-        className="text-muted-foreground hover:text-foreground flex flex-1 cursor-pointer items-center justify-center py-4 text-xs font-semibold tracking-wider uppercase transition-colors outline-none [writing-mode:vertical-rl] rotate-180"
+        className="text-muted-foreground hover:text-foreground focus-visible:ring-ring flex flex-1 cursor-pointer items-center justify-center rounded-md py-4 text-xs font-semibold tracking-wider uppercase transition-colors outline-none focus-visible:ring-2 [writing-mode:vertical-rl] rotate-180"
         title={`Click to expand ${columnStatus}`}
       >
         <span className="truncate max-h-52">{columnStatus}</span>

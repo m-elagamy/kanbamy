@@ -16,8 +16,8 @@ export default function DemoError({
       title="This Demo workspace couldn't be loaded"
       description="Something went wrong while rendering the Demo workspace."
       helperText="Your temporary workspace can be restored by trying again."
-      returnHref="/demo"
-      returnLabel="Return to Demo"
+      returnHref="/"
+      returnLabel="Return home"
     />
   );
 }

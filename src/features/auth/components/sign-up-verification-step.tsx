@@ -21,8 +21,22 @@ export function SignUpVerificationStep({ code, error, loading, onCodeChange, onV
   return (
     <form className="grid gap-3" noValidate onSubmit={onSubmit}>
       <Label className="flex items-center gap-1.5" htmlFor="code">Email verification code<ShieldCheck className="text-muted-foreground size-3.5" /></Label>
-      <OtpInput id="code" disabled={loading} value={code} onChange={(value) => { onCodeChange(value); onValidate("code", value, verificationCodeSchema.shape.code); }} />
-      {error && <p className="text-destructive text-sm">{error}</p>}
+      <OtpInput
+        id="code"
+        disabled={loading}
+        value={code}
+        aria-invalid={Boolean(error)}
+        aria-describedby={error ? "signup-code-error" : undefined}
+        onChange={(value) => {
+          onCodeChange(value);
+          if (error) onValidate("code", value, verificationCodeSchema.shape.code);
+        }}
+      />
+      {error && (
+        <p id="signup-code-error" className="text-destructive text-sm">
+          {error}
+        </p>
+      )}
       <Button disabled={loading}>
         {loading && <Loader className="animate-spin" />}
         Verify

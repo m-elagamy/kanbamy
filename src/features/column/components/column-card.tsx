@@ -10,6 +10,7 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   DndActiveDragTypeContext,
   DndIsOverTaskContext,
+  DndOverColumnIdContext,
 } from "@/providers/dnd-context";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -72,14 +73,16 @@ const ColumnCard = ({
     disabled: isReordering,
     data: { type: "column" },
   });
-  const isTaskDragActive = useContext(DndActiveDragTypeContext) === "task";
+  const activeDragType = useContext(DndActiveDragTypeContext);
+  const overColumnId = useContext(DndOverColumnIdContext);
+  const isAnyDragActive = activeDragType !== null;
+  const isTaskDragActive = activeDragType === "task";
   const isOverTask = useContext(DndIsOverTaskContext);
   const isTaskOver = isTaskDragActive && isOverTask;
 
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.4 : 1,
   };
 
   const {
@@ -227,10 +230,11 @@ const ColumnCard = ({
     (!isCurrentPage || (taskPage.isLoading && !tasks.length));
   const isTaskColumnDropTarget =
     isTaskDragActive &&
-    isOver &&
-    !isTaskOver &&
+    overColumnId === column.id &&
     !isInitialLoading &&
     !taskPage.error;
+  const isBottomDropTarget =
+    isTaskColumnDropTarget && isOver && !isTaskOver;
 
   const isEmptyColumn =
     !isInitialLoading &&
@@ -260,12 +264,16 @@ const ColumnCard = ({
 
   return (
     <Card
-      className={`board-lane group/column border-border/80 hover:border-primary/25 relative h-full min-h-0 w-[calc(100vw-4.5rem)] max-w-72 shrink-0 snap-start gap-0 overflow-hidden rounded-lg border py-0 transition-[background-color,border-color,box-shadow,transform] duration-200 md:w-[var(--board-column-width)] md:max-w-none ${
-        isOver && !isTaskColumnDropTarget
-          ? "ring-primary/20 border-primary/40 bg-primary/[0.03] shadow-md ring-2"
-          : isTaskColumnDropTarget
-            ? "board-lane-task-drop-target"
-            : ""
+      className={`board-lane group/column relative h-full min-h-0 w-[calc(100vw-4.5rem)] max-w-72 shrink-0 snap-start gap-0 overflow-hidden rounded-lg border py-0 transition-[background-color,border-color,box-shadow,transform,opacity] duration-200 md:w-[var(--board-column-width)] md:max-w-none ${
+        isDragging
+          ? "border-dashed border-primary/40 bg-muted/25 shadow-none"
+          : isOver && !isTaskColumnDropTarget
+            ? "ring-primary/25 border-primary/50 bg-primary/[0.03] shadow-md ring-2"
+            : isTaskColumnDropTarget
+              ? "board-lane-task-drop-target"
+              : isAnyDragActive
+                ? "border-border/80"
+                : "border-border/80 hover:border-primary/30"
       }`}
       ref={setNodeRef}
       style={
@@ -275,6 +283,23 @@ const ColumnCard = ({
         } as CSSProperties
       }
     >
+      {isTaskColumnDropTarget && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-20 h-0.5 opacity-90"
+          style={{
+            background: `linear-gradient(to right, transparent, ${columnColor ?? "var(--primary)"}, transparent)`,
+          }}
+        />
+      )}
+
+      <div
+        className={
+          isDragging
+            ? "pointer-events-none flex h-full min-h-0 flex-col opacity-20 transition-opacity duration-150"
+            : "flex h-full min-h-0 flex-col"
+        }
+      >
       <ColumnHeader
         column={column}
         tasksCount={
@@ -289,7 +314,12 @@ const ColumnCard = ({
 
       {isTaskColumnDropTarget && visibleTasks.length === 0 && (
         <div className="pointer-events-none absolute inset-x-3 top-16 z-20 flex justify-center">
-          <span className="border-primary/30 bg-background/90 text-primary inline-flex items-center rounded-md border border-dashed px-2.5 py-1 text-xs font-medium shadow-sm backdrop-blur-sm">
+          <span className="border-primary/35 bg-background/95 text-primary inline-flex items-center gap-1.5 rounded-full border border-dashed px-3 py-1 text-xs font-medium shadow-sm backdrop-blur-md">
+            <span
+              className="size-1.5 rounded-full"
+              style={{ backgroundColor: columnColor ?? "var(--primary)" }}
+              aria-hidden="true"
+            />
             Drop task here
           </span>
         </div>
@@ -352,6 +382,16 @@ const ColumnCard = ({
                   isDragDisabled={!isCurrentPage || taskPage.isLoading}
                 />
               ))}
+              {isBottomDropTarget && visibleTasks.length > 0 && (
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none flex items-center px-2 pt-0.5"
+                >
+                  <span className="to-primary/55 h-px flex-1 bg-linear-to-r from-transparent" />
+                  <span className="bg-primary/75 mx-1 size-1.5 shrink-0 rounded-full" />
+                  <span className="from-primary/55 h-px flex-1 bg-linear-to-r to-transparent" />
+                </div>
+              )}
               {nextCursor && !taskPage.error && (
                 <div
                   ref={loadMoreRef}
@@ -421,6 +461,7 @@ const ColumnCard = ({
       </CardContent>
 
       <div className="from-background/50 pointer-events-none absolute right-0 bottom-0 left-0 h-4 bg-gradient-to-t to-transparent" />
+      </div>
     </Card>
   );
 };

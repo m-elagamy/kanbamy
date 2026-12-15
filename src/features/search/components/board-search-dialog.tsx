@@ -1,6 +1,6 @@
 "use client";
 
-import type { Dispatch, RefObject, SetStateAction } from "react";
+import { useRef, type Dispatch, type RefObject, type SetStateAction } from "react";
 import { CornerDownLeft } from "lucide-react";
 import {
   Dialog,
@@ -83,6 +83,8 @@ export function BoardSearchDialog({
   onOpenChange,
   onCloseAutoFocus,
 }: BoardSearchDialogProps) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -105,12 +107,14 @@ export function BoardSearchDialog({
         >
           <Tabs
             value={scope === "workspace" ? activeTab : "tasks"}
-            onValueChange={(value) =>
-              setActiveTab(value as "tasks" | "boards")
-            }
+            onValueChange={(value) => {
+              setActiveTab(value as "tasks" | "boards");
+              requestAnimationFrame(() => inputRef.current?.focus());
+            }}
             className="gap-0"
           >
             <CommandInput
+              ref={inputRef}
               placeholder={
                 isBoardTab
                   ? "Search boards..."

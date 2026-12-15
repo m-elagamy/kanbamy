@@ -15,7 +15,8 @@ export default function NotFound() {
     "We apologize, but the page you're looking for doesn't exist. Please return to the dashboard or go back to the previous page.",
   );
 
-  const handleGoBack = () => router.back();
+  const handleGoBack = () =>
+    window.history.length > 1 ? router.back() : router.push("/");
 
   const actions = (
     <>

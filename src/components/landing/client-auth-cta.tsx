@@ -7,17 +7,22 @@ import { CtaSectionButtons } from "./cta";
 
 function HeroCtaActionsContent({ signedIn }: { signedIn: boolean }) {
   return (
-    <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+    <div className="flex flex-row items-start justify-center gap-2.5 sm:gap-3">
       <CtaButton
         variant="cta-section"
         size="lg"
         isSignedIn={signedIn}
         effect="shine"
-        className="mx-auto w-fit"
+        className="max-sm:h-9 max-sm:px-4"
       />
       {!signedIn && (
         <div className="relative flex flex-col items-center gap-2">
-          <CtaButton variant="demo" size="lg" isSignedIn={false} />
+          <CtaButton
+            variant="demo"
+            size="lg"
+            isSignedIn={false}
+            className="max-sm:h-9 max-sm:px-4"
+          />
           <span className="text-muted-foreground flex items-center gap-1 text-xs leading-4 whitespace-nowrap sm:absolute sm:top-full sm:mt-2">
             <Zap
               aria-hidden="true"

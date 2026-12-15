@@ -13,9 +13,7 @@ import useTaskStateComparison from "./use-task-position-comparison";
 import handleOnError from "@/lib/utils/handle-on-error";
 import useLoadingStore from "@/lib/stores/loading";
 
-type TaskMoveSuccessHandler = (taskId: string) => void;
-
-const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
+const useDndHandlers = () => {
   const dragOperationRef = useRef<string | null>(null);
   const {
     getTask,
@@ -103,6 +101,9 @@ const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
     }
 
     if (isEnd) {
+      const operationId = dragOperationRef.current ?? undefined;
+      dragOperationRef.current = null;
+
       const updatedTaskOrder =
         useTaskStore.getState().columnTaskIds[toColumnId] || [];
       if (
@@ -121,30 +122,25 @@ const useDndHandlers = (onTaskMoveSuccess?: TaskMoveSuccessHandler) => {
           .then((result) => {
             if (!result.success) {
               handleOnError(result.message, "Failed to move task");
-              rollback(dragOperationRef.current ?? undefined);
+              rollback(operationId);
             } else {
               if (result.fields) {
                 useTaskStore
                   .getState()
                   .updateTask(activeId, result.fields);
               }
-              onTaskMoveSuccess?.(activeId);
-              useTaskStore.getState().clearSnapshot(dragOperationRef.current ?? undefined);
+              useTaskStore.getState().clearSnapshot(operationId);
             }
           })
           .catch((error) => {
             handleOnError(error, "Failed to move task");
-            rollback(dragOperationRef.current ?? undefined);
+            rollback(operationId);
           })
           .finally(() => {
             setIsLoading("task", "updating", false, activeId);
           });
-      }
-      if (
-        !hasTaskPositionChanged(getTasksByColumnId(), fromColumnId, toColumnId)
-      ) {
-        clearSnapshot(dragOperationRef.current ?? undefined);
-        dragOperationRef.current = null;
+      } else {
+        clearSnapshot(operationId);
       }
       setActiveTask(null);
     }

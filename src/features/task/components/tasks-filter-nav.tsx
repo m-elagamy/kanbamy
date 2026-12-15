@@ -39,6 +39,7 @@ export default function TasksFilterNav({
     activeElement?.scrollIntoView({
       behavior: "smooth",
       inline: "center",
+      block: "nearest",
     });
   }, [filter]);
 
@@ -68,7 +69,7 @@ export default function TasksFilterNav({
         <nav
           ref={navRef}
           aria-label="Filter tasks"
-          aria-describedby="tasks-filter-hint"
+          aria-describedby={hasMoreFilters ? "tasks-filter-hint" : undefined}
           className="scrollbar-hide -mb-px flex items-center gap-1 overflow-x-auto sm:gap-2"
         >
           {filters.map(({ value, label }) => {

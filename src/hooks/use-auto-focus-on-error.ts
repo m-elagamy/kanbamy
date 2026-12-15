@@ -37,10 +37,17 @@ export default function useAutoFocusOnError<T>(
       document.activeElement !== firstInvalidField
     ) {
       if (delay > 0) {
-        setTimeout(() => firstInvalidField.focus(), delay);
-      } else {
-        firstInvalidField.focus();
+        const timeoutId = setTimeout(() => {
+          if (
+            firstInvalidField.isConnected &&
+            document.activeElement !== firstInvalidField
+          ) {
+            firstInvalidField.focus();
+          }
+        }, delay);
+        return () => clearTimeout(timeoutId);
       }
+      firstInvalidField.focus();
     }
   }, [fieldErrors, formRef, errorFieldSelectors, delay]);
 

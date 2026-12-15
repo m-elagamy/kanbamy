@@ -5,7 +5,10 @@ import CtaButton from "./cta-button";
 
 export default function Cta({ children }: { children: ReactNode }) {
   return (
-    <section className="bg-background border-border/50 shadow-primary/5 relative my-12 overflow-hidden rounded-2xl border p-8 sm:p-12 md:my-20 md:p-16 max-w-7xl mx-auto">
+    <section
+      id="get-started"
+      className="bg-background border-border/50 shadow-primary/5 relative mx-auto my-12 max-w-7xl scroll-mt-20 overflow-hidden rounded-2xl border px-6 py-9 sm:px-10 sm:py-11 md:my-20"
+    >
       <Spotlight />
       <div className="cta-grid-pulse absolute inset-0">
         <div className="absolute inset-0 -z-10 h-full bg-[linear-gradient(to_right,rgba(229,229,229,0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(229,229,229,0.5)_1px,transparent_1px)] mask-[radial-gradient(ellipse_60%_70%_at_50%_0%,#000_60%,transparent_110%)] bg-size-[3rem_3rem] dark:bg-[linear-gradient(to_right,rgba(55,55,55,0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgba(55,55,55,0.5)_1px,transparent_1px)]" />
@@ -14,11 +17,11 @@ export default function Cta({ children }: { children: ReactNode }) {
 
       <div className="relative z-10 flex flex-col items-center text-center">
         {/* Logo/Icon */}
-        <div className="mb-8 flex items-center justify-center">
+        <div className="mb-6 flex items-center justify-center sm:mb-7">
           <div className="ring-primary/20 shadow-primary/20 dark:bg-primary/10 flex size-14 items-center justify-center rounded-full bg-white shadow-lg ring-1 transition-transform duration-300 hover:scale-110 sm:size-16">
             <span
               aria-hidden="true"
-              className="bg-[#d87943] size-7 sm:size-8"
+              className="size-7 bg-[#d87943] sm:size-8"
               style={{
                 WebkitMaskImage: "url('/brand/kanbamy.webp')",
                 maskImage: "url('/brand/kanbamy.webp')",
@@ -45,12 +48,20 @@ export default function Cta({ children }: { children: ReactNode }) {
           without the clutter.
         </p>
 
-        <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
+        <div className="flex flex-row items-start justify-center gap-2.5 sm:gap-3">
           {children}
         </div>
 
-        <p className="text-muted-foreground mt-8 text-xs sm:mt-10">
-          100% free · No usage limits · Start organizing in seconds
+        <p className="text-muted-foreground/80 mt-8 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-xs tracking-wide sm:mt-12">
+          <span>100% free</span>
+          <span aria-hidden="true" className="text-[#d87943]/80">
+            ·
+          </span>
+          <span>No usage limits</span>
+          <span aria-hidden="true" className="text-[#d87943]/80">
+            ·
+          </span>
+          <span>Start organizing in seconds</span>
         </p>
       </div>
     </section>
@@ -65,12 +76,18 @@ export function CtaSectionButtons({ isSignedIn }: { isSignedIn: boolean }) {
           variant="cta-section"
           size="lg"
           isSignedIn={isSignedIn}
+          className="max-sm:h-9 max-sm:px-4"
         />
       </div>
       {!isSignedIn && (
         <div className="relative flex flex-col items-center gap-2">
           <div className="transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none">
-            <CtaButton variant="demo" size="lg" isSignedIn={false} />
+            <CtaButton
+              variant="demo"
+              size="lg"
+              isSignedIn={false}
+              className="max-sm:h-9 max-sm:px-4"
+            />
           </div>
           <span className="text-muted-foreground flex items-center gap-1 text-xs leading-4 whitespace-nowrap sm:absolute sm:top-full sm:mt-2">
             <Zap

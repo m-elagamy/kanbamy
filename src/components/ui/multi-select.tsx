@@ -284,7 +284,8 @@ export function MultiSelectValue({
             <span
               role="button"
               tabIndex={0}
-              className="border-border/80 bg-muted/80 text-foreground hover:bg-accent hover:text-accent-foreground inline-flex h-5 shrink-0 cursor-pointer items-center justify-center rounded-md border px-1.5 text-[10px] font-semibold transition-colors select-none"
+              aria-label={`Show ${overflowAmount} more selected`}
+              className="border-border/80 bg-muted/80 text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring inline-flex h-5 shrink-0 cursor-pointer items-center justify-center rounded-md border px-1.5 text-[10px] font-semibold transition-colors select-none focus-visible:ring-2 focus-visible:outline-none"
               onPointerDown={(e) => {
                 e.stopPropagation();
               }}
@@ -292,6 +293,13 @@ export function MultiSelectValue({
                 e.stopPropagation();
                 e.preventDefault();
                 setOverflowPopoverOpen((prev) => !prev);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setOverflowPopoverOpen((prev) => !prev);
+                }
               }}
               onMouseEnter={
                 isHoverBehavior ? handleOverflowMouseEnter : undefined

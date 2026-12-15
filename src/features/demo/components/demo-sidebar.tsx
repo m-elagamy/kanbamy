@@ -52,9 +52,12 @@ export function DemoSidebarContent({
           />
           <div
             className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none ${
-              isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+              isOpen
+                ? "grid-rows-[1fr] opacity-100"
+                : "grid-rows-[0fr] opacity-0"
             }`}
             aria-hidden={!isOpen}
+            inert={!isOpen}
           >
             <div className="overflow-hidden">
               <SidebarGroupContent>

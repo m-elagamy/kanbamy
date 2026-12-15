@@ -45,6 +45,7 @@ export default function TaskActions({
   onViewDetails,
 }: Readonly<TaskActionsProps>) {
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { copied: copiedLink, copy } = useCopyToClipboard({
     errorMessage: "Failed to copy link",
   });
@@ -52,17 +53,15 @@ export default function TaskActions({
   const columns = useColumnStore((state) =>
     boardId ? state.columnsByBoard[boardId] : undefined,
   );
-  const destinations = Object.values(columns ?? {})
-    .filter((column) => column.id !== columnId)
-    .sort((a, b) => a.order - b.order);
-  const deleteTask = useTaskStore(
-    useShallow((state) => ({
-      deleteTask: state.deleteTask,
-    })),
-  ).deleteTask;
+  const destinations = isMenuOpen
+    ? Object.values(columns ?? {})
+        .filter((column) => column.id !== columnId)
+        .sort((a, b) => a.order - b.order)
+    : [];
+  const deleteTask = useTaskStore((state) => state.deleteTask);
   const { isLoading, isMoving, setIsLoading } = useLoadingStore(
     useShallow((state) => ({
-      isLoading: state.isLoading("task", "deleting"),
+      isLoading: state.isLoading("task", "deleting", task.id),
       isMoving: state.isLoading("task", "updating", task.id),
       setIsLoading: state.setIsLoading,
     })),
@@ -131,7 +130,7 @@ export default function TaskActions({
 
   return (
     <>
-      <DropdownMenu>
+      <DropdownMenu onOpenChange={setIsMenuOpen}>
         <DropdownMenuTrigger asChild className="z-10">
           <Button
             variant="ghost"

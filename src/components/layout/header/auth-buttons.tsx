@@ -39,8 +39,8 @@ export default function AuthButtons({
   return (
     <div
       className={cn(
-        "flex items-center max-[359px]:gap-1",
-        isCompact ? "gap-1.5" : "gap-2",
+        "flex items-center",
+        isCompact ? "gap-1 sm:gap-1.5" : "gap-2",
         className,
       )}
     >
@@ -49,8 +49,9 @@ export default function AuthButtons({
           variant="ghost"
           size={isCompact ? "sm" : "default"}
           className={cn(
-            "group max-[359px]:!px-2",
-            isCompact && "h-8 rounded-[8px] px-3 text-[13px]",
+            "group",
+            isCompact &&
+              "h-7 rounded-[8px] px-2 text-xs sm:h-8 sm:px-3 sm:text-[13px]",
           )}
           asChild
         >
@@ -69,8 +70,9 @@ export default function AuthButtons({
         <Button
           size={isCompact ? "sm" : "default"}
           className={cn(
-            "group max-[359px]:!px-2.5",
-            isCompact && "h-8 rounded-[8px] px-3.5 text-[13px]",
+            "group",
+            isCompact &&
+              "h-7 rounded-[8px] px-2.5 text-xs sm:h-8 sm:px-3.5 sm:text-[13px]",
           )}
           asChild
         >

@@ -34,7 +34,7 @@ export default function ColumnDragOverlay({
 
   if (isCollapsed) {
     return (
-      <div className="border-border/80 bg-background/95 ring-primary/15 z-50 flex h-60 w-12 shrink-0 cursor-grabbing flex-col items-center justify-between rounded-lg border py-3 shadow-xl ring-1 backdrop-blur-md select-none">
+      <div className="border-primary/35 bg-background/80 z-50 flex h-60 w-12 shrink-0 rotate-[0.6deg] scale-[1.015] cursor-grabbing flex-col items-center justify-between rounded-lg border py-3 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_22px_52px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md select-none">
         {Icon && (
           <span className="flex size-5 items-center justify-center">
             <Icon size={16} color={color} aria-hidden="true" />
@@ -57,7 +57,11 @@ export default function ColumnDragOverlay({
   }
 
   return (
-    <div className="border-border/80 bg-card/95 ring-primary/20 hover:border-primary/40 z-50 flex w-56 cursor-grabbing items-center justify-between gap-2.5 rounded-lg border px-3.5 py-2.5 shadow-xl ring-1 backdrop-blur-md transition-shadow select-none">
+    <div className="border-primary/35 bg-card/80 relative z-50 flex w-56 rotate-[0.6deg] scale-[1.015] cursor-grabbing items-center justify-between gap-2.5 overflow-hidden rounded-lg border px-3.5 py-2.5 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.35)] backdrop-blur-md select-none dark:shadow-[0_22px_52px_-12px_rgba(0,0,0,0.65)]">
+      <div
+        aria-hidden="true"
+        className="via-primary/60 pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent to-transparent"
+      />
       <div className="flex min-w-0 items-center gap-2">
         {Icon && (
           <span className="relative flex size-4 shrink-0 items-center justify-center">
