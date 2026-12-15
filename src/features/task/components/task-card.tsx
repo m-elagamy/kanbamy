@@ -93,22 +93,13 @@ const TaskCard = ({
   });
   const isTaskDragActive = useContext(DndActiveDragTypeContext) === "task";
   const isDropTarget = isTaskDragActive && isOver && !isSortableDragging;
-  const smoothSortableTransition = transition?.replace(
-    /transform\s+[^,]+/,
-    "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)",
-  );
-  const isDndTransitioning = Boolean(
-    transform || isSortableDragging || isTaskDragActive,
-  );
-  const style = {
-    transform: isTaskDragActive ? undefined : CSS.Transform.toString(transform),
-    transition:
-      isDndTransitioning && smoothSortableTransition
-        ? `${smoothSortableTransition}, background-color 180ms ease, border-color 180ms ease, box-shadow 220ms ease`
-        : undefined,
-    opacity: isSortableDragging ? "0.65" : "1",
-    scale: isSortableDragging ? "0.98" : "1",
-  };
+  const style =
+    !isTaskDragActive && transform
+      ? {
+          transform: CSS.Transform.toString(transform),
+          transition,
+        }
+      : undefined;
 
   const setCardRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -154,7 +145,8 @@ const TaskCard = ({
           "transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out",
           "hover:-translate-y-0.5 hover:border-primary/45 hover:bg-accent/25 hover:shadow-md hover:shadow-black/5 dark:hover:shadow-black/30",
           "focus-visible:ring-2 focus-visible:ring-ring",
-          isSortableDragging && "border-dashed border-primary/40 bg-primary/[0.04]",
+          isSortableDragging &&
+            "scale-[0.98] border-dashed border-primary/40 bg-primary/[0.04] opacity-65",
           isDragging &&
             "z-50 scale-[1.02] cursor-grabbing border-primary/50 bg-card ring-2 ring-primary/20 shadow-xl",
           isDropTarget &&

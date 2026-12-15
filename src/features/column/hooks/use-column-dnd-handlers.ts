@@ -13,9 +13,8 @@ const useColumnDndHandlers = (boardId: string) => {
   );
   const setIsLoading = useLoadingStore((state) => state.setIsLoading);
 
-  const { columnsByBoard, reorderColumns, rollbackReorder, clearOperation } = useColumnStore(
+  const { reorderColumns, rollbackReorder, clearOperation } = useColumnStore(
     useShallow((state) => ({
-      columnsByBoard: state.columnsByBoard,
       reorderColumns: state.reorderColumns,
       rollbackReorder: state.rollbackReorder,
       clearOperation: state.clearOperation,
@@ -23,7 +22,7 @@ const useColumnDndHandlers = (boardId: string) => {
   );
 
   const handleColumnDragStart = ({ active }: DragStartEvent) => {
-    const columns = columnsByBoard[boardId] || {};
+    const columns = useColumnStore.getState().columnsByBoard[boardId] || {};
     const column = columns[String(active.id)];
 
     if (column) setActiveColumn(column);
@@ -37,7 +36,7 @@ const useColumnDndHandlers = (boardId: string) => {
     const activeId = String(active.id);
     const overId = String(over.id);
 
-    const columns = columnsByBoard[boardId] || {};
+    const columns = useColumnStore.getState().columnsByBoard[boardId] || {};
     const sorted = Object.values(columns).sort((a, b) => a.order - b.order);
     const activeIndex = sorted.findIndex((column) => column.id === activeId);
     const overIndex = sorted.findIndex((column) => column.id === overId);
