@@ -148,7 +148,7 @@ const TaskCard = ({
   const isHoverable = !isAnyDragActive && !isDragSource && !isDragging;
   const cardClassName = cn(
     "group/task relative touch-manipulation rounded-lg border px-3 py-2.5 shadow-xs outline-none",
-    columnId && !isDragging && "task-card-content-visibility",
+    columnId && !isDragging && !isDropTarget && "task-card-content-visibility",
     "border-border/80 bg-card",
     !isDragSource && getPriorityBorderClass(task.priority, isHoverable),
     "transition-[background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out",
