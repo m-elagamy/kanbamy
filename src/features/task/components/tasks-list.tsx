@@ -80,17 +80,17 @@ export default function TasksList({
               key={task.id}
               type="button"
               onClick={() => setSelectedTaskId(task.id)}
-              className="hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring group flex w-full min-w-0 cursor-pointer items-center justify-between gap-4 px-4 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:px-4.5"
+              className="hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring group flex w-full min-w-0 cursor-pointer flex-col items-start justify-between gap-2.5 px-4 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center sm:gap-4 sm:px-4.5 sm:py-2.5"
               aria-label={`Open ${task.title} in ${task.board.title}, ${task.column.status}, ${task.priority} priority`}
             >
-              <div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-3">
+              <div className="flex w-full min-w-0 flex-1 flex-col gap-1.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
                 <div className="flex min-w-0 items-center gap-2">
                   <PrioritySelector
                     priority={task.priority}
                     showLabel={false}
                     className="shrink-0"
                   />
-                  <p className="text-foreground group-hover:text-primary truncate text-sm font-medium transition-colors">
+                  <p className="text-foreground group-hover:text-primary min-w-0 truncate text-sm font-medium transition-colors">
                     {task.title}
                   </p>
                   {task.description && (
@@ -104,7 +104,7 @@ export default function TasksList({
                   )}
                 </div>
 
-                <div className="text-muted-foreground flex min-w-0 shrink-0 flex-wrap items-center gap-1.5 pl-5.5 text-xs sm:pl-0">
+                <div className="text-muted-foreground flex w-full min-w-0 flex-wrap items-center gap-1.5 pl-5.5 text-xs sm:w-auto sm:shrink-0 sm:pl-0">
                   <span
                     className={`${boardIdentity.className} flex size-3.5 shrink-0 items-center justify-center rounded-[3px] text-[9px] leading-none font-semibold`}
                     aria-hidden="true"
@@ -115,9 +115,9 @@ export default function TasksList({
                     {task.board.title}
                   </span>
                   {task.tags && task.tags.length > 0 && (
-                    <span className="inline-flex items-center gap-1 sm:ml-0.5">
+                    <span className="inline-flex flex-wrap items-center gap-1 sm:ml-0.5">
                       {task.tags.slice(0, 3).map((tag) => (
-                        <TagBadge key={tag} tag={tag} size="sm" showDot={false} />
+                        <TagBadge key={tag} tag={tag} size="sm" />
                       ))}
                       {task.tags.length > 3 && (
                         <span className="text-muted-foreground/70 px-0.5 text-[0.6875rem] font-medium">
@@ -129,7 +129,7 @@ export default function TasksList({
                 </div>
               </div>
 
-              <div className="flex shrink-0 items-center gap-2.5">
+              <div className="flex w-full min-w-0 flex-wrap items-center gap-2 pl-5.5 sm:w-auto sm:shrink-0 sm:gap-2.5 sm:pl-0">
                 {isStale && (
                   <span
                     className="border-amber-500/20 bg-amber-500/10 text-amber-600 dark:text-amber-400 inline-flex items-center gap-1 rounded-md border px-2 py-0.5 text-[11px] font-medium"

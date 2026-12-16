@@ -162,31 +162,31 @@ export default async function TasksContent({
             basePath={basePath}
           />
 
-          <div className="mt-4 flex shrink-0 flex-col items-center justify-between gap-3 sm:grid sm:grid-cols-3">
-            <p className="text-muted-foreground text-xs" aria-live="polite">
-              Showing{" "}
-              <span className="text-foreground font-semibold tabular-nums">{rangeStart}–{rangeEnd}</span>{" "}
-              of{" "}
-              <span className="text-foreground font-semibold tabular-nums">{result.totalCount}</span>{" "}
-              {result.totalCount === 1 ? "task" : "tasks"}
-            </p>
-            <div className="flex justify-center">
-              <Pagination
-                className="mt-0"
-                ariaLabel="Tasks pagination"
-                currentPage={page}
-                totalPages={totalPages}
-                hrefForPage={(pageNumber) =>
-                  buildTasksUrl(basePath, filter, pageNumber, query, sort)
-                }
-              />
-            </div>
-            {totalPages > 1 && (
+          {totalPages > 1 && (
+            <div className="mt-4 flex shrink-0 flex-col items-center justify-between gap-3 sm:grid sm:grid-cols-3">
+              <p className="text-muted-foreground text-xs" aria-live="polite">
+                Showing{" "}
+                <span className="text-foreground font-semibold tabular-nums">{rangeStart}–{rangeEnd}</span>{" "}
+                of{" "}
+                <span className="text-foreground font-semibold tabular-nums">{result.totalCount}</span>{" "}
+                {result.totalCount === 1 ? "task" : "tasks"}
+              </p>
+              <div className="flex justify-center">
+                <Pagination
+                  className="mt-0"
+                  ariaLabel="Tasks pagination"
+                  currentPage={page}
+                  totalPages={totalPages}
+                  hrefForPage={(pageNumber) =>
+                    buildTasksUrl(basePath, filter, pageNumber, query, sort)
+                  }
+                />
+              </div>
               <p className="text-muted-foreground text-xs tabular-nums sm:text-right">
                 Page {page} of {totalPages}
               </p>
-            )}
-          </div>
+            </div>
+          )}
         </>
       )}
     </>
