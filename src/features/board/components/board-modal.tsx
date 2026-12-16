@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Loader2 } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Slot } from "@radix-ui/react-slot";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -19,7 +19,7 @@ import { getModalDescription } from "@/components/shared/get-modal-description";
 const BoardForm = dynamic(() => import("./board-form"), {
   loading: () => (
     <div className="flex h-(--form-h) items-center justify-center">
-      <Loader2 className="size-6 animate-spin text-muted-foreground" />
+      <LoaderCircle className="size-6 animate-spin text-muted-foreground" />
     </div>
   ),
   ssr: false,

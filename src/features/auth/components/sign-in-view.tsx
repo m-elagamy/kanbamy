@@ -1,7 +1,7 @@
 "use client";
 
 import { useClerk, useSignIn } from "@clerk/nextjs";
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import KanbanLogo from "@/components/layout/header/kanban-logo";
@@ -218,7 +218,7 @@ export function SignInView() {
               }}
             />
             <Button className="h-10" disabled={loading}>
-              {loading && <Loader className="animate-spin" />}Continue
+              {loading && <LoaderCircle className="animate-spin" />}Continue
             </Button>
           </form>
         </CardContent>

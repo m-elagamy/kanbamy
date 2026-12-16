@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { emailPasswordSchema } from "@/features/auth/schemas/auth";
 import { AuthEmailField, AuthPasswordField } from "./auth-fields";
@@ -50,7 +50,7 @@ export function SignUpCredentialsStep({ email, password, errors, loading, provid
         />
         <div id="clerk-captcha" />
         <Button disabled={loading}>
-          {loading && <Loader className="animate-spin" />}
+          {loading && <LoaderCircle className="animate-spin" />}
           Continue
         </Button>
       </form>

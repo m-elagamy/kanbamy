@@ -5,11 +5,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useClerk, useUser } from "@clerk/nextjs";
 import {
-  BadgeCheck,
   CircleHelp,
   Home,
   LayoutDashboard,
   LogOut,
+  UserCog,
 } from "lucide-react";
 import { ThemeSwitcher } from "@/components/layout/footer/theme-switcher";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -73,7 +73,7 @@ export default function UserMenuContent({
           </DropdownMenuItem>
         )}
         <DropdownMenuItem onSelect={() => openUserProfile()}>
-          <BadgeCheck /> Manage account
+          <UserCog /> Manage account
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
           <a

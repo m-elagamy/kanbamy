@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import type { Column } from "@prisma/client";
 import {
   Command,
@@ -74,7 +74,7 @@ export default function ColumnStatusSelect({
                   </span>
                 </span>
                 {isSelected && isLoading && (
-                  <Loader className="h-4 w-4 animate-spin" />
+                  <LoaderCircle className="h-4 w-4 animate-spin" />
                 )}
               </CommandItem>
             );

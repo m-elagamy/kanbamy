@@ -1,4 +1,4 @@
-import { Loader2, WandSparkles } from "lucide-react";
+import { LoaderCircle, WandSparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -34,7 +34,7 @@ export function AiImproveButton({
       )}
     >
       {isLoading ? (
-        <Loader2
+        <LoaderCircle
           className="size-3.5 animate-spin text-primary"
           aria-hidden="true"
         />
