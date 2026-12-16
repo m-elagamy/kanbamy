@@ -84,7 +84,7 @@ async function OverviewBoardsViewAllLink({
   return (
     <Link
       href={`${basePath}/boards`}
-      className="text-foreground/70 hover:text-primary group flex items-center gap-1 text-sm transition-colors"
+      className="text-foreground/70 hover:text-primary group flex shrink-0 items-center gap-1 text-sm whitespace-nowrap transition-colors"
     >
       View all
       <ChevronRight
@@ -134,9 +134,9 @@ export default function OverviewBoardsGrid({
 }: OverviewBoardsGridProps) {
   return (
     <section aria-labelledby="boards-heading" className="shrink-0 space-y-4">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
+      <div className="space-y-0.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
             <h2
               id="boards-heading"
               className="flex items-center gap-2 text-lg font-semibold"
@@ -156,21 +156,21 @@ export default function OverviewBoardsGrid({
               </Suspense>
             </ErrorBoundary>
           </div>
-          <p className="text-muted-foreground mt-0.5 text-sm">
-            Choose a board to view and manage its tasks.
-          </p>
+          {basePath !== "/demo" && (
+            <ErrorBoundary fallback={null}>
+              <Suspense fallback={<Skeleton className="h-4 w-16 shrink-0" />}>
+                <OverviewBoardsViewAllLink
+                  getOwnerId={getOwnerId}
+                  getDemoBoardId={getDemoBoardId}
+                  basePath={basePath}
+                />
+              </Suspense>
+            </ErrorBoundary>
+          )}
         </div>
-        {basePath !== "/demo" && (
-          <ErrorBoundary fallback={null}>
-            <Suspense fallback={<Skeleton className="h-4 w-16" />}>
-              <OverviewBoardsViewAllLink
-                getOwnerId={getOwnerId}
-                getDemoBoardId={getDemoBoardId}
-                basePath={basePath}
-              />
-            </Suspense>
-          </ErrorBoundary>
-        )}
+        <p className="text-muted-foreground text-sm">
+          Choose a board to view and manage its tasks.
+        </p>
       </div>
 
       <ErrorBoundary

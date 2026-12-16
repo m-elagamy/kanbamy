@@ -59,7 +59,7 @@ export default function OverviewPageShell({
   workspaceTabs = "all",
 }: OverviewPageShellProps) {
   return (
-    <main className="mx-auto flex h-full w-full max-w-5xl flex-col overflow-clip px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8">
+    <main className="mx-auto flex h-full w-full max-w-5xl flex-col overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-6 sm:py-6 md:overflow-clip md:px-10 md:py-8">
       <div className="mb-6 shrink-0 sm:mb-8">
         <OverviewHeader
           getUserName={getUserName}
@@ -77,7 +77,7 @@ export default function OverviewPageShell({
         </Suspense>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col gap-10 overflow-x-hidden overflow-y-auto pb-6 sm:gap-12">
+      <div className="flex shrink-0 flex-col gap-10 pb-6 sm:gap-12 md:min-h-0 md:flex-1 md:overflow-x-hidden md:overflow-y-auto">
         {children}
       </div>
     </main>
