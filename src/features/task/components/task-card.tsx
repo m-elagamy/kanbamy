@@ -300,6 +300,12 @@ const TaskCard = ({
                 title={task.title}
               >
                 {task.title}
+                {isCardActive && (
+                  <span
+                    aria-hidden="true"
+                    className="bg-primary ml-1.5 inline-block size-1.5 rounded-full align-middle shadow-[0_0_6px_var(--primary)]"
+                  />
+                )}
               </h3>
             </div>
             {task.description && (
@@ -311,26 +317,18 @@ const TaskCard = ({
           {columnId && !isDragging && (
             <div
               data-no-overlay
-              className="relative z-30 shrink-0"
+              className="relative z-30 shrink-0 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-100 [@media(hover:hover)]:group-hover/task:opacity-100"
               onClick={(event) => event.stopPropagation()}
               onMouseDown={(event) => event.stopPropagation()}
               onPointerDown={(event) => event.stopPropagation()}
               onKeyDown={(event) => event.stopPropagation()}
             >
-              {isCardActive && (
-                <span
-                  aria-hidden="true"
-                  className="bg-primary pointer-events-none absolute top-1.5 right-1.5 size-1.5 rounded-full shadow-[0_0_6px_var(--primary)] transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-0 [@media(hover:hover)]:group-hover/task:opacity-0 [@media(hover:none)]:hidden"
-                />
-              )}
-              <div className="[@media(hover:hover)]:opacity-0 [@media(hover:hover)]:transition-opacity [@media(hover:hover)]:group-focus-within/task:opacity-100 [@media(hover:hover)]:group-hover/task:opacity-100">
-                <TaskActions
-                  task={task}
-                  columnId={columnId}
-                  onViewDetails={openTask}
-                  onEdit={() => setEditingTaskId(task.id)}
-                />
-              </div>
+              <TaskActions
+                task={task}
+                columnId={columnId}
+                onViewDetails={openTask}
+                onEdit={() => setEditingTaskId(task.id)}
+              />
             </div>
           )}
         </div>
