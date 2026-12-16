@@ -19,7 +19,7 @@ export default function TasksPageShell({
   showSearchShortcut = true,
 }: TasksPageShellProps) {
   return (
-    <main className="mx-auto flex h-full w-full max-w-5xl flex-col overflow-clip px-4 py-4 sm:px-6 sm:py-6 md:px-10 md:py-8">
+    <main className="mx-auto flex h-full w-full max-w-5xl flex-col overflow-x-hidden overflow-y-auto px-4 py-4 sm:px-6 sm:py-6 md:overflow-clip md:px-10 md:py-8">
       <div className="mb-5 shrink-0 sm:mb-6">
         <Link
           href={backHref}
@@ -41,7 +41,7 @@ export default function TasksPageShell({
         </div>
       </div>
 
-      <div className="flex min-h-0 flex-1 flex-col">{children}</div>
+      <div className="flex shrink-0 flex-col md:min-h-0 md:flex-1">{children}</div>
       {showSearchShortcut && (
         <BoardSearch
           scope="workspace"

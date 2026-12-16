@@ -44,7 +44,7 @@ export default function TasksContentSkeleton() {
           </div>
         </div>
       </div>
-      <div className="border-border/80 bg-card/70 divide-border/70 min-h-0 divide-y overflow-x-hidden overflow-y-auto rounded-xl border shadow-xs">
+      <div className="border-border/80 bg-card/70 divide-border/70 divide-y overflow-hidden rounded-xl border shadow-xs md:min-h-0 md:overflow-x-hidden md:overflow-y-auto">
         {Array.from({ length: TASKS_PAGE_SIZE }).map((_, index) => (
           <div
             key={index}
