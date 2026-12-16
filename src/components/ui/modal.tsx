@@ -32,11 +32,11 @@ const Modal = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       {open && (
         <DialogContent
-          className={`max-h-[calc(100dvh-2rem)] overflow-y-auto ${className}`}
+          className={className}
           onCloseAutoFocus={onCloseAutoFocus}
         >
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
+          <DialogHeader className="text-left">
+            <DialogTitle className="flex items-center gap-2 pr-8">
               {title}
             </DialogTitle>
             {description && (
