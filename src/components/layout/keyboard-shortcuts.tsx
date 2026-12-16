@@ -3,6 +3,7 @@
 import { Suspense } from "react";
 import { Keyboard } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useIsMobile } from "@/hooks/use-mobile";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -54,6 +55,10 @@ function KeyboardShortcutsList() {
 }
 
 export default function KeyboardShortcuts() {
+  const isMobile = useIsMobile();
+
+  if (isMobile) return null;
+
   return (
     <DropdownMenu>
       <Tooltip>
@@ -62,7 +67,7 @@ export default function KeyboardShortcuts() {
             <Button
               variant="ghost"
               size="icon"
-              className="size-10 md:size-8"
+              className="hidden size-8 md:inline-flex"
               aria-label="Keyboard shortcuts"
             >
               <Keyboard aria-hidden="true" />

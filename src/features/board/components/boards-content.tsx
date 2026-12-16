@@ -52,8 +52,6 @@ export default async function BoardsContent({
     redirect(buildBoardsUrl(totalPages, query));
   }
   const hasQuery = query.length > 0;
-  const rangeStart = (page - 1) * BOARDS_PAGE_SIZE + 1;
-  const rangeEnd = Math.min(page * BOARDS_PAGE_SIZE, totalCount);
 
   return (
     <>
@@ -107,33 +105,15 @@ export default async function BoardsContent({
             </div>
           </div>
 
-          {totalPages > 1 && (
-            <div className="mt-4 flex shrink-0 flex-col items-center justify-between gap-3 sm:grid sm:grid-cols-3">
-              <p className="text-muted-foreground text-xs" aria-live="polite">
-                Showing{" "}
-                <span className="text-foreground font-semibold tabular-nums">
-                  {rangeStart}–{rangeEnd}
-                </span>{" "}
-                of{" "}
-                <span className="text-foreground font-semibold tabular-nums">
-                  {totalCount}
-                </span>{" "}
-                {totalCount === 1 ? "board" : "boards"}
-              </p>
-              <div className="flex justify-center">
-                <Pagination
-                  className="mt-0"
-                  ariaLabel="Boards pagination"
-                  currentPage={page}
-                  totalPages={totalPages}
-                  hrefForPage={(pageNumber) => buildBoardsUrl(pageNumber, query)}
-                />
-              </div>
-              <p className="text-muted-foreground text-xs tabular-nums sm:text-right">
-                Page {page} of {totalPages}
-              </p>
-            </div>
-          )}
+          <Pagination
+            ariaLabel="Boards pagination"
+            currentPage={page}
+            totalPages={totalPages}
+            totalCount={totalCount}
+            pageSize={BOARDS_PAGE_SIZE}
+            itemLabel={["board", "boards"]}
+            hrefForPage={(pageNumber) => buildBoardsUrl(pageNumber, query)}
+          />
         </>
       )}
     </>

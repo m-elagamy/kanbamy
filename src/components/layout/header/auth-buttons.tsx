@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogIn, UserPlus } from "lucide-react";
+import { ArrowUpRight, LogIn, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AUTH_ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
@@ -31,6 +31,22 @@ export default function AuthButtons({
   if (user) {
     return (
       <div className={cn("flex items-center gap-2", className)}>
+        {isCompact && (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="text-foreground/85 hover:text-foreground h-8 gap-1 rounded-[8px] px-2.5 text-[13px] font-medium md:hidden"
+            asChild
+          >
+            <Link href="/dashboard" className="group">
+              <span>Dashboard</span>
+              <ArrowUpRight
+                className="text-muted-foreground size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+                aria-hidden="true"
+              />
+            </Link>
+          </Button>
+        )}
         <UserAvatar {...user} size={variant} />
       </div>
     );

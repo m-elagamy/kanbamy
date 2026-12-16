@@ -6,6 +6,9 @@ type PaginationProps = {
   currentPage: number;
   totalPages: number;
   hrefForPage: (page: number) => string;
+  totalCount?: number;
+  pageSize?: number;
+  itemLabel?: [singular: string, plural: string];
   className?: string;
 };
 
@@ -34,16 +37,24 @@ export default function Pagination({
   currentPage,
   totalPages,
   hrefForPage,
-  className = "mt-5",
+  totalCount,
+  pageSize,
+  itemLabel = ["item", "items"],
+  className = "mt-4",
 }: PaginationProps) {
   if (totalPages <= 1) return null;
 
   const pageItems = paginationItems(currentPage, totalPages);
+  const showSummary = totalCount !== undefined && pageSize !== undefined;
+  const rangeStart = showSummary ? (currentPage - 1) * pageSize + 1 : 0;
+  const rangeEnd = showSummary
+    ? Math.min(currentPage * pageSize, totalCount)
+    : 0;
 
-  return (
+  const nav = (
     <nav
       aria-label={ariaLabel}
-      className={`${className} flex shrink-0 items-center justify-center gap-1`}
+      className={`${showSummary ? "" : className} flex shrink-0 items-center justify-center gap-1`}
     >
       {currentPage <= 1 ? (
         <span
@@ -101,5 +112,29 @@ export default function Pagination({
         </Link>
       )}
     </nav>
+  );
+
+  if (!showSummary) return nav;
+
+  return (
+    <div
+      className={`${className} flex shrink-0 flex-col items-center justify-between gap-3 sm:grid sm:grid-cols-3`}
+    >
+      <p className="text-muted-foreground text-xs" aria-live="polite">
+        Showing{" "}
+        <span className="text-foreground font-semibold tabular-nums">
+          {rangeStart}–{rangeEnd}
+        </span>{" "}
+        of{" "}
+        <span className="text-foreground font-semibold tabular-nums">
+          {totalCount}
+        </span>{" "}
+        {totalCount === 1 ? itemLabel[0] : itemLabel[1]}
+      </p>
+      <div className="flex justify-center">{nav}</div>
+      <p className="text-muted-foreground text-xs tabular-nums sm:text-right">
+        Page {currentPage} of {totalPages}
+      </p>
+    </div>
   );
 }
