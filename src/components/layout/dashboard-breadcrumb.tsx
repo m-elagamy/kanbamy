@@ -71,15 +71,18 @@ const DashboardBreadcrumb = () => {
     <div className="text-muted-foreground flex min-w-0 flex-1 items-center gap-1.5 overflow-hidden text-sm">
       <Link
         href="/dashboard"
+        aria-label="Dashboard"
         className="hover:text-primary flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors"
       >
-        <Home size={14} />
-        <span>Dashboard</span>
+        <Home size={14} aria-hidden="true" />
+        <span className={pageLabel ? "hidden sm:inline" : undefined}>
+          Dashboard
+        </span>
       </Link>
       {pageLabel ? (
         <>
-          <ChevronRight size={14} />
-          <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
+          <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
+          <span className="text-foreground min-w-0 truncate whitespace-nowrap font-medium sm:max-w-64">
             {pageLabel}
           </span>
         </>

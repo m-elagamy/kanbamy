@@ -82,10 +82,10 @@ export default function BoardsPageShell({
         </div>
       </div>
 
-      <div className="shrink-0">
+      <div className="bg-background/95 sticky -top-4 z-20 -mx-4 mb-3 shrink-0 px-4 pb-2 pt-2 backdrop-blur sm:-top-6 sm:-mx-6 sm:mb-4 sm:px-6 md:static md:mx-0 md:mb-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
         <Suspense
           fallback={
-            <div className="border-border/80 bg-card/60 mb-5 flex h-10 w-full items-center rounded-lg border px-3.5 shadow-xs sm:mb-6">
+            <div className="border-border/80 bg-card/60 flex h-10 w-full items-center rounded-lg border px-3.5 shadow-xs md:mb-6">
               <Skeleton className="size-4 rounded-sm" />
               <Skeleton className="ml-3 h-3.5 w-36" />
             </div>

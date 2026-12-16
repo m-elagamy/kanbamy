@@ -12,7 +12,7 @@ export default function BoardsSearch() {
       searchingAnnouncement="Searching boards"
       updatedAnnouncement="Board search updated"
       size="md"
-      className="mb-5 sm:mb-6"
+      className="md:mb-6"
     />
   );
 }

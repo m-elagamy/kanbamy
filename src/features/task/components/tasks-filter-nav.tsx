@@ -64,7 +64,7 @@ export default function TasksFilterNav({
   }, []);
 
   return (
-    <div className="mb-4 flex shrink-0 flex-col gap-3.5">
+    <div className="bg-background/95 sticky -top-4 z-20 -mx-4 mb-4 flex shrink-0 flex-col gap-3.5 px-4 pb-3 pt-2 backdrop-blur sm:-top-6 sm:-mx-6 sm:px-6 md:static md:mx-0 md:bg-transparent md:p-0 md:backdrop-blur-none">
       <div className="border-border/70 relative border-b">
         <nav
           ref={navRef}
