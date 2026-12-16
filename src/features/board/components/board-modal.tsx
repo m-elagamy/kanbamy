@@ -67,8 +67,8 @@ const BoardModal = ({
         onOpenChange={setOpen}
         className={
           mode === "edit"
-            ? "[--form-h:25.35rem] md:[--form-h:25.6rem]"
-            : "[--form-h:30.675rem] md:[--form-h:30.925rem]"
+            ? "[--form-h:27.5rem] sm:[--form-h:25.35rem] md:[--form-h:25.6rem]"
+            : "[--form-h:35.5rem] sm:[--form-h:30.675rem] md:[--form-h:30.925rem]"
         }
       >
         {open && (

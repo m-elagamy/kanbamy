@@ -61,10 +61,10 @@ const TaskModal = ({
         onOpenChange={setOpen}
         className={
           mode === "edit"
-            ? "[--form-h:calc(28.3rem+113px)] md:[--form-h:calc(28.55rem+113px)]"
+            ? "[--form-h:calc(31rem+113px)] sm:[--form-h:calc(28.3rem+113px)] md:[--form-h:calc(28.55rem+113px)]"
             : showColumnSelector
-              ? "[--form-h:calc(27.3rem+113px)] md:[--form-h:calc(27.55rem+113px)]"
-              : "[--form-h:calc(23.675rem+113px)] md:[--form-h:calc(23.925rem+113px)]"
+              ? "[--form-h:calc(30rem+113px)] sm:[--form-h:calc(27.3rem+113px)] md:[--form-h:calc(27.55rem+113px)]"
+              : "[--form-h:calc(26.25rem+113px)] sm:[--form-h:calc(23.675rem+113px)] md:[--form-h:calc(23.925rem+113px)]"
         }
         onCloseAutoFocus={
           trigger
