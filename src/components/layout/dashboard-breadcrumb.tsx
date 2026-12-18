@@ -18,17 +18,17 @@ export function DashboardBreadcrumbFallback() {
         <span>Dashboard</span>
       </Link>
       <span data-workspace-slot="board">
-        <ChevronRight size={14} />
+        <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
         <Skeleton className="h-4 w-24" />
       </span>
       <span data-workspace-slot="tasks">
-        <ChevronRight size={14} />
+        <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
         <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
           Tasks
         </span>
       </span>
       <span data-workspace-slot="boards">
-        <ChevronRight size={14} />
+        <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
         <span className="text-foreground min-w-0 max-w-[45vw] truncate whitespace-nowrap font-medium sm:max-w-64">
           Boards
         </span>
@@ -72,7 +72,7 @@ const DashboardBreadcrumb = () => {
       <Link
         href="/dashboard"
         aria-label="Dashboard"
-        className="hover:text-primary flex shrink-0 items-center gap-1 whitespace-nowrap transition-colors"
+        className="hover:text-primary flex shrink-0 items-center gap-1 py-1.5 whitespace-nowrap transition-colors"
       >
         <Home size={14} aria-hidden="true" />
         <span className={pageLabel ? "hidden sm:inline" : undefined}>
@@ -88,7 +88,7 @@ const DashboardBreadcrumb = () => {
         </>
       ) : boardId ? (
         <>
-          <ChevronRight size={14} />
+          <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
           <Skeleton className="h-4 w-24" />
         </>
       ) : null}
