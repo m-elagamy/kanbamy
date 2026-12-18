@@ -214,7 +214,7 @@ function FloatingTaskCard({
   return (
     <motion.div
       ref={cardRef}
-      className={`border-border/70 bg-card/95 pointer-events-auto absolute z-20 hidden w-56 cursor-default rounded-xl border p-3.5 text-left shadow-[0_18px_38px_-18px_rgba(0,0,0,0.78)] xl:block ${position}`}
+      className={`border-border/70 bg-card/95 pointer-events-auto absolute z-20 hidden w-56 cursor-default rounded-xl border p-3.5 text-left shadow-[0_18px_38px_-18px_rgba(0,0,0,0.78)] 2xl:block ${position}`}
       style={{ rotate }}
       animate={
         shouldAnimate ? { y: [0, -5, 0], opacity: [0.82, 1, 0.82] } : undefined
