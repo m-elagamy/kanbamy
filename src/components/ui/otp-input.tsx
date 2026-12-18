@@ -62,7 +62,7 @@ export function OtpInput({
 
   return (
     <div
-      className="flex justify-between gap-2"
+      className="flex justify-between gap-1.5 sm:gap-2"
       role="group"
       aria-label="Verification code"
     >
@@ -81,7 +81,7 @@ export function OtpInput({
           aria-invalid={ariaInvalid}
           aria-describedby={ariaDescribedBy}
           className={cn(
-            "border-border bg-background/80 focus-visible:border-primary/60 focus-visible:ring-primary/30 h-12 w-full text-center text-lg font-semibold shadow-xs dark:bg-input/50",
+            "border-border bg-background/80 focus-visible:border-primary/60 focus-visible:ring-primary/30 h-12 w-full px-0 text-center text-lg font-semibold shadow-xs dark:bg-input/50",
             ariaInvalid && "border-destructive",
           )}
           value={digit}

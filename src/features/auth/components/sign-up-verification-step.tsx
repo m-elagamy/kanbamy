@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader, ShieldCheck } from "lucide-react";
+import { LoaderCircle, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { OtpInput } from "@/components/ui/otp-input";
@@ -38,7 +38,7 @@ export function SignUpVerificationStep({ code, error, loading, onCodeChange, onV
         </p>
       )}
       <Button disabled={loading}>
-        {loading && <Loader className="animate-spin" />}
+        {loading && <LoaderCircle className="animate-spin" />}
         Verify
       </Button>
       <Button type="button" variant="link" disabled={loading} onClick={onResend}>Resend code</Button>

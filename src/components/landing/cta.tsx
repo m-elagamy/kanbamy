@@ -48,7 +48,7 @@ export default function Cta({ children }: { children: ReactNode }) {
           without the clutter.
         </p>
 
-        <div className="flex flex-row items-start justify-center gap-2.5 sm:gap-3">
+        <div className="flex flex-row flex-wrap items-start justify-center gap-2.5 sm:gap-3">
           {children}
         </div>
 

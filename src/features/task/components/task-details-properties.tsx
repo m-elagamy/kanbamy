@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Loader2 } from "lucide-react";
+import { Check, ChevronDown, LoaderCircle } from "lucide-react";
 import type { SimplifiedColumn } from "@/features/column/types";
 import { cn } from "@/lib/utils";
 import {
@@ -57,7 +57,7 @@ export function TaskDetailsProperties({
                 title="Change status"
               >
                 {isUpdating && !isUpdatingField ? (
-                  <Loader2
+                  <LoaderCircle
                     size={13}
                     className="text-muted-foreground animate-spin"
                     aria-hidden="true"

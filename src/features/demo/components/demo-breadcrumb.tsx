@@ -10,10 +10,11 @@ export function DemoBreadcrumbFallback() {
     <div className="text-muted-foreground flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-sm">
       <Link
         href="/demo/overview"
+        aria-label="Workspace"
         className="hover:text-primary flex min-w-0 shrink-0 items-center gap-1 transition-colors"
       >
-        <Home size={14} />
-        <span>Workspace</span>
+        <Home size={14} aria-hidden="true" />
+        <span className="hidden sm:inline">Workspace</span>
       </Link>
     </div>
   );
@@ -37,18 +38,19 @@ export default function DemoBreadcrumb({ boardTitle }: { boardTitle?: string }) 
     <div className="text-muted-foreground flex min-w-0 flex-1 items-center gap-2 overflow-hidden text-sm">
       <Link
         href="/demo/overview"
+        aria-label="Workspace"
         className="hover:text-primary flex min-w-0 shrink-0 items-center gap-1 transition-colors"
       >
-        <Home size={14} />
-        <span>Workspace</span>
+        <Home size={14} aria-hidden="true" />
+        <span className="hidden sm:inline">Workspace</span>
       </Link>
-      <ChevronRight size={14} />
+      <ChevronRight size={14} className="shrink-0" aria-hidden="true" />
       {isOverview || isTasks ? (
-        <span className="text-foreground max-w-48 truncate font-medium" dir="auto">
+        <span className="text-foreground min-w-0 truncate font-medium sm:max-w-48" dir="auto">
           {isOverview ? "Overview" : "Tasks"}
         </span>
       ) : boardTitle ? (
-        <span className="text-foreground max-w-48 truncate font-medium" dir="auto">
+        <span className="text-foreground min-w-0 truncate font-medium sm:max-w-48" dir="auto">
           {boardTitle}
         </span>
       ) : (

@@ -3,7 +3,7 @@ import type { FormMode, ClientTask } from "@/lib/types";
 import GenericForm from "@/components/ui/generic-form";
 import FormField from "@/components/ui/form-field";
 import { Button } from "@/components/ui/button";
-import { CalendarDays, Columns3, Loader2, Plus, Sparkles } from "lucide-react";
+import { CalendarDays, Columns3, LoaderCircle, Plus, Sparkles } from "lucide-react";
 import taskPriorities from "@/features/task/data/task-priorities";
 import {
   formatCreatedDate,
@@ -239,7 +239,7 @@ const TaskForm = ({
               className="text-muted-foreground hover:text-foreground hover:bg-muted/50 h-6 gap-1.5 rounded px-2 text-xs font-normal transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-40"
             >
               {isSuggestingTags ? (
-                <Loader2
+                <LoaderCircle
                   className="size-3.5 animate-spin text-primary"
                   aria-hidden="true"
                 />

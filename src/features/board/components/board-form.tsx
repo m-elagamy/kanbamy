@@ -11,7 +11,7 @@ import FormField from "@/components/ui/form-field";
 import FormMessage from "@/components/ui/form-message";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Loader2, Sparkles } from "lucide-react";
+import { LoaderCircle, Sparkles } from "lucide-react";
 import { useBoardFormAction } from "@/features/board/hooks/use-board-form-action";
 import { useBoardTagSuggestions } from "@/features/ai/hooks/use-board-tag-suggestions";
 import { useWritingImprovement } from "@/features/ai/hooks/use-writing-improvement";
@@ -226,7 +226,7 @@ export default function BoardForm({
             className="text-muted-foreground hover:text-foreground hover:bg-muted/50 h-6 gap-1.5 rounded px-2 text-xs font-normal transition-colors cursor-pointer disabled:pointer-events-none disabled:opacity-40"
           >
             {isSuggestingTags ? (
-              <Loader2
+              <LoaderCircle
                 className="size-3.5 animate-spin text-primary"
                 aria-hidden="true"
               />

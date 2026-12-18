@@ -27,17 +27,27 @@ type TaskCardProps = {
   isDragDisabled?: boolean;
 };
 
-const getPriorityBorderClass = (priority: string, isHoverable: boolean) => {
+const getPriorityBorderClass = (
+  priority: string,
+  isHoverable: boolean,
+  isActive: boolean,
+) => {
   const classes = {
-    high: isHoverable
-      ? "border-s-2 border-s-destructive/55 hover:border-s-destructive/80"
-      : "border-s-2 border-s-destructive/55",
-    medium: isHoverable
-      ? "border-s-2 border-s-amber-500/50 hover:border-s-amber-500/75"
-      : "border-s-2 border-s-amber-500/50",
-    low: isHoverable
-      ? "border-s-2 border-s-sky-400/45 hover:border-s-sky-400/70"
-      : "border-s-2 border-s-sky-400/45",
+    high: isActive
+      ? "border-s-2 border-s-destructive/90"
+      : isHoverable
+        ? "border-s-2 border-s-destructive/55 hover:border-s-destructive/80"
+        : "border-s-2 border-s-destructive/55",
+    medium: isActive
+      ? "border-s-2 border-s-amber-500/85"
+      : isHoverable
+        ? "border-s-2 border-s-amber-500/50 hover:border-s-amber-500/75"
+        : "border-s-2 border-s-amber-500/50",
+    low: isActive
+      ? "border-s-2 border-s-sky-400/80"
+      : isHoverable
+        ? "border-s-2 border-s-sky-400/45 hover:border-s-sky-400/70"
+        : "border-s-2 border-s-sky-400/45",
   };
 
   return classes[priority as keyof typeof classes] ?? "border-s-border/70";
@@ -46,30 +56,30 @@ const getPriorityBorderClass = (priority: string, isHoverable: boolean) => {
 const getPrioritySheenClasses = (priority: string, isActive: boolean) => {
   const classes = {
     high: {
-      hairline: isActive ? "via-destructive/75" : "via-destructive/55",
+      hairline: isActive ? "via-destructive/95" : "via-destructive/55",
       glow: isActive
-        ? "from-destructive/[0.06] via-destructive/[0.015] h-10"
+        ? "from-destructive/[0.11] via-destructive/[0.03] h-14"
         : "from-destructive/[0.035] via-destructive/[0.008] h-8",
     },
     medium: {
-      hairline: isActive ? "via-amber-500/75" : "via-amber-500/55",
+      hairline: isActive ? "via-amber-500/95" : "via-amber-500/55",
       glow: isActive
-        ? "from-amber-500/[0.06] via-amber-500/[0.015] h-10"
+        ? "from-amber-500/[0.11] via-amber-500/[0.03] h-14"
         : "from-amber-500/[0.035] via-amber-500/[0.008] h-8",
     },
     low: {
-      hairline: isActive ? "via-sky-400/75" : "via-sky-400/55",
+      hairline: isActive ? "via-sky-400/95" : "via-sky-400/55",
       glow: isActive
-        ? "from-sky-400/[0.06] via-sky-400/[0.015] h-10"
+        ? "from-sky-400/[0.11] via-sky-400/[0.03] h-14"
         : "from-sky-400/[0.035] via-sky-400/[0.008] h-8",
     },
   };
 
   return (
     classes[priority as keyof typeof classes] ?? {
-      hairline: isActive ? "via-primary/75" : "via-primary/55",
+      hairline: isActive ? "via-primary/95" : "via-primary/55",
       glow: isActive
-        ? "from-primary/[0.06] via-primary/[0.015] h-10"
+        ? "from-primary/[0.11] via-primary/[0.03] h-14"
         : "from-primary/[0.035] via-primary/[0.008] h-8",
     }
   );
@@ -183,7 +193,7 @@ const TaskCard = ({
     "group/task relative touch-manipulation rounded-lg border px-3 py-2.5 shadow-xs outline-none",
     columnId && !isDragging && !isDropTarget && "task-card-content-visibility",
     "border-border/80 bg-card",
-    !isDragSource && getPriorityBorderClass(task.priority, isHoverable),
+    !isDragSource && getPriorityBorderClass(task.priority, isHoverable, isCardActive),
     "transition-[background-color,border-color,box-shadow,transform,opacity] duration-200 ease-out",
     "focus-visible:ring-2 focus-visible:ring-ring",
     columnId && !isDragging && "cursor-pointer",
@@ -195,7 +205,7 @@ const TaskCard = ({
       "z-50 rotate-[0.6deg] scale-[1.015] cursor-grabbing border-t-primary/35 border-e-primary/35 border-b-primary/35 bg-card/80 shadow-[0_20px_48px_-12px_rgba(0,0,0,0.35)] dark:shadow-[0_22px_52px_-12px_rgba(0,0,0,0.65)] backdrop-blur-md",
     isDropTarget && "border-primary/35 bg-primary/[0.02]",
     isCardActive &&
-      "z-10 shadow-md shadow-black/10 dark:shadow-black/40",
+      "z-10 -translate-y-px bg-accent/25 shadow-md shadow-black/10 dark:shadow-black/40",
   );
 
   return (
@@ -282,12 +292,20 @@ const TaskCard = ({
                     "group-hover/task:text-primary group-has-[[data-no-overlay]:hover]/task:text-foreground",
                   isCompleted
                     ? "text-muted-foreground/90 decoration-muted-foreground/45 line-through"
-                    : "text-foreground",
+                    : isCardActive
+                      ? "text-primary"
+                      : "text-foreground",
                   task.title.length > 30 && "line-clamp-2",
                 )}
                 title={task.title}
               >
                 {task.title}
+                {isCardActive && (
+                  <span
+                    aria-hidden="true"
+                    className="bg-primary ml-1.5 inline-block size-1.5 rounded-full align-middle shadow-[0_0_6px_var(--primary)]"
+                  />
+                )}
               </h3>
             </div>
             {task.description && (

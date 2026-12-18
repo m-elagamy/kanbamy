@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChevronDown, Loader2, X, type LucideIcon } from "lucide-react";
+import { Check, ChevronDown, LoaderCircle, X, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import taskPriorities from "@/features/task/data/task-priorities";
 import getPriorityIconColor from "@/features/task/utils/get-priority-icon-color";
@@ -58,7 +58,7 @@ export default function PrioritySelector({
   const renderInner = (hasChevron = false) => (
     <>
       {isLoading ? (
-        <Loader2
+        <LoaderCircle
           size={iconSize}
           className="text-muted-foreground animate-spin"
           aria-hidden="true"

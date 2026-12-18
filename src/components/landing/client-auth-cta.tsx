@@ -7,7 +7,7 @@ import { CtaSectionButtons } from "./cta";
 
 function HeroCtaActionsContent({ signedIn }: { signedIn: boolean }) {
   return (
-    <div className="flex flex-row items-start justify-center gap-2.5 sm:gap-3">
+    <div className="flex flex-row flex-wrap items-start justify-center gap-2.5 sm:gap-3">
       <CtaButton
         variant="cta-section"
         size="lg"

@@ -161,7 +161,7 @@ const ColumnActions = ({
               Change Status
             </DropdownMenuSubTrigger>
             {isSubDropdownOpen && (
-              <DropdownMenuSubContent className="p-0">
+              <DropdownMenuSubContent className="p-0" sideOffset={-60}>
                 <ColumnStatusSelect
                   columnStatus={columnStatus}
                   handleUpdateColumn={handleUpdateColumn}

@@ -162,6 +162,12 @@ export function MultiSelectValue({
   const isHoverBehavior = overflowBehavior === "hover";
 
   const handleOverflowMouseEnter = () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover)").matches
+    ) {
+      return;
+    }
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -171,6 +177,12 @@ export function MultiSelectValue({
   };
 
   const handleOverflowMouseLeave = () => {
+    if (
+      typeof window !== "undefined" &&
+      !window.matchMedia("(hover: hover)").matches
+    ) {
+      return;
+    }
     if (hoverTimeoutRef.current) {
       clearTimeout(hoverTimeoutRef.current);
     }
@@ -268,8 +280,8 @@ export function MultiSelectValue({
     <div
       {...props}
       className={cn(
-        "flex w-full max-w-full min-w-0 flex-1 items-center gap-1.5 overflow-hidden",
-        shouldWrap && "h-full flex-wrap",
+        "flex w-full max-w-full min-w-0 flex-1 flex-wrap items-center gap-1.5 overflow-hidden",
+        shouldWrap && "h-full",
         className,
       )}
     >
@@ -291,8 +303,9 @@ export function MultiSelectValue({
               }}
               onClick={(e) => {
                 e.stopPropagation();
-                e.preventDefault();
-                setOverflowPopoverOpen((prev) => !prev);
+                if (hoverTimeoutRef.current) {
+                  clearTimeout(hoverTimeoutRef.current);
+                }
               }}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
@@ -317,6 +330,7 @@ export function MultiSelectValue({
             sideOffset={6}
             className="border-border/80 w-64 rounded-lg p-2.5 shadow-md"
             onPointerDown={(e) => e.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
             onMouseEnter={
               isHoverBehavior ? handleOverflowMouseEnter : undefined
             }

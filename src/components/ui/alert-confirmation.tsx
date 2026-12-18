@@ -1,4 +1,4 @@
-import { Loader, Trash2 } from "lucide-react";
+import { LoaderCircle, Trash2 } from "lucide-react";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -71,7 +71,7 @@ const AlertConfirmation = ({
           >
             {isPending ? (
               <>
-                <Loader className="size-3.5 animate-spin" aria-hidden />
+                <LoaderCircle className="size-3.5 animate-spin" aria-hidden />
                 Deleting...
               </>
             ) : (

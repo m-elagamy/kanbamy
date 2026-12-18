@@ -2,7 +2,7 @@
 
 import { type RefObject, useEffect } from "react";
 import dynamic from "next/dynamic";
-import { Check, Copy, Loader2, NotebookPen, Pencil } from "lucide-react";
+import { Check, Copy, LoaderCircle, NotebookPen, Pencil } from "lucide-react";
 import type { ClientTask } from "@/lib/types";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -216,7 +216,7 @@ export function TaskDetailsDescription({
               >
                 {isSaving ? (
                   <>
-                    <Loader2 className="size-3.5 animate-spin" />
+                    <LoaderCircle className="size-3.5 animate-spin" />
                     <span>Saving...</span>
                   </>
                 ) : (

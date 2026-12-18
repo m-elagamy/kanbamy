@@ -1,4 +1,4 @@
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import type { FormMode } from "@/lib/types";
 import { DialogClose } from "./dialog";
 import AnimatedButton from "./animated-button";
@@ -59,7 +59,7 @@ export default function FormActions({
         disabled={isDisabled}
         aria-busy={isPending}
       >
-        {isPending && <Loader className="animate-spin" aria-hidden="true" />}
+        {isPending && <LoaderCircle className="animate-spin" aria-hidden="true" />}
         {buttonText}
       </AnimatedButton>
       </div>

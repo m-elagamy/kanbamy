@@ -71,7 +71,7 @@ async function NeedsAttentionViewAllLink({
       <span
         aria-label="Create an account to view all attention tasks."
         title="Create an account to view all your tasks."
-        className="text-muted-foreground inline-flex cursor-not-allowed items-center gap-1 text-sm opacity-70"
+        className="text-muted-foreground inline-flex shrink-0 cursor-not-allowed items-center gap-1 text-sm whitespace-nowrap opacity-70"
       >
         View all
         <LockKeyhole className="size-3.5" aria-hidden="true" />
@@ -82,7 +82,7 @@ async function NeedsAttentionViewAllLink({
   return (
     <Link
       href={`${basePath}/tasks?filter=attention`}
-      className="text-foreground/70 hover:text-primary group flex items-center gap-1 text-sm transition-colors"
+      className="text-foreground/70 hover:text-primary group flex shrink-0 items-center gap-1 text-sm whitespace-nowrap transition-colors"
     >
       View all
       <ChevronRight
@@ -127,7 +127,7 @@ function NeedsAttentionTaskCard({
 
   const content = (
     <>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3">
+      <div className="flex w-full min-w-0 flex-1 flex-col gap-1.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
         <div className="flex min-w-0 items-center gap-2">
           <PrioritySelector
             priority={task.priority}
@@ -149,7 +149,7 @@ function NeedsAttentionTaskCard({
         </div>
       </div>
 
-      <div className="flex shrink-0 flex-wrap items-center gap-2 self-start sm:self-auto">
+      <div className="flex w-full min-w-0 shrink-0 flex-wrap items-center gap-2 self-start sm:w-auto sm:self-auto">
         {isStale ? (
           <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-600 dark:text-amber-400">
             <Clock3
@@ -275,9 +275,9 @@ export default function NeedsAttentionSection({
 }) {
   return (
     <section aria-labelledby="focus-heading" className="shrink-0 space-y-4">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2">
+      <div className="space-y-0.5">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-2">
             <h2
               id="focus-heading"
               className="flex items-center gap-2 text-lg font-semibold"
@@ -294,19 +294,19 @@ export default function NeedsAttentionSection({
               </Suspense>
             </ErrorBoundary>
           </div>
-          <p className="text-muted-foreground mt-0.5 text-sm">
-            Stale work and high-priority tasks across your boards.
-          </p>
+          <ErrorBoundary fallback={null}>
+            <Suspense fallback={<Skeleton className="h-4 w-16 shrink-0" />}>
+              <NeedsAttentionViewAllLink
+                getOwnerId={getOwnerId}
+                basePath={basePath}
+                canNavigateTasks={canNavigateTasks}
+              />
+            </Suspense>
+          </ErrorBoundary>
         </div>
-        <ErrorBoundary fallback={null}>
-          <Suspense fallback={<Skeleton className="h-4 w-16" />}>
-            <NeedsAttentionViewAllLink
-              getOwnerId={getOwnerId}
-              basePath={basePath}
-              canNavigateTasks={canNavigateTasks}
-            />
-          </Suspense>
-        </ErrorBoundary>
+        <p className="text-muted-foreground text-sm">
+          Stale work and high-priority tasks across your boards.
+        </p>
       </div>
 
       <ErrorBoundary

@@ -48,7 +48,7 @@ export default function TagSelector({
           aria-describedby={ariaDescribedBy}
           className="w-full"
         >
-          <MultiSelectValue placeholder={placeholder} />
+          <MultiSelectValue placeholder={placeholder} maxCount={2} />
         </MultiSelectTrigger>
         <MultiSelectContent
           search={{

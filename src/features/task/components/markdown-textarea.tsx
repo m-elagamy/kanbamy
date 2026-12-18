@@ -218,7 +218,7 @@ export default function MarkdownTextarea({
   return (
     <div className={cn("space-y-1.5", className)}>
       {/* Field Label & Tab Switcher */}
-      <div className="flex items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
         {label && (
           <Label htmlFor={elementId} className="text-sm font-medium">
             {label}

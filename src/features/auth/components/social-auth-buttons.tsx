@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/ui/icons";
 
@@ -47,7 +47,7 @@ export function SocialAuthButtons({
               <span className="flex items-center gap-2 text-sm font-medium">
                 {provider === value ? (
                   <>
-                    <Loader className="animate-spin" />
+                    <LoaderCircle className="animate-spin" />
                     Connecting to {value === "oauth_github" ? "GitHub" : "Google"}
                     ...
                   </>

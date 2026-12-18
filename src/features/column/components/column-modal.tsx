@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { Loader } from "lucide-react";
+import { LoaderCircle } from "lucide-react";
 
 import AddColumnCard from "./add-column-card";
 import Modal from "@/components/ui/modal";
@@ -11,8 +11,8 @@ import { getModalTitle } from "@/components/shared/get-modal-title";
 
 const ColumnForm = dynamic(() => import("./column-form"), {
   loading: () => (
-    <div className="flex h-[151.19px] items-center justify-center">
-      <Loader size={18} className="animate-spin" />
+    <div className="flex h-[172px] items-center justify-center sm:h-[151.19px]">
+      <LoaderCircle size={18} className="animate-spin" />
     </div>
   ),
 });

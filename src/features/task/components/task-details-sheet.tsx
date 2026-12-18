@@ -109,6 +109,7 @@ export default function TaskDetailsSheet({
         <SheetContent
           side="right"
           hideClose
+          onFocusOutside={(event) => event.preventDefault()}
           onEscapeKeyDown={(event) => {
             if (cancelDescriptionEditRef.current) {
               event.preventDefault();

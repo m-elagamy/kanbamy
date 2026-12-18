@@ -57,7 +57,7 @@ function DialogContent({
       <DialogPrimitive.Content
         data-slot="dialog-content"
         className={cn(
-          "bg-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 [&_input:not([type=hidden])]:!border-border/80 [&_input:not([type=hidden])]:!bg-input/30 [&_textarea]:!border-border/80 [&_textarea]:!bg-input/30 [&_[data-slot=select-trigger]]:!border-border/80 [&_[data-slot=select-trigger]]:!bg-input/30 fixed top-[50%] left-[50%] z-50 grid w-full max-w-[calc(100%-2rem)] translate-x-[-50%] translate-y-[-50%] gap-4 rounded-lg border p-4 shadow-lg duration-200 sm:max-w-lg md:p-6",
+          "bg-popover data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 [&_input:not([type=hidden])]:!border-border/80 [&_input:not([type=hidden])]:!bg-input/30 [&_textarea]:!border-border/80 [&_textarea]:!bg-input/30 [&_[data-slot=select-trigger]]:!border-border/80 [&_[data-slot=select-trigger]]:!bg-input/30 fixed top-[50%] left-[50%] z-50 grid max-h-[min(85dvh,calc(100dvh-3rem))] w-full max-w-[calc(100%-1.5rem)] translate-x-[-50%] translate-y-[-50%] gap-4 overflow-x-hidden overflow-y-auto rounded-lg border p-4 shadow-lg duration-200 sm:max-w-lg md:p-6 [&>*]:min-w-0",
           className,
         )}
         {...props}
