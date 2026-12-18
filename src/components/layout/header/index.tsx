@@ -22,6 +22,10 @@ export default function Header() {
           <GitHubStarsLink />
         </Suspense>
         <ThemeToggleButton />
+        <span
+          aria-hidden="true"
+          className="bg-border/70 hidden h-3.5 w-px min-[360px]:block sm:h-4"
+        />
         <ClientAuthButtons variant="compact" />
       </div>
     </HeaderScrollShell>

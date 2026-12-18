@@ -14,12 +14,12 @@ export default function HeaderScrollShell({
   });
 
   return (
-    <header className="pointer-events-none sticky top-0 z-50 md:px-4 md:pt-4">
+    <header className="pointer-events-none sticky top-0 z-50 px-2.5 pt-2.5 sm:px-4 sm:pt-4">
       <div
-        className={`pointer-events-auto mx-auto flex h-12 w-full items-center justify-between gap-2 border-b px-4 backdrop-blur-md transition-colors duration-300 md:max-w-4xl md:gap-4 md:rounded-[12px] md:border md:px-5 md:shadow-sm ${
+        className={`pointer-events-auto mx-auto flex h-11 w-full max-w-4xl items-center justify-between gap-2 rounded-[11px] border px-2.5 shadow-sm backdrop-blur-md transition-colors duration-300 sm:h-12 sm:gap-4 sm:rounded-[12px] sm:px-5 ${
           isScrolled
-            ? "border-border/80 bg-background/80 md:bg-background/75"
-            : "border-border/50 bg-background/60 md:bg-background/50"
+            ? "border-border/80 bg-background/75"
+            : "border-border/50 bg-background/50"
         }`}
       >
         {children}

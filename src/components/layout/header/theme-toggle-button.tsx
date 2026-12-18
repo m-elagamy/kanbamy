@@ -13,7 +13,7 @@ export default function ThemeToggleButton() {
       variant="ghost"
       size="icon"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-      className="text-muted-foreground hover:text-foreground hidden size-8 rounded-[8px] md:inline-flex"
+      className="text-muted-foreground hover:text-foreground size-7 rounded-[8px] sm:size-8"
       aria-label="Toggle theme"
     >
       <Sun className="size-4 scale-100 rotate-0 transition-transform dark:scale-0 dark:-rotate-90" />
