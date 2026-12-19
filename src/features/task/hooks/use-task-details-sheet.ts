@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import { useShallow } from "zustand/react/shallow";
 import type { ClientTask } from "@/lib/types";
 import type { SimplifiedColumn } from "@/features/column/types";
@@ -17,7 +16,6 @@ import {
   updateTaskPositionAction,
 } from "@/features/task/actions/task";
 import handleOnError from "@/lib/utils/handle-on-error";
-import { updateUrlSearchParam } from "@/lib/workspace/url";
 import { isEditableTarget } from "@/lib/utils/keyboard";
 
 export type TaskDetailsBoardContext = {
@@ -50,7 +48,6 @@ export function useTaskDetailsSheet({
   columns: columnsProp,
   onMutate,
 }: UseTaskDetailsSheetOptions) {
-  const pathname = usePathname();
   const { copied: copiedLink, copy: copyLink } = useCopyToClipboard({
     errorMessage: "Failed to copy link",
   });
@@ -186,22 +183,6 @@ export function useTaskDetailsSheet({
     }
   };
 
-  const removeFocusQueryParam = () => {
-    updateUrlSearchParam(pathname, "focus", null);
-  };
-
-  const handleOpenChange = (isOpen: boolean) => {
-    if (!isOpen) {
-      removeFocusQueryParam();
-    }
-    onOpenChange(isOpen);
-  };
-
-  const handleEdit = () => {
-    removeFocusQueryParam();
-    onEdit();
-  };
-
   useEffect(() => {
     if (!open || confirmDelete) return;
 
@@ -218,14 +199,13 @@ export function useTaskDetailsSheet({
 
       if (event.key.toLowerCase() === "e") {
         event.preventDefault();
-        handleEdit();
+        onEdit();
       }
     };
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- React Compiler handles handleEdit stability
-  }, [open, confirmDelete]);
+  }, [open, confirmDelete, onEdit]);
 
   return {
     liveTask,
@@ -247,7 +227,7 @@ export function useTaskDetailsSheet({
     handleCopyLink,
     handleDelete,
     handleMove,
-    handleOpenChange,
-    handleEdit,
+    handleOpenChange: onOpenChange,
+    handleEdit: onEdit,
   };
 }
