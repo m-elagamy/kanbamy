@@ -18,7 +18,6 @@ import { useTaskStore } from "@/features/task/stores/task.store";
 import { getFilteredBoardTasksAction } from "@/features/task/actions/task";
 import handleOnError from "@/lib/utils/handle-on-error";
 import { cn } from "@/lib/utils";
-import { updateUrlSearchParam } from "@/lib/workspace/url";
 import BoardHeader from "./board-header";
 import ColumnsWrapper from "@/features/column/components";
 import BoardContainer from "./board-container";
@@ -157,17 +156,26 @@ export default function BoardLayout({
         new URLSearchParams(window.location.search),
       );
       setFilters(urlFilters);
-      const focus = new URLSearchParams(window.location.search).get("focus");
-      setSelectedTaskId(focus || null);
+      const urlParams = new URLSearchParams(window.location.search);
+      const taskId = urlParams.get("task") ?? urlParams.get("focus");
+      setSelectedTaskId(taskId || null);
     };
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, [setSelectedTaskId]);
 
+  const clearTaskQueryParam = () => {
+    const params = new URLSearchParams(window.location.search);
+    params.delete("task");
+    params.delete("focus");
+    const query = params.toString();
+    window.history.replaceState(null, "", query ? `${pathname}?${query}` : pathname);
+  };
+
   const handleDetailOpenChange = (open: boolean) => {
     if (!open) {
       setSelectedTaskId(null);
-      updateUrlSearchParam(pathname, "focus", null);
+      clearTaskQueryParam();
     }
   };
 
@@ -175,7 +183,7 @@ export default function BoardLayout({
     const currentId = selectedTaskId;
     setSelectedTaskId(null);
     setEditingTaskId(currentId);
-    updateUrlSearchParam(pathname, "focus", null);
+    clearTaskQueryParam();
   };
 
   const handleEditModalOpenChange = (open: boolean) => {

@@ -120,7 +120,7 @@ const TaskCard = ({
   const openTask = () => {
     if (!columnId || isDragging) return;
     setSelectedTaskId(task.id);
-    updateUrlSearchParam(pathname, "focus", task.id);
+    updateUrlSearchParam(pathname, "task", task.id);
   };
 
   const canDrag = Boolean(columnId) && !isUpdating && !isDragDisabled;

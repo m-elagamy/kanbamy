@@ -86,8 +86,8 @@ export function buildBoardsUrl(
 export function buildBoardUrl(
   basePath: string,
   boardId: string,
-  focusTaskId?: string,
+  taskId?: string,
 ): string {
   const path = basePath === "/demo" ? "/demo" : `${basePath}/${boardId}`;
-  return focusTaskId ? `${path}?focus=${focusTaskId}` : path;
+  return taskId ? `${path}?task=${taskId}` : path;
 }

@@ -113,9 +113,8 @@ export function useTaskDetailsSheet({
 
   const handleCopyLink = async () => {
     const url = new URL(window.location.href);
-    if (!url.searchParams.has("task")) {
-      url.searchParams.set("focus", liveTask.id);
-    }
+    url.searchParams.set("task", liveTask.id);
+    url.searchParams.delete("focus");
     await copyLink(url.toString());
   };
 

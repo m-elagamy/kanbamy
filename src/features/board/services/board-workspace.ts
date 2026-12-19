@@ -46,20 +46,18 @@ export function resolveBoardWorkspaceData<
   task: BoardTaskDetail | null | undefined;
   searchParams: BoardSearchParams;
 }): BoardWorkspaceData<TBoard> {
-  const taskId = searchParams.task;
-  const focusedTaskId = searchParams.focus;
+  const focusedTaskId = searchParams.task ?? searchParams.focus;
   const animateEntry = searchParams.new === "1" || searchParams.created === "1";
 
   const isValidTaskForBoard = Boolean(task && task.boardId === board.id);
   const resolvedTask = isValidTaskForBoard ? (task as ClientTask) : null;
 
-  const linkedTask = taskId ? resolvedTask : null;
   const focusedTask = focusedTaskId ? resolvedTask : null;
   const initialBoard = ensureTaskInBoard(board, focusedTask);
 
   return {
     initialBoard,
-    linkedTask,
+    linkedTask: null,
     focusedTaskId: focusedTask?.id ?? focusedTaskId,
     animateEntry,
   };

@@ -69,8 +69,8 @@ export default function TaskActions({
 
   const handleCopyLink = async () => {
     const url = new URL(window.location.href);
-    url.searchParams.set("focus", task.id);
-    url.searchParams.delete("task");
+    url.searchParams.set("task", task.id);
+    url.searchParams.delete("focus");
     await copy(url.toString());
   };
 

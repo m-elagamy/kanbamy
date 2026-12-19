@@ -417,7 +417,8 @@ export function useBoardSearch({
         state.selectedTaskId = pendingTask.id;
       });
       const params = new URLSearchParams(window.location.search);
-      params.set("focus", pendingTask.id);
+      params.set("task", pendingTask.id);
+      params.delete("focus");
       window.history.replaceState(
         null,
         "",
