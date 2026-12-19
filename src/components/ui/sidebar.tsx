@@ -88,6 +88,10 @@ function SidebarProvider({
   const [openMobile, setOpenMobile] = React.useState(false);
   const triggerRef = React.useRef<HTMLButtonElement | null>(null);
 
+  React.useLayoutEffect(() => {
+    return () => setOpenMobile(false);
+  }, []);
+
   const [_open, _setOpen] = React.useState(defaultOpen ?? false);
   const cookieOpen = React.useSyncExternalStore(
     subscribeSidebarOpen,
