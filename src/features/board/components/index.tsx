@@ -106,10 +106,18 @@ export default function BoardLayout({
   );
 
   useEffect(() => {
-    if (focusedTaskId) {
-      setSelectedTaskId(focusedTaskId);
+    const params = new URLSearchParams(window.location.search);
+    const nextTaskId = params.get("task") ?? params.get("focus") ?? focusedTaskId ?? null;
+    if (useTaskStore.getState().selectedTaskId !== nextTaskId) {
+      setSelectedTaskId(nextTaskId);
     }
-  }, [focusedTaskId, setSelectedTaskId]);
+
+    return () => {
+      const store = useTaskStore.getState();
+      if (store.selectedTaskId !== null) setSelectedTaskId(null);
+      if (store.editingTaskId !== null) setEditingTaskId(null);
+    };
+  }, [focusedTaskId, setSelectedTaskId, setEditingTaskId]);
 
   const [filters, setFilters] = useState<BoardFilters>(() =>
     parseFiltersFromSearchParams(new URLSearchParams(searchParams.toString())),
