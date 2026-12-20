@@ -99,12 +99,6 @@ export default function TaskDetailsSheet({
 
   return (
     <>
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-40 bg-black/20 transition-opacity duration-300 ${
-          open ? "opacity-100" : "opacity-0"
-        }`}
-      />
       <Sheet open={open} onOpenChange={handleOpenChange} modal={false}>
         <SheetContent
           side="right"
@@ -118,7 +112,11 @@ export default function TaskDetailsSheet({
           }}
           onPointerDownOutside={(event) => {
             const target = event.target as HTMLElement | null;
-            if (target?.closest("[data-task-card]")) {
+            if (
+              target?.closest(
+                'button, a, input, textarea, select, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="listbox"], [role="checkbox"], [data-task-card], [data-radix-popper-content-wrapper]',
+              )
+            ) {
               event.preventDefault();
             }
           }}

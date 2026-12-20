@@ -103,75 +103,74 @@ export default async function TasksContent({
         query={query}
       />
 
-      {items.length === 0 ? (
-        <div className="border-border/80 bg-card/40 shrink-0 rounded-xl border shadow-xs">
-          <EmptyState
-            size="compact"
-            className="min-h-64 py-10"
-            illustration={
-              query || filter !== "all" ? (
-                <EmptyResultsIllustration />
-              ) : (
-                <EmptyTasksIllustration />
-              )
-            }
-            title={
-              query || filter !== "all" ? "No matching tasks" : "No tasks yet"
-            }
-            description={
-              query
-                ? "Try adjusting your search query or switching to another filter."
-                : filter === "all"
-                  ? "Create a task on one of your boards to see it here."
-                  : "Try another filter or return when your workflow changes."
-            }
-            action={
-              query || filter !== "all" ? (
-                <Button variant="outline" size="sm" asChild>
-                  <Link
-                    href={
-                      query
-                        ? buildTasksUrl(basePath, filter, 1, "", sort)
-                        : buildTasksUrl(basePath, "all", 1, "", sort)
-                    }
-                  >
-                    {query ? (
-                      <>
-                        <X className="size-3.5" aria-hidden="true" />
-                        <span>Clear search</span>
-                      </>
-                    ) : (
-                      <>
-                        <RotateCcw className="size-3.5" aria-hidden="true" />
-                        <span>View all tasks</span>
-                      </>
-                    )}
-                  </Link>
-                </Button>
-              ) : undefined
-            }
-          />
-        </div>
-      ) : (
-        <>
-          <TasksList
-            items={items}
-            columnsByBoard={columnsByBoard}
-            basePath={basePath}
-          />
+      <TasksList
+        items={items}
+        columnsByBoard={columnsByBoard}
+        basePath={basePath}
+        emptyState={
+          <div className="border-border/80 bg-card/40 shrink-0 rounded-xl border shadow-xs">
+            <EmptyState
+              size="compact"
+              className="min-h-64 py-10"
+              illustration={
+                query || filter !== "all" ? (
+                  <EmptyResultsIllustration />
+                ) : (
+                  <EmptyTasksIllustration />
+                )
+              }
+              title={
+                query || filter !== "all" ? "No matching tasks" : "No tasks yet"
+              }
+              description={
+                query
+                  ? "Try adjusting your search query or switching to another filter."
+                  : filter === "all"
+                    ? "Create a task on one of your boards to see it here."
+                    : "Try another filter or return when your workflow changes."
+              }
+              action={
+                query || filter !== "all" ? (
+                  <Button variant="outline" size="sm" asChild>
+                    <Link
+                      href={
+                        query
+                          ? buildTasksUrl(basePath, filter, 1, "", sort)
+                          : buildTasksUrl(basePath, "all", 1, "", sort)
+                      }
+                    >
+                      {query ? (
+                        <>
+                          <X className="size-3.5" aria-hidden="true" />
+                          <span>Clear search</span>
+                        </>
+                      ) : (
+                        <>
+                          <RotateCcw className="size-3.5" aria-hidden="true" />
+                          <span>View all tasks</span>
+                        </>
+                      )}
+                    </Link>
+                  </Button>
+                ) : undefined
+              }
+            />
+          </div>
+        }
+      />
 
-          <Pagination
-            ariaLabel="Tasks pagination"
-            currentPage={page}
-            totalPages={totalPages}
-            totalCount={result.totalCount}
-            pageSize={TASKS_PAGE_SIZE}
-            itemLabel={["task", "tasks"]}
-            hrefForPage={(pageNumber) =>
-              buildTasksUrl(basePath, filter, pageNumber, query, sort)
-            }
-          />
-        </>
+      {items.length > 0 && (
+        <Pagination
+          ariaLabel="Tasks pagination"
+          currentPage={page}
+          totalPages={totalPages}
+          totalCount={result.totalCount}
+          pageSize={TASKS_PAGE_SIZE}
+          itemLabel={["task", "tasks"]}
+          hrefForPage={(pageNumber) =>
+            buildTasksUrl(basePath, filter, pageNumber, query, sort)
+          }
+        />
       )}
     </>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AlignLeft, ChevronRight, Clock3 } from "lucide-react";
@@ -24,18 +24,42 @@ interface TasksListProps {
   items: WorkspaceTask[];
   columnsByBoard: Record<string, Record<string, SimplifiedColumn>>;
   basePath: string;
+  emptyState?: ReactNode;
 }
 
 export default function TasksList({
   items,
   columnsByBoard,
   basePath,
+  emptyState,
 }: TasksListProps) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
   const selectedTaskId = searchParams.get("task");
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [lastSelectedTask, setLastSelectedTask] =
+    useState<WorkspaceTask | null>(null);
+
+  const matchedTask = selectedTaskId
+    ? items.find((item) => item.id === selectedTaskId) ?? null
+    : null;
+
+  if (matchedTask && matchedTask !== lastSelectedTask) {
+    setLastSelectedTask(matchedTask);
+  } else if (!selectedTaskId && lastSelectedTask !== null) {
+    setLastSelectedTask(null);
+  }
+
+  const selectedTask = selectedTaskId
+    ? matchedTask ??
+      (lastSelectedTask?.id === selectedTaskId ? lastSelectedTask : null)
+    : null;
+
+  const editingTask = editingTaskId
+    ? items.find((item) => item.id === editingTaskId) ?? null
+    : null;
 
   const setSelectedTaskId = (taskId: string | null) => {
     updateUrlSearchParam(pathname, "task", taskId);
@@ -52,17 +76,13 @@ export default function TasksList({
     setSelectedTaskId(null);
   };
 
-  const selectedTask = selectedTaskId
-    ? items.find((item) => item.id === selectedTaskId) ?? null
-    : null;
-  const editingTask = editingTaskId
-    ? items.find((item) => item.id === editingTaskId) ?? null
-    : null;
-
   return (
     <>
-      <div className="border-border/80 bg-card/70 divide-border/70 divide-y overflow-hidden rounded-xl border shadow-xs md:min-h-0 md:overflow-x-hidden md:overflow-y-auto">
-        {items.map((task) => {
+      {items.length === 0 ? (
+        emptyState
+      ) : (
+        <div className="border-border/80 bg-card/70 divide-border/70 divide-y overflow-hidden rounded-xl border shadow-xs md:min-h-0 md:overflow-x-hidden md:overflow-y-auto">
+          {items.map((task) => {
           const isStale =
             (task.attentionReason === "stale" ||
               task.attentionReason === "high-priority-stale") &&
@@ -79,6 +99,7 @@ export default function TasksList({
             <button
               key={task.id}
               type="button"
+              data-task-card="true"
               onClick={() => setSelectedTaskId(task.id)}
               className="hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring group flex w-full min-w-0 cursor-pointer flex-col items-start justify-between gap-2.5 px-4 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center sm:gap-4 sm:px-4.5 sm:py-2.5"
               aria-label={`Open ${task.title} in ${task.board.title}, ${task.column.status}, ${task.priority} priority`}
@@ -170,8 +191,9 @@ export default function TasksList({
               </div>
             </button>
           );
-        })}
-      </div>
+          })}
+        </div>
+      )}
 
       {selectedTask && (
         <TaskDetailsSheet
@@ -199,9 +221,7 @@ export default function TasksList({
           columnId={editingTask.columnId}
           open={Boolean(editingTask)}
           onOpenChange={(open) => {
-            if (!open) {
-              setEditingTaskId(null);
-            }
+            if (!open) setEditingTaskId(null);
           }}
           onSuccess={() => router.refresh()}
         />
