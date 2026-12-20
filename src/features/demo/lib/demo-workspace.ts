@@ -3,9 +3,11 @@ import "server-only";
 import { cache } from "react";
 import { auth } from "@clerk/nextjs/server";
 import { cookies } from "next/headers";
-import { notFound, redirect } from "next/navigation";
-import { getBoardByIdForUser } from "@/features/board/dal/board";
-import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
+import { redirect } from "next/navigation";
+import {
+  ensureDemoBoard,
+  getDemoBoardSummary,
+} from "@/features/demo/dal/demo-board";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { isDevAuthBypass } from "@/lib/auth";
 
@@ -22,13 +24,21 @@ export const getDemoWorkspaceContext = cache(async () => {
     redirect("/demo/enter");
   }
 
-  const [cookieStore, demoBoard] = await Promise.all([
+  const [cookieStore, existingBoard] = await Promise.all([
     cookies(),
     getDemoBoardSummary(demoSession.ownerId),
   ]);
 
+  let demoBoard = existingBoard;
   if (!demoBoard) {
-    throw new Error("Demo board is missing. Please start a new Demo session.");
+    const created = await ensureDemoBoard(demoSession.ownerId);
+    demoBoard = {
+      id: created.id,
+      createdAt: created.createdAt,
+      title: created.title,
+      description: created.description,
+      tags: created.tags,
+    };
   }
 
   return {
@@ -36,18 +46,4 @@ export const getDemoWorkspaceContext = cache(async () => {
     demoBoard,
     defaultOpen: cookieStore.get("sidebar_state")?.value === "true",
   };
-});
-
-export const getDemoBoardWorkspace = cache(async () => {
-  const context = await getDemoWorkspaceContext();
-  const board = await getBoardByIdForUser(
-    context.demoSession.ownerId,
-    context.demoBoard.id,
-  );
-
-  if (!board) {
-    notFound();
-  }
-
-  return { ...context, board };
 });
