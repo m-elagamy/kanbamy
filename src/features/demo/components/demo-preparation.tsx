@@ -3,12 +3,12 @@ import DemoPreparationStatus from "@/features/demo/components/demo-preparation-s
 
 export default function DemoPreparation() {
   return (
-    <div className="relative flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+    <div className="bg-background relative flex h-dvh w-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
       <div
         className="demo-entry-workspace-enter flex min-h-0 min-w-0 flex-1 flex-col"
         aria-hidden="true"
       >
-        <BoardSkeleton columnsNumber={4} tasksPerColumn={[3, 2, 2, 2]} />
+        <BoardSkeleton columnsNumber={4} tasksPerColumn={[2, 2, 2, 2]} />
       </div>
 
       <div

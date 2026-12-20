@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { BoardWithStats } from "@/features/board/types";
+import { getUserBoardsWithStatsForUser } from "@/features/board/dal/board";
 import {
   OverviewContent,
   OverviewPageShell,
@@ -22,13 +23,9 @@ async function getDemoBoardId() {
 }
 
 async function getDemoInitialBoards(): Promise<BoardWithStats[]> {
-  const { demoBoard } = await getDemoWorkspaceContext();
-  return [
-    {
-      ...demoBoard,
-      _count: { columns: 0, openTasks: 0 },
-    },
-  ];
+  const { demoSession, demoBoard } = await getDemoWorkspaceContext();
+  const boards = await getUserBoardsWithStatsForUser(demoSession.ownerId);
+  return boards.filter((board) => board.id === demoBoard.id);
 }
 
 export default function DemoOverviewPage() {

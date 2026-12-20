@@ -26,7 +26,7 @@ export default function DemoHeaderIndicator() {
         href="/sign-up"
         className="text-primary hover:text-primary/80 hidden items-center gap-0.5 font-medium underline-offset-4 transition-colors hover:underline sm:inline-flex"
       >
-        Create account
+        Create free account
         <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
       </Link>
     </div>

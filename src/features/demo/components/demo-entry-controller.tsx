@@ -24,7 +24,7 @@ import { AUTH_ROUTES } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { delay } from "@/lib/utils/timing";
 
-const DEMO_ENTRY_HANDOFF_DELAY_MS = 1200;
+const DEMO_ENTRY_HANDOFF_DELAY_MS = 800;
 const DEMO_ENTRY_EXIT_DURATION_MS = 200;
 
 export default function DemoEntryController({
@@ -56,6 +56,7 @@ export default function DemoEntryController({
     if (!result || !result.ok) return;
 
     markDemoSessionActive();
+    router.prefetch(result.destination);
 
     let cancelled = false;
     let timeoutId: number | undefined;

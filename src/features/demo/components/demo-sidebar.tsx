@@ -2,7 +2,6 @@
 
 import { useEffect, type ReactNode } from "react";
 import { catchError, type ErrorInfo } from "next/error";
-import { usePathname } from "next/navigation";
 import { SidebarErrorCard } from "@/components/shared/error-boundary";
 import {
   SidebarContent,
@@ -10,12 +9,16 @@ import {
   SidebarGroup,
   SidebarGroupContent,
   SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
 } from "@/components/ui/sidebar";
 import BoardsSkeleton from "@/components/layout/sidebar/boards-skeleton";
 import SidebarLabel, {
   BoardSearchFallback,
 } from "@/components/layout/sidebar/sidebar-label";
 import { Plus } from "lucide-react";
+import { BoardSearch } from "@/features/search/components/board-search";
 import type { BoardWithStats, SimplifiedBoard } from "@/features/board/types";
 import { useBoardsFolder } from "@/features/board/hooks/use-boards-folder";
 import DemoBoardItem from "./demo-board-item";
@@ -24,8 +27,48 @@ import DemoGatedNavigation, {
 } from "./demo-gated-navigation";
 import DemoIdentity from "./demo-identity";
 import DemoBoardsLabel from "./demo-boards-label";
+import DemoLockedBoardAction from "./demo-locked-board-action";
 import DemoSidebarFrame from "./demo-sidebar-frame";
-import { DemoEntrySidebarContent } from "./demo-entry-sidebar";
+
+function DemoSidebarCollapsedActions({
+  board,
+}: {
+  board: BoardWithStats;
+}) {
+  const { isMobile } = useSidebar();
+
+  if (isMobile) return null;
+
+  return (
+    <SidebarGroup className="block group-data-[state=expanded]:hidden">
+      <SidebarMenu>
+        <SidebarMenuItem>
+          <BoardSearch
+            scope="workspace"
+            workspaceTabs="boards"
+            compact
+            enableShortcut={false}
+            initialBoards={[board]}
+            initialBoardsTotalCount={1}
+            basePath="/demo"
+          />
+        </SidebarMenuItem>
+        <SidebarMenuItem>
+          <DemoLockedBoardAction side="right">
+            <SidebarMenuButton
+              type="button"
+              aria-label="Create an account to add more boards."
+              tooltip="Create board"
+              className="text-sidebar-foreground/50 hover:bg-sidebar-accent hover:text-sidebar-foreground justify-center"
+            >
+              <Plus aria-hidden="true" />
+            </SidebarMenuButton>
+          </DemoLockedBoardAction>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    </SidebarGroup>
+  );
+}
 
 export function DemoSidebarContent({
   board,
@@ -68,6 +111,7 @@ export function DemoSidebarContent({
             </div>
           </div>
         </SidebarGroup>
+        <DemoSidebarCollapsedActions board={boardWithStats} />
       </SidebarContent>
       <SidebarFooter>
         <DemoIdentity />
@@ -145,11 +189,8 @@ export function DemoSidebarBody({
   board?: SimplifiedBoard | null;
   defaultBoardsOpen?: boolean;
 }) {
-  const pathname = usePathname();
-  const isEnter = pathname === "/demo/enter";
-
-  if (isEnter || !board) {
-    return <DemoEntrySidebarContent />;
+  if (!board) {
+    return <DemoSidebarFallback />;
   }
 
   return (

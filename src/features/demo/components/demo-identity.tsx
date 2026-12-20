@@ -72,7 +72,7 @@ export default function DemoIdentity() {
               <DropdownMenuGroup>
                 <DropdownMenuItem asChild>
                   <Link href="/sign-up" className="text-primary font-medium">
-                    <UserPlus className="text-primary" /> Create account
+                    <UserPlus className="text-primary" /> Create free account
                   </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>

@@ -3,7 +3,9 @@ import { cookies } from "next/headers";
 import ErrorBoundary from "@/components/shared/error-boundary";
 import { resolveDemoSession } from "@/features/demo/lib/demo-session";
 import { getDemoBoardSummary } from "@/features/demo/dal/demo-board";
-import DemoBreadcrumb from "@/features/demo/components/demo-breadcrumb";
+import DemoBreadcrumb, {
+  DemoBreadcrumbFallback,
+} from "@/features/demo/components/demo-breadcrumb";
 import DemoHeaderIndicator from "@/features/demo/components/demo-header-indicator";
 import {
   DemoSidebarBody,
@@ -35,7 +37,7 @@ export default function DemoLayout({
           <DemoBreadcrumbAsync />
         </ErrorBoundary>
       }
-      breadcrumbFallback={<DemoBreadcrumb />}
+      breadcrumbFallback={<DemoBreadcrumbFallback />}
       headerIndicator={<DemoHeaderIndicator />}
       offlineStatus={<OfflineStatus />}
     >
@@ -55,7 +57,12 @@ async function DemoSidebarAsync() {
 
 async function DemoBreadcrumbAsync() {
   const demoBoard = await getDemoSidebarBoard();
-  return <DemoBreadcrumb boardTitle={demoBoard?.title ?? "Demo"} />;
+  return (
+    <DemoBreadcrumb
+      boardId={demoBoard?.id}
+      boardTitle={demoBoard?.title ?? "Demo"}
+    />
+  );
 }
 
 const getDemoSidebarBoard = cache(async () => {

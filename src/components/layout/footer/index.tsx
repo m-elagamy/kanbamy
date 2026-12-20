@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { Button } from "@/components/ui/button";
 import { links } from "./data";
 import KanbanLogo from "../header/kanban-logo";
+import { DemoFooterLink } from "./demo-footer-link";
 import { LegalLinks } from "./legal-links";
 import { ThemeSwitcher } from "./theme-switcher";
 
@@ -63,13 +63,11 @@ const Footer = () => {
               <nav aria-label="Product" className="flex flex-col gap-2.5">
                 {productLinks.map((item) =>
                   "isRoute" in item && item.isRoute ? (
-                    <Link
+                    <DemoFooterLink
                       key={item.href}
-                      href={item.href}
+                      label={item.label}
                       className="text-muted-foreground hover:text-foreground text-xs transition-colors sm:text-sm"
-                    >
-                      {item.label}
-                    </Link>
+                    />
                   ) : (
                     <a
                       key={item.href}
