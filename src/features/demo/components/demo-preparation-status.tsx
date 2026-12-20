@@ -38,6 +38,14 @@ export default function DemoPreparationStatus({
         <div className="relative mx-auto size-12" aria-hidden="true">
           <span
             className={cn(
+              "pointer-events-none absolute -inset-2 rounded-full blur-md transition-colors duration-500",
+              isAllDone
+                ? "bg-emerald-500/20"
+                : "bg-primary/20 animate-pulse motion-reduce:animate-none",
+            )}
+          />
+          <span
+            className={cn(
               "border-primary/20 border-t-primary/90 absolute inset-0 rounded-full border-2 animate-[spin_1.2s_linear_infinite] transition-opacity duration-300 ease-out motion-reduce:animate-none",
               isAllDone ? "opacity-0" : "opacity-100",
             )}
@@ -70,19 +78,24 @@ export default function DemoPreparationStatus({
           >
             Setting up your demo workspace
           </h1>
-          {prefersReducedMotion || isAllDone ? (
-            <p className="text-muted-foreground text-sm leading-6">
-              {subtitle}
-            </p>
-          ) : (
-            <TextShimmer
-              duration={1.1}
-              spread={2}
-              className="text-muted-foreground text-sm leading-6"
-            >
-              {subtitle}
-            </TextShimmer>
-          )}
+          <div
+            key={subtitle}
+            className="animate-in fade-in-0 duration-200 motion-reduce:animate-none"
+          >
+            {prefersReducedMotion || isAllDone ? (
+              <p className="text-muted-foreground text-sm leading-6">
+                {subtitle}
+              </p>
+            ) : (
+              <TextShimmer
+                duration={1.1}
+                spread={2}
+                className="text-muted-foreground text-sm leading-6"
+              >
+                {subtitle}
+              </TextShimmer>
+            )}
+          </div>
         </div>
 
         <ol className="border-border/45 bg-background/35 space-y-2.5 rounded-xl border px-4 py-3.5 text-left text-[13px]">
@@ -121,7 +134,13 @@ export default function DemoPreparationStatus({
                     <LoaderCircle className="size-2.5 animate-spin motion-reduce:animate-none" />
                   ) : null}
                 </span>
-                <span>{step.label}</span>
+                {isActive && !prefersReducedMotion ? (
+                  <TextShimmer duration={1.1} spread={2}>
+                    {step.label}
+                  </TextShimmer>
+                ) : (
+                  <span>{step.label}</span>
+                )}
               </li>
             );
           })}
