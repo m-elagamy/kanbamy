@@ -17,8 +17,8 @@ import DemoPreparation from "@/features/demo/components/demo-preparation";
 import { AUTH_ROUTES } from "@/lib/constants";
 import { delay } from "@/lib/utils/timing";
 
-const STEP_DURATION_MS = 800;
-const READY_PAUSE_MS = 700;
+const STEP_DURATION_MS = 700;
+const READY_PAUSE_MS = 550;
 
 export default function DemoEntryController() {
   const formRef = useRef<HTMLFormElement>(null);
