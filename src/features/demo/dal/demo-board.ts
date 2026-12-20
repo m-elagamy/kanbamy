@@ -5,43 +5,81 @@ import { createHash } from "node:crypto";
 import { Prisma, type Board, type Column, type Priority } from "@prisma/client";
 import { generateKeyBetween } from "fractional-indexing";
 import db from "@/lib/db";
+import {
+  type BoardTag,
+  type TaskTag,
+} from "@/lib/constants";
 import { cacheTag } from "next/cache";
 import { userBoardIdTag } from "@/lib/cache/tags";
 
 export const DEMO_BOARD_TITLE = "Weekly Focus";
 const DEMO_BOARD_DESCRIPTION =
   "Plan your priorities, keep work moving, and finish what matters this week.";
+const DEMO_BOARD_TAGS: BoardTag[] = ["personal", "product"];
 const DEMO_COLUMN_STATUSES = ["To Do", "Today", "In Progress", "Done"] as const;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+type DemoTaskSeed = {
+  title: string;
+  description?: string;
+  priority: Priority;
+  tags?: TaskTag[];
+  ageDays?: number;
+};
 
 const DEMO_TASKS: Record<
   (typeof DEMO_COLUMN_STATUSES)[number],
-  { title: string; description?: string; priority: Priority }[]
+  DemoTaskSeed[]
 > = {
   "To Do": [
-    { title: "Plan next week", priority: "low" },
-    { title: "Book a health checkup", priority: "high" },
+    {
+      title: "Book a health checkup",
+      priority: "high",
+      tags: ["urgent"],
+    },
+    {
+      title: "Plan next week",
+      priority: "low",
+      tags: ["docs"],
+    },
   ],
   Today: [
-    { title: "Review monthly budget", priority: "medium" },
+    {
+      title: "Review monthly budget",
+      priority: "medium",
+      tags: ["review"],
+      ageDays: 3,
+    },
     {
       title: "Finish React lesson",
       description:
         "Complete the remaining section and write down the key takeaways.",
       priority: "low",
+      tags: ["study"],
     },
   ],
   "In Progress": [
     {
       title: "Update portfolio project",
       description:
-        "Polish the project page and review mobile responsiveness.",
+        "Polish the case study page before sharing it this week.\n\n- [x] Tighten hero spacing and copy\n- [ ] Review mobile navigation and breakpoints\n- [ ] Verify dark mode contrast on cards",
       priority: "high",
+      tags: ["design", "feature"],
+      ageDays: 4,
     },
-    { title: "Read 20 pages", priority: "low" },
+    {
+      title: "Read 20 pages",
+      priority: "low",
+      tags: ["study"],
+    },
   ],
   Done: [
     { title: "Morning workout", priority: "low" },
-    { title: "Reply to important emails", priority: "low" },
+    {
+      title: "Reply to important emails",
+      priority: "low",
+      tags: ["review"],
+    },
   ],
 };
 
@@ -107,6 +145,7 @@ export async function ensureDemoBoard(ownerId: string): Promise<DemoBoard> {
           id: boardId,
           title: DEMO_BOARD_TITLE,
           description: DEMO_BOARD_DESCRIPTION,
+          tags: DEMO_BOARD_TAGS,
           order: (minOrderResult._min.order ?? 0) - 1,
           userId: ownerId,
         },
@@ -121,6 +160,7 @@ export async function ensureDemoBoard(ownerId: string): Promise<DemoBoard> {
         );
       }
 
+      const now = Date.now();
       const tasks = columns.flatMap((column) => {
         const columnTasks = DEMO_TASKS[column.status as (typeof DEMO_COLUMN_STATUSES)[number]];
         let previousOrder: string | null = null;
@@ -128,11 +168,14 @@ export async function ensureDemoBoard(ownerId: string): Promise<DemoBoard> {
         return columnTasks.map((task) => {
           const order = generateKeyBetween(previousOrder, null);
           previousOrder = order;
+          const { ageDays, ...taskData } = task;
 
           return {
-            ...task,
+            ...taskData,
+            tags: task.tags ?? [],
             columnId: column.id,
             order,
+            ...(ageDays ? { columnEnteredAt: new Date(now - ageDays * DAY_MS) } : {}),
           };
         });
       });
