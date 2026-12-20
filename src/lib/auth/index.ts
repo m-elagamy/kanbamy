@@ -3,11 +3,7 @@ import "server-only";
 import { cache } from "react";
 import { auth, currentUser } from "@clerk/nextjs/server";
 import { unauthorized } from "next/navigation";
-
-const isDevAuthBypassEnabled =
-  process.env.NODE_ENV === "development" &&
-  process.env.VERCEL_ENV !== "production" &&
-  process.env.DEV_AUTH_BYPASS === "true";
+import { isDevAuthBypassEnabled } from "@/lib/server/env";
 
 if (isDevAuthBypassEnabled) {
   console.warn("[auth] DEV_AUTH_BYPASS is enabled in development mode.");

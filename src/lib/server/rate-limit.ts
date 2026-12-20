@@ -2,6 +2,7 @@ import "server-only";
 
 import { Ratelimit } from "@upstash/ratelimit";
 import { getHashedClientIp } from "./client-ip";
+import { isDevelopment, isProductionDeployment } from "./env";
 import { getRedisClient } from "./redis";
 
 export type RateLimitWindow = "1 m" | "1 h" | "1 d";
@@ -36,6 +37,10 @@ export async function consumeRateLimit(
   rule: RateLimitRule,
   identifier: string,
 ): Promise<{ allowed: boolean; unavailable: boolean }> {
+  if (isDevelopment || !isProductionDeployment) {
+    return { allowed: true, unavailable: false };
+  }
+
   const blockOnError = rule.blockOnError ?? false;
   const limiter = getLimiter(rule);
 
