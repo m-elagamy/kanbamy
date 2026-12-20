@@ -1,22 +1,22 @@
-import BoardSkeleton from "@/features/board/components/board-skeleton";
 import DemoPreparationStatus from "@/features/demo/components/demo-preparation-status";
 
-export default function DemoPreparation() {
+export default function DemoPreparation({
+  activeStep = 0,
+}: {
+  activeStep?: number;
+}) {
   return (
-    <div className="bg-background relative flex h-dvh w-full min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
+    <div className="bg-background relative flex h-dvh w-full items-center justify-center overflow-hidden px-4">
       <div
-        className="demo-entry-workspace-enter flex min-h-0 min-w-0 flex-1 flex-col"
         aria-hidden="true"
-      >
-        <BoardSkeleton columnsNumber={4} tasksPerColumn={[2, 2, 2, 2]} />
-      </div>
-
+        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(128,128,128,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.08)_1px,transparent_1px)] mask-[radial-gradient(ellipse_60%_55%_at_50%_50%,#000_20%,transparent_100%)] bg-size-[3.5rem_3.5rem]"
+      />
       <div
-        className="pointer-events-none fixed inset-0 z-50 bg-black/10 dark:bg-black/20"
         aria-hidden="true"
+        className="bg-primary/15 pointer-events-none absolute top-1/2 left-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full blur-[96px]"
       />
 
-      <DemoPreparationStatus />
+      <DemoPreparationStatus activeStep={activeStep} />
     </div>
   );
 }

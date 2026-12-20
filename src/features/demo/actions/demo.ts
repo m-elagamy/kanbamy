@@ -3,7 +3,11 @@
 /* eslint-disable @clerk/next/require-auth-protection -- This public entry action checks Clerk auth and intentionally permits signed-out visitors to start a Demo session. */
 
 import { auth } from "@clerk/nextjs/server";
-import { createDemoSession, resolveDemoSession } from "@/features/demo/lib/demo-session";
+import {
+  createDemoSession,
+  resolveDemoSession,
+  setDemoHintCookie,
+} from "@/features/demo/lib/demo-session";
 import { ensureDemoBoard } from "@/features/demo/dal/demo-board";
 import { isDevAuthBypass } from "@/lib/auth";
 import { checkDemoCreateRateLimit } from "@/lib/server/rate-limit";
@@ -38,6 +42,8 @@ export async function startDemoAction(): Promise<StartDemoResult> {
     }
 
     session = await createDemoSession();
+  } else {
+    await setDemoHintCookie(session.expiresAt);
   }
 
   await ensureDemoBoard(session.ownerId);

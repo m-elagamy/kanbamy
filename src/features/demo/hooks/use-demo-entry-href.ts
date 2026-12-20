@@ -2,25 +2,19 @@
 
 import { useSyncExternalStore } from "react";
 
-const DEMO_ACTIVE_STORAGE_KEY = "kanbamy_demo_active";
+const DEMO_HINT_COOKIE_PATTERN = /(?:^|;\s*)kanbamy_demo_hint=1(?:;|$)/;
 
 const subscribe = () => () => {};
 
 function getSnapshot(): boolean {
   try {
-    return window.localStorage.getItem(DEMO_ACTIVE_STORAGE_KEY) === "1";
+    return DEMO_HINT_COOKIE_PATTERN.test(document.cookie);
   } catch {
     return false;
   }
 }
 
 const getServerSnapshot = () => false;
-
-export function markDemoSessionActive(): void {
-  try {
-    window.localStorage.setItem(DEMO_ACTIVE_STORAGE_KEY, "1");
-  } catch {}
-}
 
 export function useDemoEntryHref(): "/demo" | "/demo/enter" {
   const hasDemoSession = useSyncExternalStore(

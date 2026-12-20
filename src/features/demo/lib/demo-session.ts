@@ -7,6 +7,7 @@ import db from "@/lib/db";
 import { connection } from "next/server";
 
 const DEMO_COOKIE_NAME = "kanbamy_demo_session";
+const DEMO_HINT_COOKIE_NAME = "kanbamy_demo_hint";
 const DEMO_SESSION_LIFETIME_SECONDS = 7 * 24 * 60 * 60;
 const DEMO_SESSION_LIFETIME_MS = DEMO_SESSION_LIFETIME_SECONDS * 1000;
 
@@ -18,14 +19,23 @@ type DemoSession = {
 const hashDemoToken = (token: string) =>
   createHash("sha256").update(token, "utf8").digest("hex");
 
-const getDemoCookieOptions = (expiresAt: Date) => ({
-  httpOnly: true,
+const getDemoCookieOptions = (expiresAt: Date, httpOnly = true) => ({
+  httpOnly,
   sameSite: "lax" as const,
   secure: process.env.NODE_ENV === "production",
   path: "/",
   expires: expiresAt,
   maxAge: DEMO_SESSION_LIFETIME_SECONDS,
 });
+
+export async function setDemoHintCookie(expiresAt: Date): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.set(
+    DEMO_HINT_COOKIE_NAME,
+    "1",
+    getDemoCookieOptions(expiresAt, false),
+  );
+}
 
 export async function createDemoSession(): Promise<DemoSession> {
   const token = randomBytes(32).toString("base64url");
@@ -45,7 +55,8 @@ export async function createDemoSession(): Promise<DemoSession> {
   );
 
   const cookieStore = await cookies();
-  cookieStore.set(DEMO_COOKIE_NAME, token, getDemoCookieOptions(expiresAt));
+  cookieStore.set(DEMO_COOKIE_NAME, token, getDemoCookieOptions(expiresAt, true));
+  cookieStore.set(DEMO_HINT_COOKIE_NAME, "1", getDemoCookieOptions(expiresAt, false));
 
   return { ownerId, expiresAt };
 }

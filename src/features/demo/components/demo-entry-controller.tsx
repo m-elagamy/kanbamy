@@ -2,13 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  type ReactNode,
-  useActionState,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { Clock, Home, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,24 +13,18 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { startDemoAction } from "@/features/demo/actions/demo";
-import { markDemoSessionActive } from "@/features/demo/hooks/use-demo-entry-href";
+import DemoPreparation from "@/features/demo/components/demo-preparation";
 import { AUTH_ROUTES } from "@/lib/constants";
-import { cn } from "@/lib/utils";
 import { delay } from "@/lib/utils/timing";
 
-const DEMO_ENTRY_HANDOFF_DELAY_MS = 800;
-const DEMO_ENTRY_EXIT_DURATION_MS = 200;
+const STEP_DURATION_MS = 800;
+const READY_PAUSE_MS = 700;
 
-export default function DemoEntryController({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function DemoEntryController() {
   const formRef = useRef<HTMLFormElement>(null);
   const hasSubmitted = useRef(false);
-  const handoffTimerRef = useRef<Promise<void> | null>(null);
   const router = useRouter();
-  const [isExiting, setIsExiting] = useState(false);
+  const [activeStep, setActiveStep] = useState(0);
   const [result, formAction, isPending] = useActionState(
     async () => startDemoAction(),
     null,
@@ -46,40 +34,39 @@ export default function DemoEntryController({
     if (hasSubmitted.current) return;
 
     hasSubmitted.current = true;
-    handoffTimerRef.current = delay(DEMO_ENTRY_HANDOFF_DELAY_MS).then(
-      () => undefined,
-    );
     formRef.current?.requestSubmit();
   }, []);
 
   useEffect(() => {
     if (!result || !result.ok) return;
 
-    markDemoSessionActive();
-    router.prefetch(result.destination);
-
     let cancelled = false;
-    let timeoutId: number | undefined;
+    const stepDelay = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? 0
+      : STEP_DURATION_MS;
+    const readyPause = stepDelay === 0 ? 0 : READY_PAUSE_MS;
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    const exitDuration = prefersReducedMotion ? 0 : DEMO_ENTRY_EXIT_DURATION_MS;
-    const handoffTimer = handoffTimerRef.current;
-    if (!handoffTimer) return;
-
-    handoffTimer.then(() => {
+    const advance = async () => {
+      setActiveStep(1);
+      await delay(stepDelay);
       if (cancelled) return;
 
-      setIsExiting(true);
-      timeoutId = window.setTimeout(() => {
-        router.replace(result.destination);
-      }, exitDuration);
-    });
+      setActiveStep(2);
+      await delay(stepDelay);
+      if (cancelled) return;
+
+      setActiveStep(3);
+      await delay(readyPause);
+      if (cancelled) return;
+
+      router.replace(result.destination);
+    };
+
+    void advance();
 
     return () => {
       cancelled = true;
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
     };
   }, [result, router]);
 
@@ -119,11 +106,8 @@ export default function DemoEntryController({
 
   return (
     <div
-      className={cn(
-        "flex h-full min-h-0 min-w-0 flex-1 flex-col",
-        isExiting && "demo-entry-exiting",
-      )}
-      aria-busy={isPending || isExiting}
+      className="flex h-full min-h-0 min-w-0 flex-1 flex-col"
+      aria-busy={isPending || activeStep < 3}
     >
       <form
         ref={formRef}
@@ -136,7 +120,7 @@ export default function DemoEntryController({
           Continue to Demo
         </button>
       </form>
-      {children}
+      <DemoPreparation activeStep={activeStep} />
     </div>
   );
 }
