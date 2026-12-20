@@ -48,14 +48,14 @@ export default function TasksList({
 
   if (matchedTask && matchedTask !== lastSelectedTask) {
     setLastSelectedTask(matchedTask);
-  } else if (!selectedTaskId && lastSelectedTask !== null) {
-    setLastSelectedTask(null);
   }
 
   const selectedTask = selectedTaskId
     ? matchedTask ??
       (lastSelectedTask?.id === selectedTaskId ? lastSelectedTask : null)
     : null;
+
+  const activeDetailTask = selectedTask ?? lastSelectedTask;
 
   const editingTask = editingTaskId
     ? items.find((item) => item.id === editingTaskId) ?? null
@@ -83,6 +83,7 @@ export default function TasksList({
       ) : (
         <div className="border-border/80 bg-card/70 divide-border/70 divide-y overflow-hidden rounded-xl border shadow-xs md:min-h-0 md:overflow-x-hidden md:overflow-y-auto">
           {items.map((task) => {
+          const isActive = selectedTask?.id === task.id;
           const isStale =
             (task.attentionReason === "stale" ||
               task.attentionReason === "high-priority-stale") &&
@@ -101,7 +102,12 @@ export default function TasksList({
               type="button"
               data-task-card="true"
               onClick={() => setSelectedTaskId(task.id)}
-              className="hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring group flex w-full min-w-0 cursor-pointer flex-col items-start justify-between gap-2.5 px-4 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center sm:gap-4 sm:px-4.5 sm:py-2.5"
+              aria-current={isActive ? "true" : undefined}
+              className={`hover:bg-accent/50 focus-visible:bg-accent/50 focus-visible:ring-ring group flex w-full min-w-0 cursor-pointer flex-col items-start justify-between gap-2.5 px-4 py-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center sm:gap-4 sm:px-4.5 sm:py-2.5 ${
+                isActive
+                  ? "bg-accent/45 shadow-[inset_2px_0_0_0_var(--primary)]"
+                  : ""
+              }`}
               aria-label={`Open ${task.title} in ${task.board.title}, ${task.column.status}, ${task.priority} priority`}
             >
               <div className="flex w-full min-w-0 flex-1 flex-col gap-1.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3">
@@ -111,9 +117,19 @@ export default function TasksList({
                     showLabel={false}
                     className="shrink-0"
                   />
-                  <p className="text-foreground group-hover:text-primary min-w-0 truncate text-sm font-medium transition-colors">
+                  <p
+                    className={`group-hover:text-primary min-w-0 truncate text-sm font-medium transition-colors ${
+                      isActive ? "text-primary" : "text-foreground"
+                    }`}
+                  >
                     {task.title}
                   </p>
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="bg-primary size-1.5 shrink-0 rounded-full shadow-[0_0_6px_var(--primary)]"
+                    />
+                  )}
                   {task.description && (
                     <span
                       className="text-muted-foreground/45 group-hover:text-muted-foreground/75 shrink-0 transition-colors"
@@ -195,20 +211,20 @@ export default function TasksList({
         </div>
       )}
 
-      {selectedTask && (
+      {activeDetailTask && (
         <TaskDetailsSheet
-          task={selectedTask}
+          task={activeDetailTask}
           open={Boolean(selectedTask)}
           onOpenChange={(open) => {
             if (!open) setSelectedTaskId(null);
           }}
-          onEdit={() => handleEditTask(selectedTask)}
+          onEdit={() => handleEditTask(activeDetailTask)}
           board={{
-            id: selectedTask.board.id,
-            title: selectedTask.board.title,
-            href: buildBoardUrl(basePath, selectedTask.board.id),
+            id: activeDetailTask.board.id,
+            title: activeDetailTask.board.title,
+            href: buildBoardUrl(basePath, activeDetailTask.board.id),
           }}
-          columns={columnsByBoard[selectedTask.board.id]}
+          columns={columnsByBoard[activeDetailTask.board.id]}
           onMutate={() => router.refresh()}
         />
       )}

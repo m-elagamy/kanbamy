@@ -92,14 +92,6 @@ export default function BoardLayout({
     setCachedSelectedTask(selectedTask);
   }
 
-  useEffect(() => {
-    if (selectedTask || !cachedSelectedTask) return;
-    const timeout = window.setTimeout(() => {
-      setCachedSelectedTask(null);
-    }, 320);
-    return () => window.clearTimeout(timeout);
-  }, [selectedTask, cachedSelectedTask]);
-
   const activeDetailTask = selectedTask ?? cachedSelectedTask;
   const editingTask = useTaskStore((state) =>
     editingTaskId ? state.tasks[editingTaskId] : null,
