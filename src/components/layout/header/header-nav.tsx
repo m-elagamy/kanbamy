@@ -54,6 +54,7 @@ export default function HeaderNav() {
               href="/dashboard"
               label="Dashboard"
               isAppLink
+              prefetch={false}
               isHovered={hoveredHref === "/dashboard"}
               reducedMotion={Boolean(reducedMotion)}
               onHover={setHoveredHref}
@@ -80,6 +81,7 @@ function NavLinkItem({
   href,
   label,
   isAppLink = false,
+  prefetch,
   isHovered,
   reducedMotion,
   onHover,
@@ -87,6 +89,7 @@ function NavLinkItem({
   href: string;
   label: string;
   isAppLink?: boolean;
+  prefetch?: boolean;
   isHovered: boolean;
   reducedMotion: boolean;
   onHover: (href: string | null) => void;
@@ -94,6 +97,7 @@ function NavLinkItem({
   return (
     <Link
       href={href}
+      prefetch={prefetch}
       onMouseEnter={() => onHover(href)}
       onFocus={() => onHover(href)}
       onBlur={() => onHover(null)}

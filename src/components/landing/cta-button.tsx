@@ -32,6 +32,7 @@ interface CtaButtonProps {
   buttonVariant?: VariantProps<typeof buttonVariants>["variant"];
   effect?: VariantProps<typeof buttonVariants>["effect"];
   isSignedIn: boolean;
+  prefetch?: boolean;
 }
 
 const variantConfig: Record<
@@ -88,6 +89,7 @@ export default function CtaButton({
   buttonVariant,
   effect,
   isSignedIn,
+  prefetch,
 }: CtaButtonProps) {
   const demoEntryHref = useDemoEntryHref();
   const config = variantConfig[variant];
@@ -143,7 +145,10 @@ export default function CtaButton({
       size={size}
       asChild
     >
-      <Link href={href} prefetch={isSignedIn ? undefined : false}>
+      <Link
+        href={href}
+        prefetch={prefetch ?? (isSignedIn ? undefined : false)}
+      >
         <CtaLinkContent
           label={label}
           showIcon={showIcon}
@@ -174,6 +179,8 @@ function CtaLinkContent({
 }) {
   const { pending } = useLinkStatus();
   const isPending = trackPending && pending;
+  const LeadingIcon =
+    isPending && iconBeforeLabel ? LoaderCircle : IconComponent;
   const TrailingIcon = isPending ? LoaderCircle : IconComponent;
 
   return (
@@ -181,8 +188,14 @@ function CtaLinkContent({
       className="relative z-10 flex items-center gap-2"
       aria-busy={isPending || undefined}
     >
-      {showIcon && iconBeforeLabel && IconComponent && (
-        <IconComponent className={iconClassName} />
+      {showIcon && iconBeforeLabel && LeadingIcon && (
+        <LeadingIcon
+          className={cn(
+            iconClassName,
+            isPending && "animate-spin motion-reduce:animate-none",
+          )}
+          aria-hidden="true"
+        />
       )}
       {label}
       {showIcon && !iconBeforeLabel && TrailingIcon && (

@@ -5,13 +5,20 @@ import { Zap } from "lucide-react";
 import CtaButton from "./cta-button";
 import { CtaSectionButtons } from "./cta";
 
-function HeroCtaActionsContent({ signedIn }: { signedIn: boolean }) {
+function HeroCtaActionsContent({
+  signedIn,
+  prefetch,
+}: {
+  signedIn: boolean;
+  prefetch?: boolean;
+}) {
   return (
     <div className="flex flex-row flex-wrap items-start justify-center gap-2.5 sm:gap-3">
       <CtaButton
         variant="cta-section"
         size="lg"
         isSignedIn={signedIn}
+        prefetch={prefetch}
         effect="shine"
         className="max-sm:h-9 max-sm:px-4"
       />
@@ -46,7 +53,7 @@ export function ClientHeroCtaActions() {
           <HeroCtaActionsContent signedIn={false} />
         </div>
         <div data-auth-slot="signed-in">
-          <HeroCtaActionsContent signedIn={true} />
+          <HeroCtaActionsContent signedIn={true} prefetch={false} />
         </div>
       </>
     );
@@ -65,7 +72,7 @@ export function ClientCtaSectionActions() {
           <CtaSectionButtons isSignedIn={false} />
         </div>
         <div data-auth-slot="signed-in">
-          <CtaSectionButtons isSignedIn={true} />
+          <CtaSectionButtons isSignedIn={true} prefetch={false} />
         </div>
       </>
     );

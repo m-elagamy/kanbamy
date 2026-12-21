@@ -68,7 +68,13 @@ export default function Cta({ children }: { children: ReactNode }) {
   );
 }
 
-export function CtaSectionButtons({ isSignedIn }: { isSignedIn: boolean }) {
+export function CtaSectionButtons({
+  isSignedIn,
+  prefetch,
+}: {
+  isSignedIn: boolean;
+  prefetch?: boolean;
+}) {
   return (
     <>
       <div className="transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] motion-reduce:transform-none">
@@ -76,6 +82,7 @@ export function CtaSectionButtons({ isSignedIn }: { isSignedIn: boolean }) {
           variant="cta-section"
           size="lg"
           isSignedIn={isSignedIn}
+          prefetch={prefetch}
           className="max-sm:h-9 max-sm:px-4"
         />
       </div>
