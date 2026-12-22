@@ -18,9 +18,10 @@ const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
 export function getBoardBadge(
   board: BoardWithStats,
+  now = Date.now(),
 ): BoardBadgeType | null {
   const createdTime = new Date(board.createdAt).getTime();
-  const isWithin24h = Date.now() - createdTime < ONE_DAY_MS;
+  const isWithin24h = now - createdTime < ONE_DAY_MS;
 
   return isWithin24h ? "new" : null;
 }
@@ -31,12 +32,14 @@ interface BoardCardProps {
   board: BoardWithStats;
   basePath?: string;
   badge?: BoardBadgeType | null;
+  now?: number;
 }
 
 export default function BoardCard({
   board,
   basePath = "/dashboard",
   badge = null,
+  now,
 }: BoardCardProps) {
   const identity = getBoardIdentity(board.title, board.id);
   const validTags = Array.from(new Set(board.tags ?? [])).filter(isBoardTag);
@@ -161,7 +164,7 @@ export default function BoardCard({
           >
             <CalendarDays className="size-3" aria-hidden="true" />
             <time dateTime={new Date(board.createdAt).toISOString()} suppressHydrationWarning>
-              {formatRelativeDate(board.createdAt)}
+              {formatRelativeDate(board.createdAt, now)}
             </time>
           </span>
         </div>

@@ -365,7 +365,7 @@ export const getDashboardStatsForUser = cache(async (userId: string) =>
 
 async function fetchUserBoardsWithStats(
   userId: string,
-): Promise<BoardWithStats[]> {
+): Promise<{ boards: BoardWithStats[]; renderedAt: number }> {
   "use cache";
   cacheTag(userBoardsTag(userId));
   cacheLife({ revalidate: 60 });
@@ -377,7 +377,10 @@ async function fetchUserBoardsWithStats(
     take: DASHBOARD_BOARDS_LIMIT,
   });
 
-  return boards.map(toBoardWithStats);
+  return {
+    boards: boards.map(toBoardWithStats),
+    renderedAt: Date.now(),
+  };
 }
 
 export const getUserBoardsWithStatsForUser = cache(async (userId: string) =>

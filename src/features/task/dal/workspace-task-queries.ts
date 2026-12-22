@@ -131,7 +131,8 @@ async function fetchNeedsAttentionTasks(
   cacheTag(userBoardsTag(userId));
   cacheLife({ revalidate: 300 });
 
-  const staleBoundary = getStaleTaskBoundary();
+  const renderedAt = Date.now();
+  const staleBoundary = getStaleTaskBoundary(new Date(renderedAt));
   const [totalCount, ...groupItems] = await Promise.all([
     db.task.count({
       where: {
@@ -162,6 +163,7 @@ async function fetchNeedsAttentionTasks(
       .map((task) => toWorkspaceTask(task, staleBoundary) as NeedsAttentionTask),
     hasMore: totalCount > DASHBOARD_FOCUS_PREVIEW_SIZE,
     totalCount,
+    renderedAt,
   };
 }
 
@@ -186,7 +188,8 @@ const loadWorkspaceTasksOverviewPage = async (
   limit: number,
   sort: TasksSort = "default",
 ): Promise<WorkspaceTasksPage> => {
-  const staleBoundary = getStaleTaskBoundary();
+  const renderedAt = Date.now();
+  const staleBoundary = getStaleTaskBoundary(new Date(renderedAt));
   const normalizedQuery = query.trim();
   const searchWhere = buildTaskSearchWhere(normalizedQuery);
   const where: Prisma.TaskWhereInput = {

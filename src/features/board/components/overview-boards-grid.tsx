@@ -1,6 +1,5 @@
 import { cache, Suspense } from "react";
 import Link from "next/link";
-import { connection } from "next/server";
 import { ChevronRight, SquareKanban } from "lucide-react";
 import type { BoardWithStats } from "@/features/board/types";
 import {
@@ -16,6 +15,7 @@ import { OverviewBoardsCardsSkeleton } from "@/components/dashboard/overview-con
 interface OverviewBoardsData {
   boards: BoardWithStats[];
   totalBoards: number;
+  renderedAt: number;
 }
 
 const loadOverviewBoardsData = cache(
@@ -29,17 +29,18 @@ const loadOverviewBoardsData = cache(
     ]);
 
     if (demoBoardId) {
-      const allBoards = await getUserBoardsWithStatsForUser(ownerId);
+      const { boards: allBoards, renderedAt } =
+        await getUserBoardsWithStatsForUser(ownerId);
       const boards = allBoards.filter((board) => board.id === demoBoardId);
-      return { boards, totalBoards: boards.length };
+      return { boards, totalBoards: boards.length, renderedAt };
     }
 
-    const [boards, stats] = await Promise.all([
+    const [{ boards, renderedAt }, stats] = await Promise.all([
       getUserBoardsWithStatsForUser(ownerId),
       getDashboardStatsForUser(ownerId),
     ]);
 
-    return { boards, totalBoards: stats.totalBoards };
+    return { boards, totalBoards: stats.totalBoards, renderedAt };
   },
 );
 
@@ -104,10 +105,10 @@ async function OverviewBoardsCards({
   getDemoBoardId?: () => Promise<string>;
   basePath?: string;
 }) {
-  const [{ boards }] = await Promise.all([
-    loadOverviewBoardsData(getOwnerId, getDemoBoardId),
-    connection(),
-  ]);
+  const { boards, renderedAt } = await loadOverviewBoardsData(
+    getOwnerId,
+    getDemoBoardId,
+  );
 
   if (boards.length === 0) {
     return <OverviewEmptyState />;
@@ -119,8 +120,9 @@ async function OverviewBoardsCards({
         <BoardCard
           key={board.id}
           board={board}
-          badge={getBoardBadge(board)}
+          badge={getBoardBadge(board, renderedAt)}
           basePath={basePath}
+          now={renderedAt}
         />
       ))}
     </div>

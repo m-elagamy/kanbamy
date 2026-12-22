@@ -1,6 +1,5 @@
 import { cache, Suspense } from "react";
 import Link from "next/link";
-import { connection } from "next/server";
 import {
   ArrowUpRight,
   Clock3,
@@ -64,8 +63,8 @@ async function NeedsAttentionViewAllLink({
   const tasks = await loadNeedsAttentionTasks(getOwnerId);
   const attentionCount = tasks.totalCount ?? tasks.items.length;
 
-  if (attentionCount === 0 || attentionCount === 1)  return null;
-  
+  if (attentionCount === 0 || attentionCount === 1) return null;
+
   if (!canNavigateTasks) {
     return (
       <span
@@ -111,15 +110,17 @@ function NeedsAttentionTaskCard({
   task,
   basePath,
   canNavigateTasks,
+  now,
 }: {
   task: NeedsAttentionTask;
   basePath: string;
   canNavigateTasks: boolean;
+  now: number;
 }) {
   const isStale =
     task.attentionReason === "stale" ||
     task.attentionReason === "high-priority-stale";
-  const taskAgeDays = getTaskAgeDays(task.columnEnteredAt);
+  const taskAgeDays = getTaskAgeDays(task.columnEnteredAt, now);
   const boardIdentity = getBoardIdentity(task.board.title, task.board.id);
   const statusOption =
     columnStatusOptions[task.column.status as keyof typeof columnStatusOptions];
@@ -206,7 +207,7 @@ function NeedsAttentionTaskCard({
     return (
       <Link
         href={targetHref}
-        className="hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-ring group flex min-w-0 flex-col items-start justify-between gap-3 px-4 py-2.5 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center"
+        className="hover:bg-muted/40 focus-visible:bg-muted/40 focus-visible:ring-ring group flex min-w-0 flex-col items-start justify-between gap-3 px-4 py-2.5 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-inset sm:flex-row sm:items-center"
       >
         {content}
       </Link>
@@ -233,10 +234,7 @@ async function NeedsAttentionItems({
   basePath?: string;
   canNavigateTasks?: boolean;
 }) {
-  const [tasks] = await Promise.all([
-    loadNeedsAttentionTasks(getOwnerId),
-    connection(),
-  ]);
+  const tasks = await loadNeedsAttentionTasks(getOwnerId);
 
   if (tasks.items.length === 0) {
     return (
@@ -249,14 +247,18 @@ async function NeedsAttentionItems({
 
   return (
     <>
-      <AttentionSkeletonHintSync count={tasks.items.length} basePath={basePath} />
-      <div className="border-border/80 bg-card divide-border/60 overflow-hidden rounded-xl border divide-y shadow-xs">
+      <AttentionSkeletonHintSync
+        count={tasks.items.length}
+        basePath={basePath}
+      />
+      <div className="border-border/80 bg-card divide-border/60 divide-y overflow-hidden rounded-xl border shadow-xs">
         {tasks.items.map((task) => (
           <NeedsAttentionTaskCard
             key={task.id}
             task={task}
             basePath={basePath}
             canNavigateTasks={canNavigateTasks}
+            now={tasks.renderedAt}
           />
         ))}
       </div>

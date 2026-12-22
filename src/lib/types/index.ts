@@ -90,6 +90,7 @@ export type NeedsAttentionPreview = {
   items: NeedsAttentionTask[];
   hasMore: boolean;
   totalCount: number;
+  renderedAt: number;
 };
 
 export type TasksFilter =

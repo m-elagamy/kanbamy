@@ -24,7 +24,7 @@ async function getDemoBoardId() {
 
 async function getDemoInitialBoards(): Promise<BoardWithStats[]> {
   const { demoSession, demoBoard } = await getDemoWorkspaceContext();
-  const boards = await getUserBoardsWithStatsForUser(demoSession.ownerId);
+  const { boards } = await getUserBoardsWithStatsForUser(demoSession.ownerId);
   return boards.filter((board) => board.id === demoBoard.id);
 }
 
