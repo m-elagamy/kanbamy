@@ -148,6 +148,7 @@ export default function CtaButton({
       <Link
         href={href}
         prefetch={prefetch ?? (isSignedIn ? undefined : false)}
+        className="has-[[aria-busy=true]]:pointer-events-none has-[[aria-busy=true]]:opacity-50"
       >
         <CtaLinkContent
           label={label}

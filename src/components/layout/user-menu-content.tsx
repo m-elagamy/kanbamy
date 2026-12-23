@@ -52,7 +52,9 @@ export default function UserMenuContent({
           </Avatar>
           <div className="grid min-w-0 flex-1 text-left text-sm leading-tight">
             <span className="truncate font-semibold">{name}</span>
-            <span className="truncate text-xs">{email}</span>
+            <span className="text-muted-foreground truncate text-xs">
+              {email}
+            </span>
           </div>
         </div>
       </DropdownMenuLabel>
@@ -87,7 +89,7 @@ export default function UserMenuContent({
       </DropdownMenuGroup>
       <DropdownMenuSeparator />
       <DropdownMenuGroup>
-        <DropdownMenuLabel className="py-1">
+        <DropdownMenuLabel className="text-muted-foreground py-1 text-xs font-medium">
           Preferences
         </DropdownMenuLabel>
         <div className="flex items-center justify-between px-2 py-1.5 text-sm">
