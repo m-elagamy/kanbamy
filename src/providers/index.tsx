@@ -15,7 +15,7 @@ export function Providers({ children }: ProvidersProps) {
     <ClerkProvider unsafe_disableDevelopmentModeConsoleWarning>
       <ThemeProvider
         attribute="class"
-        defaultTheme="system"
+        defaultTheme="dark"
         disableTransitionOnChange
       >
         <MotionConfig reducedMotion="user">

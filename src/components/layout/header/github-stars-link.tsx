@@ -16,29 +16,29 @@ const compactFormatter = new Intl.NumberFormat("en", {
 
 function GitHubLinkPill({ formattedStars }: { formattedStars: string | null }) {
   return (
-    <Tooltip>
+    <Tooltip delayDuration={400}>
       <TooltipTrigger asChild>
         <a
           href={GITHUB_REPO_URL}
           target="_blank"
           rel="noreferrer"
-          aria-label="Give it a star on GitHub"
-          className="border-border/60 bg-muted/30 text-muted-foreground hover:bg-muted/60 hover:text-foreground hidden h-8 items-center gap-1.5 rounded-[8px] border px-3 text-[13px] font-medium transition-colors sm:inline-flex"
+          aria-label="Star Kanbamy on GitHub"
+          className="group border-border/60 bg-muted/30 text-muted-foreground hover:border-border hover:bg-muted/60 hover:text-foreground hidden h-8 items-center gap-1.5 rounded-[8px] border px-2.5 text-[13px] font-medium transition-colors sm:inline-flex"
         >
           <Icons.gitHub className="size-3.5 shrink-0" aria-hidden="true" />
-          <span className="hidden items-center gap-1.5 sm:inline-flex">
+          <span className="inline-flex items-center gap-1.5">
             <span>GitHub</span>
             {formattedStars ? (
               <span className="text-foreground/85 inline-flex items-center gap-1 tabular-nums">
                 <Star
-                  className="size-3 fill-current opacity-80"
+                  className="size-3 fill-current opacity-80 transition-colors duration-200 group-hover:text-amber-500 group-hover:opacity-100 dark:group-hover:text-amber-400"
                   aria-hidden="true"
                 />
                 <span>{formattedStars}</span>
               </span>
             ) : (
               <Star
-                className="size-3 fill-current opacity-80"
+                className="size-3 fill-current opacity-70 transition-colors duration-200 group-hover:text-amber-500 group-hover:opacity-100 dark:group-hover:text-amber-400"
                 aria-hidden="true"
               />
             )}
@@ -51,7 +51,7 @@ function GitHubLinkPill({ formattedStars }: { formattedStars: string | null }) {
             className="size-3 fill-current text-amber-500 dark:text-amber-600"
             aria-hidden="true"
           />
-          <span>Give it a star on GitHub</span>
+          <span>Star Kanbamy</span>
         </span>
       </TooltipContent>
     </Tooltip>
