@@ -29,17 +29,23 @@ export default function BoardItem({
           children: <span className="block max-w-56 truncate">{board.title}</span>,
         }}
         isActive={isActive}
-        className="data-[active=true]:!bg-sidebar-accent data-[active=true]:!text-sidebar-accent-foreground"
+        className="data-[active=true]:!bg-sidebar-accent data-[active=true]:!text-sidebar-accent-foreground group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0!"
         asChild
       >
-        <Link href={href} className="gap-2" aria-label={`Go to board ${board.title}`}>
+        <Link
+          href={href}
+          className="gap-2 group-data-[collapsible=icon]:gap-0"
+          aria-label={`Go to board ${board.title}`}
+        >
           <span
             className={`${identity.className} flex size-5 shrink-0 items-center justify-center rounded-md text-[0.625rem] leading-none font-semibold`}
             aria-hidden="true"
           >
             {identity.initial}
           </span>
-          <span dir="auto">{board.title}</span>
+          <span dir="auto" className="group-data-[collapsible=icon]:hidden">
+            {board.title}
+          </span>
         </Link>
       </SidebarMenuButton>
       <BoardActions board={board} isSidebarTrigger />
