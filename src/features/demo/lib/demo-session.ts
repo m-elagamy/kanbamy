@@ -43,16 +43,14 @@ export async function createDemoSession(): Promise<DemoSession> {
   const expiresAt = new Date(Date.now() + DEMO_SESSION_LIFETIME_MS);
   const ownerId = `demo_${randomUUID()}`;
 
-  await db.$transaction((tx) =>
-    tx.user.create({
-      data: {
-        id: ownerId,
-        isDemo: true,
-        demoTokenHash: tokenHash,
-        demoExpiresAt: expiresAt,
-      },
-    }),
-  );
+  await db.user.create({
+    data: {
+      id: ownerId,
+      isDemo: true,
+      demoTokenHash: tokenHash,
+      demoExpiresAt: expiresAt,
+    },
+  });
 
   const cookieStore = await cookies();
   cookieStore.set(DEMO_COOKIE_NAME, token, getDemoCookieOptions(expiresAt, true));
