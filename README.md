@@ -1,67 +1,59 @@
-# Kanbamy
+<div align="center">
+  <img src="src/app/icon.png" alt="Kanbamy" width="56" height="56" />
+  <h1>Kanbamy</h1>
+  <p>Personal Kanban for turning plans into a clear, manageable flow — 100% free with no limits.</p>
+  <p>
+    <a href="https://kanbamy.com/">Open Kanbamy</a>
+    ·
+    <a href="https://kanbamy.com/demo/enter">Try live demo →</a>
+  </p>
+</div>
 
-![Kanbamy](src/app/opengraph-image.png)
+---
 
-Personal Kanban for turning plans into a clear, manageable flow — 100% free with no usage limits.
+<p align="center">
+  <img src="src/app/opengraph-image.png" alt="Kanbamy" width="100%" />
+</p>
 
-[Open Kanbamy](https://kanbamy.com/) · [Try Live Demo](https://kanbamy.com/demo/enter)
+## Features
 
-Kanbamy is a personal task management application built around boards, columns, and focused execution. It keeps the everyday workflow compact: create unlimited boards, move work through its stages, polish descriptions with AI, and quickly spot the tasks that need attention.
+- **Unlimited boards & workflows** with customizable columns and reusable templates.
+- **Rich tasks** with Markdown descriptions, tags, and priority levels.
+- **AI writing & tagging** powered by Gemini to polish descriptions and suggest tags.
+- **Drag-and-drop reordering** for tasks and columns, including keyboard and screen-reader support.
+- **Search & triage** with a command palette, pagination, and needs-attention, stale, and high-priority views.
+- **Auth & instant demo** with private Clerk workspaces plus a temporary no-signup demo.
 
-A temporary demo workspace lets you explore the product immediately without creating an account.
+## Architecture
 
-## Key features
+- **Action guard & tiered rate limiting** — Every Server Action runs through `withActionGuard` for ownership checks and Upstash Redis limits (`read`, `write`, `ai`), failing closed with a global daily quota on AI calls.
+- **Fractional-index reordering** — Drag-and-drop uses `fractional-indexing` so moves update only the moved item's order key, paired with optimistic UI updates and rollback on failure.
+- **Granular caching** — Uses Next.js 16 `cacheComponents` and `partialPrefetching` with user- and board-scoped cache tags invalidated via `updateTag()`.
+- **Unified access & auto-cleanup** — Clerk accounts and ephemeral demo sessions share one request-cached `resolveWorkspaceOwner` boundary (with `unauthorized()`), while expired demo records are purged transactionally via `@vercel/schedules`.
 
-- Unlimited boards with customizable columns and reusable workflow templates
-- Tasks with Markdown descriptions, tags, and priority levels
-- AI-assisted writing improvement and smart tag suggestions
-- Drag-and-drop task and column reordering, including keyboard interaction
-- Board and workspace task search with command palette and pagination
-- Needs attention, stale, and high-priority task views
-- Clerk authentication and private, user-scoped workspaces
-- Temporary demo workspace for exploring the application without signing up
+## Getting started
 
-## Tech stack
-
-- Next.js 16 App Router, React 19, and TypeScript
-- Tailwind CSS v4, Radix UI primitives, and shadcn/ui-style components
-- Prisma 7 with PostgreSQL
-- Clerk authentication
-- Zustand, Immer, and dnd-kit
-- Zod, Motion, and Vercel Analytics / Speed Insights
-
-## Engineering highlights
-
-- Server-rendered dashboard and task pages with protected routes
-- Server Actions validate mutations before delegating to an ownership-scoped data access layer
-- Task and column reordering uses optimistic client state with rollback when persistence fails
-- Cache tags are invalidated at the user and board level after relevant mutations
-- Drag-and-drop includes keyboard sensors and task-specific screen-reader announcements
-
-## Local development
+Kanbamy runs on PostgreSQL. Copy `.env.example` to `.env.local`, fill in your keys, then:
 
 ```bash
-git clone https://github.com/m-elagamy/kanbamy.git
-cd kanbamy
 pnpm install
-```
-
-Copy `.env.example` to `.env.local` and configure:
-
-- `DATABASE_URL` (PostgreSQL connection string)
-- Clerk keys (`NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, and `CLERK_WEBHOOK_SIGNING_SECRET`)
-- `GEMINI_API_KEY` (for AI writing and tag suggestions)
-- Upstash Redis keys (`KV_REST_API_URL`, `KV_REST_API_TOKEN`, etc. for rate limiting)
-- `GITHUB_TOKEN` (optional, for higher GitHub API rate limits on repo stats)
-
-Then run the database migrations and start the development server:
-
-```bash
 pnpm db:migrate
 pnpm dev
 ```
 
-Useful checks:
+Open [http://localhost:3000](http://localhost:3000). Browse the database with `pnpm db:studio`.
+
+<details>
+<summary>Environment variables & scripts</summary>
+
+Required in `.env.local`:
+
+- `DATABASE_URL` — PostgreSQL connection string
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_WEBHOOK_SIGNING_SECRET` — Clerk authentication
+- `GEMINI_API_KEY` — AI writing improvement and tag suggestions
+- `KV_REST_API_URL`, `KV_REST_API_TOKEN` — Upstash Redis rate limiting
+
+Checks:
 
 ```bash
 pnpm lint
@@ -69,12 +61,21 @@ pnpm type-check
 pnpm build
 ```
 
-## Contributing
+</details>
 
-Contributions, bug reports, and feature suggestions are welcome. Feel free to open an issue or submit a pull request.
+## Stack
+
+- [Next.js 16](https://nextjs.org): App Router, Cache Components, Partial Prefetching, Server Actions
+- [React 19](https://react.dev) with React Compiler
+- [TypeScript](https://www.typescriptlang.org) and [Tailwind CSS v4](https://tailwindcss.com)
+- [Prisma 7](https://www.prisma.io) on PostgreSQL
+- [Clerk](https://clerk.com) authentication
+- [Google Gemini](https://ai.google.dev) for AI features
+- [Upstash Redis](https://upstash.com) for rate limiting
+- [dnd-kit](https://dndkit.com), [Zustand](https://zustand.docs.pmnd.rs), [Immer](https://immerjs.github.io/immer/), and [Zod](https://zod.dev)
 
 ## License
 
-Kanbamy is proprietary software. The source code is publicly available for viewing, but no license is granted to use, modify, or redistribute without prior permission.
+Kanbamy is proprietary software. Source code is viewable publicly, with no license granted to use, modify, or redistribute without prior permission.
 
-© 2026 Kanbamy. All rights reserved.
+Bug reports and suggestions are welcome via [GitHub Issues](https://github.com/m-elagamy/kanbamy/issues).
