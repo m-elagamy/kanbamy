@@ -15,6 +15,13 @@ const ACTION_RATE_LIMITS: Record<ActionType, RateLimitRule> = {
   ai: { prefix: "kanbamy:rl:ai", limit: 10, window: "1 m", blockOnError: true },
 };
 
+const DEMO_AI_RATE_LIMIT: RateLimitRule = {
+  prefix: "kanbamy:rl:ai-demo",
+  limit: 6,
+  window: "1 m",
+  blockOnError: true,
+};
+
 const AI_GLOBAL_DAILY_RULE: RateLimitRule = {
   prefix: "kanbamy:rl:ai-global",
   limit: 2000,
@@ -36,8 +43,12 @@ export function withActionGuard<TArgs extends unknown[], TData>(
 ): (...args: TArgs) => Promise<ServerActionResult<TData>> {
   return async (...args: TArgs): Promise<ServerActionResult<TData>> => {
     const owner = await requireWorkspaceAccess();
+    const rule =
+      actionType === "ai" && owner.isDemo
+        ? DEMO_AI_RATE_LIMIT
+        : ACTION_RATE_LIMITS[actionType];
     const { allowed, unavailable } = await consumeRateLimit(
-      ACTION_RATE_LIMITS[actionType],
+      rule,
       owner.ownerId,
     );
 
