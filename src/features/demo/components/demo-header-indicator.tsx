@@ -9,7 +9,7 @@ export default function DemoHeaderIndicator() {
     >
       <span
         className="text-foreground/90 inline-flex items-center gap-1.5 font-medium"
-        title="Live interactive demo workspace"
+        title="Temporary demo · Expires in 7 days"
       >
         <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/75 motion-reduce:animate-none" />
