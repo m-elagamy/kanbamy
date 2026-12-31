@@ -1,5 +1,3 @@
-"use client";
-
 import { Plus } from "lucide-react";
 import SidebarLabel from "@/components/layout/sidebar/sidebar-label";
 import { BoardSearch } from "@/features/search/components/board-search";
