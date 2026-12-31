@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useRef, useState, useTransition } from "react";
+import Link from "next/link";
 import { useRouter, useParams, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { Check, Ellipsis, Link2, LockKeyhole, Plus, SquarePen, TrashIcon } from "lucide-react";
+import { ArrowUpRight, Check, Ellipsis, Link2, LockKeyhole, Plus, SquarePen, TrashIcon } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -11,6 +12,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import {
+  Popover,
+  PopoverAnchor,
+  PopoverContent,
+} from "@/components/ui/popover";
 import { deleteBoardAction } from "@/features/board/actions/board";
 import { SidebarMenuAction, useSidebar } from "@/components/ui/sidebar";
 import useBoardStore from "@/features/board/stores/board.store";
@@ -73,6 +79,8 @@ export default function BoardActions({
   const isDemo = pathname.startsWith("/demo");
   const { isMobile } = useSidebar();
   const [isAlertOpen, setIsAlertOpen] = useState(false);
+  const [isDemoLockOpen, setIsDemoLockOpen] = useState(false);
+  const pendingDemoLockRef = useRef(false);
   const [isEditOpen, setIsEditOpen] = useState(false);
   const [isAddColumnOpen, setIsAddColumnOpen] = useState(false);
   const { copied, copy } = useCopyToClipboard();
@@ -106,26 +114,35 @@ export default function BoardActions({
   };
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {isSidebarTrigger ? (
-          <SidebarMenuAction
-            className="top-[3px]! size-7 peer-data-[active=true]/menu-button:opacity-100"
-            showOnHover
-          >
-            <Ellipsis />
-            <span className="sr-only">Open menu</span>
-          </SidebarMenuAction>
-        ) : (
-          <Button variant="ghost" size="icon" className="size-8">
-            <Ellipsis />
-            <span className="sr-only">Open menu</span>
-          </Button>
-        )}
-      </DropdownMenuTrigger>
+    <Popover open={isDemoLockOpen} onOpenChange={setIsDemoLockOpen}>
+      <DropdownMenu>
+        <PopoverAnchor asChild>
+          <DropdownMenuTrigger asChild>
+            {isSidebarTrigger ? (
+              <SidebarMenuAction
+                className="top-[3px]! size-7 peer-data-[active=true]/menu-button:opacity-100"
+                showOnHover
+              >
+                <Ellipsis />
+                <span className="sr-only">Open menu</span>
+              </SidebarMenuAction>
+            ) : (
+              <Button variant="ghost" size="icon" className="size-8">
+                <Ellipsis />
+                <span className="sr-only">Open menu</span>
+              </Button>
+            )}
+          </DropdownMenuTrigger>
+        </PopoverAnchor>
       <DropdownMenuContent
         side={isSidebarTrigger && !isMobile ? "right" : "bottom"}
         align={isSidebarTrigger ? "start" : "end"}
+        onCloseAutoFocus={(event) => {
+          if (!pendingDemoLockRef.current) return;
+          pendingDemoLockRef.current = false;
+          event.preventDefault();
+          setIsDemoLockOpen(true);
+        }}
       >
         {showAddColumn && (
           <DropdownMenuItem
@@ -160,8 +177,10 @@ export default function BoardActions({
         </DropdownMenuItem>
         {isDemo ? (
           <DropdownMenuItem
-            disabled
-            className="h-8 gap-2 px-2 py-1.5"
+            className="text-muted-foreground h-8 cursor-pointer gap-2 px-2 py-1.5"
+            onSelect={() => {
+              pendingDemoLockRef.current = true;
+            }}
             aria-label="Delete board. Create an account to delete boards."
           >
             <TrashIcon size={16} />
@@ -215,6 +234,30 @@ export default function BoardActions({
           }}
         />
       )}
-    </DropdownMenu>
+      </DropdownMenu>
+      {isDemo && (
+        <PopoverContent
+          side={isSidebarTrigger && !isMobile ? "right" : "bottom"}
+          align={isSidebarTrigger ? "start" : "end"}
+          className="w-64 space-y-3 p-3.5"
+        >
+          <div className="space-y-1">
+            <p className="flex items-center gap-1.5 text-xs font-semibold">
+              <LockKeyhole className="text-primary size-3.5" aria-hidden="true" />
+              <span>One board in demo</span>
+            </p>
+            <p className="text-muted-foreground text-xs leading-relaxed">
+              Create a free account to add, edit, and delete unlimited boards and save your work.
+            </p>
+          </div>
+          <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
+            <Link href="/sign-up">
+              <span>Create free account</span>
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          </Button>
+        </PopoverContent>
+      )}
+    </Popover>
   );
 }
