@@ -4,7 +4,7 @@ import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter, useParams, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
-import { ArrowUpRight, Check, Ellipsis, Link2, LockKeyhole, Plus, SquarePen, TrashIcon } from "lucide-react";
+import { Check, Ellipsis, Link2, LockKeyhole, Plus, SquarePen, TrashIcon, UserPlus } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -252,8 +252,8 @@ export default function BoardActions({
           </div>
           <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
             <Link href="/sign-up">
+              <UserPlus className="size-3.5" aria-hidden="true" />
               <span>Create free account</span>
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
             </Link>
           </Button>
         </PopoverContent>

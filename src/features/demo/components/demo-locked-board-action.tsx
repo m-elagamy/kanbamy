@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, LockKeyhole } from "lucide-react";
+import { LockKeyhole, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -32,8 +32,8 @@ export default function DemoLockedBoardAction({
         </div>
         <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
           <Link href="/sign-up">
+            <UserPlus className="size-3.5" aria-hidden="true" />
             <span>Create free account</span>
-            <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </Button>
       </PopoverContent>

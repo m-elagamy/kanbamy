@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  ArrowUpRight,
+  ArrowRight,
   ChevronsUpDown,
   Home,
   LogIn,
@@ -88,7 +88,7 @@ export default function DemoIdentity() {
                 <Link href="/sign-up" className="text-primary">
                   <UserPlus className="text-primary" aria-hidden="true" />
                   <span>Create free account</span>
-                  <ArrowUpRight
+                  <ArrowRight
                     className="text-primary/70 ml-auto size-3.5 shrink-0"
                     aria-hidden="true"
                   />
