@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import BoardLayout from "@/features/board/components";
 import BoardLoading from "@/features/board/components/board-loading";
@@ -51,3 +52,9 @@ export default function DemoPage({
     </Suspense>
   );
 }
+
+export const metadata: Metadata = {
+  title: "Demo Board",
+  description:
+    "Explore a live interactive Kanbamy board with a temporary demo session.",
+};
