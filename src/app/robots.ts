@@ -7,6 +7,7 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: [
         "/dashboard/",
+        "/demo/",
         "/welcome/",
         "/api/",
         "/sso-callback/",
