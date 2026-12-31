@@ -57,7 +57,7 @@ function DemoSidebarCollapsedActions({
           <DemoLockedBoardAction side="right">
             <SidebarMenuButton
               type="button"
-              aria-label="Create an account to add more boards."
+              aria-label="Create a free account to add more boards."
               tooltip="Create board"
               className="text-sidebar-foreground/50 hover:bg-sidebar-accent hover:text-sidebar-foreground justify-center"
             >

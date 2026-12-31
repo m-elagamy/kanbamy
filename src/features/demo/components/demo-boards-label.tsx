@@ -15,7 +15,7 @@ export default function DemoBoardsLabel({
   isOpen?: boolean;
   onToggle?: () => void;
 }) {
-  const message = "Create an account to add more boards.";
+  const message = "Create a free account to add more boards.";
 
   return (
     <SidebarLabel
