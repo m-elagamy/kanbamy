@@ -1,7 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronsUpDown, Home, LogIn, UserPlus, UserRound } from "lucide-react";
+import {
+  ArrowUpRight,
+  ChevronsUpDown,
+  Home,
+  LogIn,
+  UserPlus,
+  UserRound,
+} from "lucide-react";
 import { ThemeSwitcher } from "@/components/layout/footer/theme-switcher";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
@@ -32,7 +39,7 @@ export default function DemoIdentity() {
             >
               <span className="relative block shrink-0">
                 <Avatar className="h-8 w-8 rounded-lg ring-1 ring-border/70">
-                  <AvatarFallback className="bg-muted text-foreground/75 rounded-lg">
+                  <AvatarFallback className="bg-muted text-foreground rounded-lg">
                     <UserRound className="size-4" aria-hidden="true" />
                   </AvatarFallback>
                 </Avatar>
@@ -40,7 +47,7 @@ export default function DemoIdentity() {
                   aria-hidden="true"
                   className="absolute right-0 bottom-0 flex size-3 items-center justify-center"
                 >
-                  <span className="border-background bg-muted-foreground/70 relative size-2.5 rounded-full border-2" />
+                  <span className="border-background relative size-2.5 rounded-full border-2 bg-emerald-500" />
                 </span>
               </span>
               <div className="grid min-w-0 flex-1 text-left text-sm leading-tight group-data-[collapsible=icon]:hidden">
@@ -60,24 +67,31 @@ export default function DemoIdentity() {
             <DropdownMenuLabel className="text-popover-foreground p-0 font-normal">
               <div className="flex items-center gap-2.5 px-1.5 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 shrink-0 rounded-lg ring-1 ring-border/70">
-                  <AvatarFallback className="bg-muted text-foreground/75 rounded-lg">
+                  <AvatarFallback className="bg-muted text-foreground rounded-lg">
                     <UserRound className="size-4" aria-hidden="true" />
                   </AvatarFallback>
                 </Avatar>
                 <div className="grid min-w-0 flex-1 leading-tight">
                   <span className="truncate font-semibold">Guest</span>
                   <span className="text-muted-foreground truncate text-xs">
-                    Temporary workspace
+                    Demo workspace
                   </span>
                 </div>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem asChild>
-                <Link href="/sign-up" className="text-primary focus:text-primary font-medium">
+              <DropdownMenuItem
+                asChild
+                className="focus:bg-primary/10 focus:text-primary font-medium"
+              >
+                <Link href="/sign-up" className="text-primary">
                   <UserPlus className="text-primary" aria-hidden="true" />
                   <span>Create free account</span>
+                  <ArrowUpRight
+                    className="text-primary/70 ml-auto size-3.5 shrink-0"
+                    aria-hidden="true"
+                  />
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>

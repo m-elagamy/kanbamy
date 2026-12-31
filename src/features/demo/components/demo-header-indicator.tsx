@@ -5,18 +5,18 @@ export default function DemoHeaderIndicator() {
   return (
     <div
       aria-label="Demo workspace"
-      className="border-border/70 bg-muted/45 inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs sm:gap-2 sm:px-3"
+      className="border-border/80 bg-card/75 hover:border-border inline-flex h-7 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs shadow-2xs transition-colors sm:gap-2 sm:px-3"
     >
       <span
-        className="text-muted-foreground inline-flex items-center gap-1.5 font-medium"
-        title="Temporary demo workspace"
+        className="text-foreground/90 inline-flex items-center gap-1.5 font-medium"
+        title="Live interactive demo workspace"
       >
-        <span
-          className="bg-primary size-1.5 shrink-0 rounded-full"
-          aria-hidden="true"
-        />
+        <span className="relative flex size-1.5 shrink-0" aria-hidden="true">
+          <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/75 motion-reduce:animate-none" />
+          <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500" />
+        </span>
         <span className="sm:hidden">Demo</span>
-        <span className="hidden sm:inline">Demo mode</span>
+        <span className="hidden sm:inline">Live demo</span>
       </span>
       <span
         aria-hidden="true"
@@ -24,10 +24,10 @@ export default function DemoHeaderIndicator() {
       />
       <Link
         href="/sign-up"
-        className="text-foreground hover:text-primary hidden items-center gap-0.5 font-medium underline-offset-4 transition-colors hover:underline sm:inline-flex"
+        className="text-primary hover:text-primary/80 hidden items-center gap-0.5 font-medium underline-offset-4 transition-colors hover:underline sm:inline-flex"
       >
         Create free account
-        <ArrowUpRight className="text-muted-foreground size-3 shrink-0" aria-hidden="true" />
+        <ArrowUpRight className="size-3 shrink-0" aria-hidden="true" />
       </Link>
     </div>
   );
