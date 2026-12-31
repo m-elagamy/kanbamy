@@ -12,15 +12,17 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-const gatedFeatures = [
+const navigationItems = [
   {
     key: "overview",
     label: "Overview",
+    href: "/demo/overview",
     icon: LayoutDashboard,
   },
   {
     key: "tasks",
     label: "Tasks",
+    href: "/demo/tasks",
     icon: ListTodo,
   },
 ] as const;
@@ -35,29 +37,19 @@ function DemoGatedNavigationContent({
       <SidebarGroupLabel className="uppercase">Workspace</SidebarGroupLabel>
       <SidebarGroupContent>
         <SidebarMenu>
-          {gatedFeatures.map((feature) => {
-            const Icon = feature.icon;
+          {navigationItems.map((item) => {
+            const Icon = item.icon;
 
             return (
-              <SidebarMenuItem key={feature.key}>
+              <SidebarMenuItem key={item.key}>
                 <SidebarMenuButton
-                  tooltip={feature.label}
-                  isActive={
-                    feature.key === "overview"
-                      ? pathname === "/demo/overview"
-                      : pathname === "/demo/tasks"
-                  }
+                  tooltip={item.label}
+                  isActive={pathname === item.href}
                   asChild
                 >
-                  <Link
-                    href={
-                      feature.key === "overview"
-                        ? "/demo/overview"
-                        : "/demo/tasks"
-                    }
-                  >
+                  <Link href={item.href}>
                     <Icon />
-                    <span>{feature.label}</span>
+                    <span>{item.label}</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

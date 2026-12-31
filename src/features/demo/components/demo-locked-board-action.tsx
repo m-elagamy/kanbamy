@@ -23,16 +23,16 @@ export default function DemoLockedBoardAction({
       <PopoverContent side={side} align="end" className="w-64 space-y-3 p-3.5">
         <div className="space-y-1">
           <p className="flex items-center gap-1.5 text-xs font-semibold">
-            <LockKeyhole className="size-3.5 text-amber-500" aria-hidden="true" />
+            <LockKeyhole className="text-primary size-3.5" aria-hidden="true" />
             <span>One board in demo</span>
           </p>
           <p className="text-muted-foreground text-xs leading-relaxed">
-            Create an account to add unlimited boards and save your work.
+            Create a free account to add unlimited boards and save your work.
           </p>
         </div>
         <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
           <Link href="/sign-up">
-            <span>Create account</span>
+            <span>Create free account</span>
             <ArrowUpRight className="size-3.5" aria-hidden="true" />
           </Link>
         </Button>
