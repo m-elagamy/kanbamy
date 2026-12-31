@@ -39,6 +39,9 @@ export default function CopyBoardLink() {
 
   if (!isDashboardBoard && !isDemoBoard) return null;
 
+  const copyLabel = isDemoBoard ? "Copy demo link" : "Copy board link";
+  const copiedLabel = isDemoBoard ? "Demo link copied!" : "Link copied!";
+
   return (
     <Tooltip>
       <TooltipTrigger asChild>
@@ -47,7 +50,7 @@ export default function CopyBoardLink() {
           size="icon"
           className="text-muted-foreground hover:text-foreground size-10 cursor-pointer md:size-8"
           onClick={() => copy(window.location.href)}
-          aria-label={copied ? "Link copied" : "Copy board link"}
+          aria-label={copied ? "Link copied" : copyLabel}
         >
           {copied ? (
             <Check className="size-4 text-emerald-500" aria-hidden="true" />
@@ -55,12 +58,12 @@ export default function CopyBoardLink() {
             <Link2 className="size-4" aria-hidden="true" />
           )}
           <span className="sr-only" role="status">
-            {copied ? "Board link copied" : ""}
+            {copied ? copiedLabel : ""}
           </span>
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom">
-        {copied ? "Link copied!" : "Copy board link"}
+        {copied ? copiedLabel : copyLabel}
       </TooltipContent>
     </Tooltip>
   );
