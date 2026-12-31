@@ -71,4 +71,4 @@ pnpm build
 
 ---
 
-© 2026 Kanbamy. All rights reserved.
+<sub>© 2026 Kanbamy. All rights reserved.</sub>
