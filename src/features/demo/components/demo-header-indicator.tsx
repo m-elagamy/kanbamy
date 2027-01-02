@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { UserPlus } from "lucide-react";
 
 export default function DemoHeaderIndicator() {
@@ -23,7 +24,7 @@ export default function DemoHeaderIndicator() {
         className="bg-border hidden h-3 w-px sm:block"
       />
       <Link
-        href="/sign-up"
+        href={AUTH_ROUTES.SIGN_UP}
         className="text-primary hover:text-primary/80 hidden items-center gap-1 font-medium underline-offset-4 transition-colors hover:underline sm:inline-flex"
       >
         <UserPlus className="size-3 shrink-0" aria-hidden="true" />

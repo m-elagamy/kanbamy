@@ -2,7 +2,9 @@
 
 import { useClerk, useSignUp } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState } from "react";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -41,7 +43,7 @@ export function SignUpView() {
     decorateUrl,
   }: {
     decorateUrl: (url: string) => string;
-  }) => router.push(decorateUrl("/welcome"));
+  }) => router.push(decorateUrl("/welcome") as Route);
   function validateField(field: string, value: string, schema: typeof emailPasswordSchema.shape.email) {
     const message = getValidationMessage(schema, value);
     setFieldErrors((current) => message ? { ...current, [field]: message } : Object.fromEntries(Object.entries(current).filter(([key]) => key !== field)));
@@ -156,7 +158,7 @@ export function SignUpView() {
         className="ps-1"
           variant="link"
           size="sm"
-          onClick={() => router.push("/sign-in")}
+          onClick={() => router.push(AUTH_ROUTES.SIGN_IN)}
         >
           Sign in
         </Button>

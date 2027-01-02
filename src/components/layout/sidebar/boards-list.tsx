@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import { buildBoardUrl } from "@/lib/workspace/url";
 import { usePathname } from "next/navigation";
 import { ChevronRight, Inbox } from "lucide-react";
 import { SidebarMenu, SidebarMenuSubButton } from "@/components/ui/sidebar";
@@ -59,7 +60,7 @@ export function BoardsList({ boards, totalCount }: BoardsListProps) {
       <SidebarMenu>
         {visibleBoards.map((board) => {
           const isActive = isActiveBoard(board.id);
-          const href = `/dashboard/${board.id}`;
+          const href = buildBoardUrl("/dashboard", board.id);
 
           return (
             <BoardItem

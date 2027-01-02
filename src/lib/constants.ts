@@ -1,3 +1,5 @@
+import type { Route } from "next";
+
 export const SITE_URL = "https://kanbamy.com";
 
 export const BOARDS_LIST_LIMIT = 12;
@@ -25,8 +27,8 @@ export const BOARD_TEMPLATE_STATUSES = {
 } as const satisfies Record<string, readonly string[]>;
 
 export const AUTH_ROUTES = {
-  SIGN_IN: "/sign-in",
-  SIGN_UP: "/sign-up",
+  SIGN_IN: "/sign-in" as Route,
+  SIGN_UP: "/sign-up" as Route,
 } as const;
 
 export const CTA_CONFIG = {
@@ -79,5 +81,3 @@ export const BOARD_TAGS = [
 ] as const;
 
 export type BoardTag = (typeof BOARD_TAGS)[number];
-
-

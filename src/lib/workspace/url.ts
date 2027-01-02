@@ -1,7 +1,8 @@
 import type { TasksFilter, TasksSort } from "@/lib/types";
+import type { Route } from "next";
 
 export interface BuildPaginatedUrlOptions {
-  basePath: string;
+  basePath: "/dashboard/tasks" | "/demo/tasks" | "/dashboard/boards";
   page?: number;
   query?: string;
   params?: Record<string, string | undefined | null>;
@@ -12,7 +13,7 @@ export function buildPaginatedUrl({
   page = 1,
   query = "",
   params = {},
-}: BuildPaginatedUrlOptions): string {
+}: BuildPaginatedUrlOptions): Route {
   const searchParams = new URLSearchParams();
 
   for (const [key, value] of Object.entries(params)) {
@@ -31,7 +32,7 @@ export function buildPaginatedUrl({
   }
 
   const search = searchParams.toString();
-  return `${basePath}${search ? `?${search}` : ""}`;
+  return search ? `${basePath}?${search}` : basePath;
 }
 
 export function updateUrlSearchParam(
@@ -61,7 +62,7 @@ export function buildTasksUrl(
   sort: TasksSort = "default",
 ) {
   return buildPaginatedUrl({
-    basePath: `${basePath}/tasks`,
+    basePath: basePath === "/demo" ? "/demo/tasks" : "/dashboard/tasks",
     page,
     query,
     params: {
@@ -74,10 +75,9 @@ export function buildTasksUrl(
 export function buildBoardsUrl(
   page = 1,
   query = "",
-  basePath = "/dashboard/boards",
 ) {
   return buildPaginatedUrl({
-    basePath,
+    basePath: "/dashboard/boards",
     page,
     query,
   });
@@ -87,7 +87,7 @@ export function buildBoardUrl(
   basePath: string,
   boardId: string,
   taskId?: string,
-): string {
+): Route {
   const path = basePath === "/demo" ? "/demo" : `${basePath}/${boardId}`;
-  return taskId ? `${path}?task=${taskId}` : path;
+  return (taskId ? `${path}?task=${taskId}` : path) as Route;
 }

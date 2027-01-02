@@ -2,6 +2,7 @@
 
 import { useSignUp } from "@clerk/nextjs";
 import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useState } from "react";
 import { UserRound } from "lucide-react";
 import KanbanLogo from "@/components/layout/header/kanban-logo";
@@ -33,7 +34,7 @@ export function ContinueSignUpView() {
     )
       return;
     await signUp.finalize({
-      navigate: ({ decorateUrl }) => router.push(decorateUrl("/welcome")),
+      navigate: ({ decorateUrl }) => router.push(decorateUrl("/welcome") as Route),
     });
   }
   return (

@@ -4,7 +4,7 @@ import OverviewBoardsGrid from "@/features/board/components/overview-boards-grid
 export interface OverviewContentProps {
   getOwnerId: () => Promise<string>;
   getDemoBoardId?: () => Promise<string>;
-  basePath?: string;
+  basePath?: "/dashboard" | "/demo";
   canNavigateTasks?: boolean;
 }
 

@@ -3,7 +3,9 @@
 import { useClerk, useSignIn, useSignUp } from "@clerk/nextjs";
 import { CircleAlert } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import type { Route } from "next";
 import { Suspense, useEffect, useRef, useState } from "react";
+import { AUTH_ROUTES } from "@/lib/constants";
 import {
   AuthStatusMessage,
   AuthStatusShell,
@@ -66,7 +68,7 @@ function SsoCallbackContent() {
           return;
         }
 
-        router.replace(url);
+        router.replace(url as Route);
       };
 
     const navigateToDashboard = createNavigate("/dashboard");
@@ -89,7 +91,7 @@ function SsoCallbackContent() {
             await signIn.finalize({ navigate: navigateToDashboard });
             return;
           }
-          router.replace("/sign-in");
+          router.replace(AUTH_ROUTES.SIGN_IN);
           return;
         }
 
@@ -99,7 +101,7 @@ function SsoCallbackContent() {
           signIn.status === "needs_new_password" ||
           signIn.status === "needs_client_trust"
         ) {
-          router.replace("/sign-in");
+          router.replace(AUTH_ROUTES.SIGN_IN);
           return;
         }
 
@@ -142,7 +144,7 @@ function SsoCallbackContent() {
         }
 
         window.sessionStorage.setItem("oauth-notice", provider ?? "social");
-        router.replace("/sign-in");
+        router.replace(AUTH_ROUTES.SIGN_IN);
       } catch {
         setError("We couldn’t complete the sign-in. Please try again.");
       }
@@ -180,7 +182,7 @@ function SsoCallbackContent() {
           </div>
           <Button
             className="mt-1 min-w-36"
-            onClick={() => router.replace("/sign-in")}
+            onClick={() => router.replace(AUTH_ROUTES.SIGN_IN)}
           >
             Back to sign in
           </Button>

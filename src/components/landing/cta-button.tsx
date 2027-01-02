@@ -2,6 +2,7 @@
 
 import { VariantProps } from "class-variance-authority";
 import Link, { useLinkStatus } from "next/link";
+import type { Route } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,7 +39,7 @@ interface CtaButtonProps {
 const variantConfig: Record<
   "primary" | "secondary" | "demo" | "cta-section",
   {
-    href: string;
+    href: Route;
     label: string;
     icon:
       | "arrow"

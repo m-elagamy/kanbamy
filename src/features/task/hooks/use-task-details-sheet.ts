@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Route } from "next";
 import { useShallow } from "zustand/react/shallow";
 import type { ClientTask } from "@/lib/types";
 import type { SimplifiedColumn } from "@/features/column/types";
@@ -22,7 +23,7 @@ export type TaskDetailsBoardContext = {
   id: string;
   title: string;
   description?: string | null;
-  href?: string;
+  href?: Route;
 };
 
 type UseTaskDetailsSheetOptions = {

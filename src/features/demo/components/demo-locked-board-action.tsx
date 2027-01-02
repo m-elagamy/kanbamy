@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { LockKeyhole, UserPlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -31,7 +32,7 @@ export default function DemoLockedBoardAction({
           </p>
         </div>
         <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
-          <Link href="/sign-up">
+          <Link href={AUTH_ROUTES.SIGN_UP}>
             <UserPlus className="size-3.5" aria-hidden="true" />
             <span>Create free account</span>
           </Link>

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { Route } from "next";
 import { useAuth } from "@clerk/nextjs";
 import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
@@ -86,7 +87,7 @@ function NavLinkItem({
   reducedMotion,
   onHover,
 }: {
-  href: string;
+  href: Route | `#${string}`;
   label: string;
   isAppLink?: boolean;
   prefetch?: boolean;
