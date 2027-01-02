@@ -2,6 +2,7 @@
 
 import { VariantProps } from "class-variance-authority";
 import Link, { useLinkStatus } from "next/link";
+import type { Route } from "next";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -38,7 +39,7 @@ interface CtaButtonProps {
 const variantConfig: Record<
   "primary" | "secondary" | "demo" | "cta-section",
   {
-    href: string;
+    href: Route;
     label: string;
     icon:
       | "arrow"
@@ -71,7 +72,7 @@ const variantConfig: Record<
     buttonVariant: "secondary",
     effect: "ringHover",
     className:
-      "border border-primary/20 bg-secondary text-foreground transition-all duration-300 hover:-translate-y-px hover:border-primary/40 hover:bg-secondary/80 motion-reduce:transform-none motion-reduce:transition-none",
+      "border border-border/80 bg-card/60 text-foreground backdrop-blur-xs transition-all duration-300 hover:-translate-y-px hover:border-primary/40 hover:bg-card motion-reduce:transform-none motion-reduce:transition-none",
   },
   "cta-section": {
     href: AUTH_ROUTES.SIGN_UP,

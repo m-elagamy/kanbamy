@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { Home, LogIn, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorCard } from "@/components/ui/error-card";
@@ -20,7 +21,7 @@ export default function Unauthorized() {
         </Link>
       </Button>
       <Button size="sm" asChild>
-        <Link href="/sign-in">
+        <Link href={AUTH_ROUTES.SIGN_IN}>
           <LogIn />
           Log In
         </Link>

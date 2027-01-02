@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import type { Route } from "next";
 import { LoaderCircle, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hasOpenDialog, isEditableTarget } from "@/lib/utils/keyboard";
@@ -58,7 +59,7 @@ export default function WorkspaceSearchInput({
 
     const search = params.toString();
     startTransition(() => {
-      router.replace(`${pathname}${search ? `?${search}` : ""}`, {
+      router.replace(`${pathname}${search ? `?${search}` : ""}` as Route, {
         scroll: false,
       });
     });

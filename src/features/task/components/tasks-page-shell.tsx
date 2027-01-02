@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
+import type { Route } from "next";
 import { ChevronLeft } from "lucide-react";
 import { BoardSearch } from "@/features/search/components/board-search";
 
 interface TasksPageShellProps {
   children?: ReactNode;
   basePath?: string;
-  backHref?: string;
+  backHref?: Route;
   backLabel?: string;
   showSearchShortcut?: boolean;
 }

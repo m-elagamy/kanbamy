@@ -34,6 +34,7 @@ const DEMO_TASKS: Record<
   "To Do": [
     {
       title: "Book a health checkup",
+      description: "Call the clinic and schedule a morning appointment.",
       priority: "high",
       tags: ["urgent"],
     },
@@ -77,6 +78,7 @@ const DEMO_TASKS: Record<
     { title: "Morning workout", priority: "low" },
     {
       title: "Reply to important emails",
+      description: "Cleared inbox and followed up on pending replies.",
       priority: "low",
       tags: ["review"],
     },

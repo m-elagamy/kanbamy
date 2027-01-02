@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Route } from "next";
 import BoardActions from "@/features/board/components/board-actions";
 import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
 import type { SimplifiedBoard } from "@/features/board/types";
@@ -7,7 +8,7 @@ import { getBoardIdentity } from "@/features/board/utils/board-identity";
 type BoardItemProps = {
   board: SimplifiedBoard;
   isActive: boolean;
-  href: string;
+  href: Route;
   hideWhenCollapsed?: boolean;
 };
 

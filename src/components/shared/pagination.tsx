@@ -1,11 +1,12 @@
 import Link from "next/link";
+import type { Route } from "next";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 type PaginationProps = {
   ariaLabel: string;
   currentPage: number;
   totalPages: number;
-  hrefForPage: (page: number) => string;
+  hrefForPage: (page: number) => Route;
   totalCount?: number;
   pageSize?: number;
   itemLabel?: [singular: string, plural: string];

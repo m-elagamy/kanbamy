@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import Link from "next/link";
+import type { Route } from "next";
 import { ChevronLeft, Plus } from "lucide-react";
 import { getAuthenticatedUserId } from "@/lib/auth";
 import { getDashboardStatsForUser } from "@/features/board/dal/board";
@@ -11,7 +12,7 @@ import BoardsSearch from "./boards-search";
 
 interface BoardsPageShellProps {
   children?: ReactNode;
-  backHref?: string;
+  backHref?: Route;
   backLabel?: string;
 }
 

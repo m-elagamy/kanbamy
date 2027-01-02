@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AUTH_ROUTES } from "@/lib/constants";
 import {
   ArrowRight,
   ChevronsUpDown,
@@ -85,7 +86,7 @@ export default function DemoIdentity() {
                 asChild
                 className="focus:bg-primary/10 focus:text-primary font-medium"
               >
-                <Link href="/sign-up" className="text-primary">
+                <Link href={AUTH_ROUTES.SIGN_UP} className="text-primary">
                   <UserPlus className="text-primary" aria-hidden="true" />
                   <span>Create free account</span>
                   <ArrowRight
@@ -95,7 +96,7 @@ export default function DemoIdentity() {
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="/sign-in">
+                <Link href={AUTH_ROUTES.SIGN_IN}>
                   <LogIn aria-hidden="true" />
                   <span>Sign in</span>
                 </Link>

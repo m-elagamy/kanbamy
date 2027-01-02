@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
+import type { Route } from "next";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ErrorCard } from "@/components/ui/error-card";
@@ -13,7 +14,7 @@ type BoardErrorContentProps = {
   title?: string;
   description?: string;
   helperText?: string;
-  returnHref: string;
+  returnHref: Route;
   returnLabel: string;
 };
 

@@ -2,6 +2,7 @@
 
 import { useRef, useState, useTransition } from "react";
 import Link from "next/link";
+import { AUTH_ROUTES } from "@/lib/constants";
 import { useRouter, useParams, usePathname } from "next/navigation";
 import dynamic from "next/dynamic";
 import { Check, Ellipsis, Link2, LockKeyhole, Plus, SquarePen, TrashIcon, UserPlus } from "lucide-react";
@@ -251,7 +252,7 @@ export default function BoardActions({
             </p>
           </div>
           <Button size="sm" className="w-full gap-1.5 text-xs" asChild>
-            <Link href="/sign-up">
+            <Link href={AUTH_ROUTES.SIGN_UP}>
               <UserPlus className="size-3.5" aria-hidden="true" />
               <span>Create free account</span>
             </Link>

@@ -2,8 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { Route } from "next";
 import { useAuth } from "@clerk/nextjs";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useDemoEntryHref } from "@/features/demo/hooks/use-demo-entry-href";
 
@@ -86,7 +87,7 @@ function NavLinkItem({
   reducedMotion,
   onHover,
 }: {
-  href: string;
+  href: Route | `#${string}`;
   label: string;
   isAppLink?: boolean;
   prefetch?: boolean;
@@ -124,8 +125,8 @@ function NavLinkItem({
       <span className="relative z-10 inline-flex items-center gap-1">
         <span>{label}</span>
         {isAppLink && (
-          <ArrowUpRight
-            className="text-muted-foreground size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground"
+          <ArrowRight
+            className="text-muted-foreground size-3 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-foreground"
             aria-hidden="true"
           />
         )}

@@ -1,9 +1,10 @@
 import TasksContentSkeleton from "./tasks-content-skeleton";
+import type { Route } from "next";
 import TasksPageShell from "./tasks-page-shell";
 
 interface TasksPageLoadingProps {
   basePath?: string;
-  backHref?: string;
+  backHref?: Route;
   backLabel?: string;
 }
 

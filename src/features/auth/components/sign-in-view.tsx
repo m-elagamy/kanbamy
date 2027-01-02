@@ -3,7 +3,9 @@
 import { useClerk, useSignIn } from "@clerk/nextjs";
 import { LoaderCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
+import type { Route } from "next";
 import { useEffect, useState } from "react";
+import { AUTH_ROUTES } from "@/lib/constants";
 import KanbanLogo from "@/components/layout/header/kanban-logo";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,7 +65,7 @@ export function SignInView() {
     decorateUrl,
   }: {
     decorateUrl: (url: string) => string;
-  }) => router.push(decorateUrl("/dashboard"));
+  }) => router.push(decorateUrl("/dashboard") as Route);
 
   useEffect(() => {
     const provider = window.sessionStorage.getItem("oauth-notice");
@@ -228,7 +230,7 @@ export function SignInView() {
             className="ps-1"
             variant="link"
             size="sm"
-            onClick={() => router.push("/sign-up")}
+            onClick={() => router.push(AUTH_ROUTES.SIGN_UP)}
           >
             Sign up
           </Button>

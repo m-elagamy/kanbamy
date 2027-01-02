@@ -69,11 +69,9 @@ async function OverviewBoardsCountBadge({
 async function OverviewBoardsViewAllLink({
   getOwnerId,
   getDemoBoardId,
-  basePath,
 }: {
   getOwnerId: () => Promise<string>;
   getDemoBoardId?: () => Promise<string>;
-  basePath: string;
 }) {
   const { boards, totalBoards } = await loadOverviewBoardsData(
     getOwnerId,
@@ -84,7 +82,7 @@ async function OverviewBoardsViewAllLink({
 
   return (
     <Link
-      href={`${basePath}/boards`}
+      href="/dashboard/boards"
       className="text-foreground/70 hover:text-primary group flex shrink-0 items-center gap-1 text-sm whitespace-nowrap transition-colors"
     >
       View all
@@ -164,7 +162,6 @@ export default function OverviewBoardsGrid({
                 <OverviewBoardsViewAllLink
                   getOwnerId={getOwnerId}
                   getDemoBoardId={getDemoBoardId}
-                  basePath={basePath}
                 />
               </Suspense>
             </ErrorBoundary>

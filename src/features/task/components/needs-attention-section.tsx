@@ -57,7 +57,7 @@ async function NeedsAttentionViewAllLink({
   canNavigateTasks,
 }: {
   getOwnerId: () => Promise<string>;
-  basePath: string;
+  basePath: "/dashboard" | "/demo";
   canNavigateTasks: boolean;
 }) {
   const tasks = await loadNeedsAttentionTasks(getOwnerId);
@@ -231,7 +231,7 @@ async function NeedsAttentionItems({
   canNavigateTasks = true,
 }: {
   getOwnerId: () => Promise<string>;
-  basePath?: string;
+  basePath?: "/dashboard" | "/demo";
   canNavigateTasks?: boolean;
 }) {
   const tasks = await loadNeedsAttentionTasks(getOwnerId);
@@ -272,7 +272,7 @@ export default function NeedsAttentionSection({
   canNavigateTasks = true,
 }: {
   getOwnerId: () => Promise<string>;
-  basePath?: string;
+  basePath?: "/dashboard" | "/demo";
   canNavigateTasks?: boolean;
 }) {
   return (
